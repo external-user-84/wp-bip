@@ -2,7 +2,7 @@
   <a href="https://bip.com.pl/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset=".github/img/baner-ciemny.webp">
-      <img src=".github/img/baner-jasny.webp" alt="wp-bip – Biuletyn Informacji Publicznej na WordPressie. Za darmo." width="100%">
+      <img src=".github/img/baner-jasny.webp" alt="wp-bip - Biuletyn Informacji Publicznej na WordPressie. Za darmo." width="100%">
     </picture>
   </a>
 </p>
@@ -56,7 +56,7 @@ wystarczy zwykły hosting z WordPressem.
 
 **Zgodność z przepisami**
 
-- metryczka przy każdej informacji – bez kompletu danych dokument zostaje szkicem,
+- metryczka przy każdej informacji - bez kompletu danych dokument zostaje szkicem,
 - rejestr zmian i wersje archiwalne treści, załączników i metryczki,
 - kreator stron wymaganych: redakcja, instrukcja korzystania, mapa strony, informacje nieudostępnione, deklaracja
   dostępności, RODO,
@@ -67,7 +67,7 @@ wystarczy zwykły hosting z WordPressem.
 - załączniki z formatem i rozmiarem, PDF i wydruk każdego dokumentu,
 - publikacja zaplanowana na wybraną datę,
 - polska typografia i porządkowanie treści przy wyświetlaniu,
-- lista błędów 404 i przekierowania ze starego BIP-u.
+- lista nieistniejących adresów (błędy 404) i przekierowania ze starego BIP-u.
 
 **Bezpieczeństwo i prywatność**
 
@@ -78,9 +78,9 @@ wystarczy zwykły hosting z WordPressem.
 
 **Dostępność i szybkość**
 
-- WCAG 2.2 AA: 0 naruszeń w axe-core, obsługa klawiaturą, tryb ciemny,
+- WCAG 2.2 AA: 0 błędów w automatycznym teście dostępności (axe-core), obsługa klawiaturą, tryb ciemny,
 - strona publiczna działa bez JavaScriptu, bez jQuery i bez zasobów z obcych serwerów,
-- Lighthouse 100 na telefonie i komputerze, bez wtyczki pamięci podręcznej.
+- 100 punktów w teście szybkości Lighthouse na telefonie i komputerze, bez wtyczek przyspieszających.
 
 Pełna lista z podstawami prawnymi: [docs/FUNKCJE.md](docs/FUNKCJE.md). Porównanie z przepisami:
 [Zgodność](https://bip.com.pl/docs/prawo/zgodnosc/).

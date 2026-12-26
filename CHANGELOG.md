@@ -4,9 +4,9 @@ Te same informacje, z możliwością subskrypcji: [bip.com.pl/zmiany](https://bi
 
 ## 1.3.1 (2026-12-24)
 
-- Motyw sam sprawdza nowe wersje na bip.com.pl i pokazuje zwykły komunikat WordPressa o aktualizacji – z przyciskiem „Zaktualizuj” i możliwością włączenia automatycznych aktualizacji. To jedyne połączenie motywu z bip.com.pl – ani sprawdzenie, ani pobranie paczki nie zawiera adresu serwisu, a paczka jest sprawdzana sumą SHA-256 przed instalacją. Wyłączenie: stała WP_BIP_DISABLE_UPDATE_CHECK w wp-config.php.
+- Motyw sam sprawdza nowe wersje na bip.com.pl i pokazuje zwykły komunikat WordPressa o aktualizacji - z przyciskiem „Zaktualizuj” i możliwością włączenia automatycznych aktualizacji. To jedyne połączenie motywu z bip.com.pl - ani sprawdzenie, ani pobranie paczki nie zawiera adresu serwisu, a paczka jest sprawdzana sumą SHA-256 przed instalacją. Wyłączenie: stała WP_BIP_DISABLE_UPDATE_CHECK w wp-config.php.
 - Diagnostyka bezpieczeństwa: nowa pozycja „Sprawdzanie nowych wersji wp-bip”. Dziennik zdarzeń zapisuje aktualizacje motywu.
-- Polecenie wp-cli „wp bip ustaw” – zmiana ustawień BIP z wiersza poleceń z tą samą walidacją co formularz w panelu.
+- Polecenie wp-cli „wp bip ustaw” - zmiana ustawień BIP z wiersza poleceń z tą samą walidacją co formularz w panelu.
 - Drobne poprawki tekstów w panelu.
 
 ## 1.3.0 (2026-12-23)

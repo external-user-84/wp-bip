@@ -1,0 +1,180 @@
+// Panel boczny: menu podmiotowe i przedmiotowe (drzewo rozwijane), dane kontaktowe, widżety.
+
+.bip-layout {
+	flex: 1 0 auto;
+	padding-block: 1.5rem;
+}
+
+.bip-box {
+	margin-bottom: 1.5rem;
+	overflow: hidden;
+	background: var(--bip-surface);
+	border: 1px solid var(--bip-card-border);
+	border-radius: .5rem;
+	box-shadow: 0 .5rem 1rem var(--bip-shadow);
+}
+.bip-box__title {
+	margin: 0 0 .6rem;
+	padding: .8rem;
+	background: $bip-light;
+	border-bottom: 1px solid $bip-border;
+	font-size: 1rem;
+	font-weight: 600;
+}
+
+.bip-nav,
+.bip-nav__sub {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.bip-nav {
+	padding: 0 .75rem .75rem;
+}
+.bip-nav__sub {
+	padding-left: .75rem;
+}
+.js .bip-nav__sub:not(.is-open) {
+	display: none;
+}
+
+.bip-nav__item {
+	margin-bottom: .25rem;
+}
+.bip-nav__row {
+	display: flex;
+	align-items: stretch;
+}
+
+.bip-nav__link,
+.bip-nav__toggle {
+	display: flex;
+	align-items: center;
+	min-height: 2.25rem;
+	padding: .375rem .5rem;
+	border: 0;
+	border-radius: .375rem;
+	background: transparent;
+	color: var(--bip-strong);
+	text-align: left;
+	text-decoration: none;
+
+	&:hover {
+		background: $bip-light;
+		color: var(--bip-strong);
+		text-decoration: underline;
+	}
+}
+.bip-nav__link {
+	flex: 1 1 auto;
+	word-break: break-word;
+}
+.bip-nav__link--text:hover {
+	background: transparent;
+	text-decoration: none;
+}
+.bip-nav__item.is-current > .bip-nav__link,
+.bip-nav__item.is-current > .bip-nav__row > .bip-nav__link {
+	background: var(--bip-hover-strong);
+	font-weight: 700;
+}
+.bip-nav__item.is-ancestor > .bip-nav__row > .bip-nav__link,
+.bip-nav__item.is-ancestor > .bip-nav__row > .bip-nav__toggle {
+	font-weight: 600;
+}
+
+// Przycisk ze strzałką „❯”: obok linku (sama strzałka) albo jako cała pozycja (grupa bez adresu).
+.bip-nav__toggle {
+	flex: 0 0 auto;
+	justify-content: center;
+	min-width: 2.25rem;
+	cursor: pointer;
+}
+.bip-nav__toggle--label {
+	flex: 1 1 auto;
+	justify-content: flex-start;
+	gap: .5rem;
+}
+// Wyrównanie etykiet: strzałka grupy, strzałka obok linku i zwykły link zaczynają tekst w tym samym miejscu
+// (2rem od lewej). Przycisk obok linku ma 24 px szerokości – minimum WCAG 2.5.8.
+.bip-nav__row > .bip-nav__toggle:not(.bip-nav__toggle--label) {
+	justify-content: flex-end;
+	min-width: 1.5rem;
+	padding-left: 0;
+	padding-right: 0;
+}
+.bip-nav__item > .bip-nav__link {
+	padding-left: 2rem;
+}
+.bip-nav__chevron {
+	color: $bip-muted;
+	transition: transform .2s ease;
+}
+.bip-nav__toggle[aria-expanded="true"] .bip-nav__chevron {
+	transform: rotate(90deg);
+}
+
+.bip-side-title {
+	margin: 1.5rem 0 1rem;
+	font-size: 1rem;
+	font-weight: 400;
+}
+.bip-side-title--icon {
+	display: flex;
+	align-items: center;
+	gap: .5rem;
+}
+.bip-contact {
+	p:last-child {
+		margin-bottom: 0;
+	}
+}
+// Dane identyfikacyjne podmiotu: etykieta z ikoną, pod nią wartość (wąska kolumna – układ pionowy).
+.bip-dane {
+	display: grid;
+	gap: .375rem;
+	margin: 1rem 0 0;
+}
+.bip-dane__row {
+	padding: .5rem .75rem;
+	background: $bip-light;
+	border: 1px solid $bip-border;
+	border-radius: .375rem;
+}
+.bip-dane dt {
+	display: flex;
+	align-items: center;
+	gap: .5rem;
+	color: $bip-muted;
+	font-size: .8125rem;
+	font-weight: 600;
+
+	.bip-icon {
+		color: $bip-text;
+	}
+}
+.bip-dane dd {
+	margin: .125rem 0 0 1.5rem;
+	font-variant-numeric: tabular-nums;
+	overflow-wrap: anywhere;
+}
+.bip-widgets .widget {
+	margin-top: 1.5rem;
+}
+
+@include media-breakpoint-down(lg) {
+	.bip-sidebar {
+		margin-top: 2rem;
+		padding-top: 1rem;
+		border-top: 1px solid $bip-border;
+	}
+	.bip-side-title {
+		margin-top: 0;
+	}
+}
+
+// Menu w panelu nagłówka na telefonie.
+.bip-header__menus .bip-box {
+	margin-bottom: 1rem;
+	box-shadow: none;
+}

@@ -1,0 +1,157 @@
+// Kolory jako zmienne CSS: tryb jasny (domyślny) i ciemny.
+//
+// Tryb ciemny włącza się sam, gdy system/przeglądarka działa w ciemnym trybie (prefers-color-scheme) – także bez
+// JavaScriptu. Wybór z przełącznika w pasku górnym zapisuje przeglądarka (inc/bip/tryb-ciemny.php ustawia
+// <html data-theme="dark|light"> przed narysowaniem strony). Tylko na ekranie – wydruk zawsze jasny.
+//
+// Po tym pliku zmienne Sass $bip-* wskazują na zmienne CSS, więc reszta arkuszy (_header, _sidebar…) dostaje kolory
+// zależne od trybu bez zmian. Bootstrap jest już skompilowany wcześniej z literalnymi wartościami z _variables.scss –
+// jego zmienne --bs-* nadpisujemy niżej. Kontrast tekstu w trybie ciemnym ≥ 7:1, obramowań kontrolek ≥ 3:1.
+
+$bip-blue: $bip-link; // tło przycisków i plakietek z białym tekstem – takie samo w obu trybach (6,4:1)
+
+@mixin wp-bip-light-colors {
+	--bip-bg: #fff;
+	--bip-surface: #fff;
+	--bip-text: #{$bip-text};
+	--bip-text-2: #495057;
+	--bip-muted: #{$bip-muted};
+	--bip-light: #{$bip-light};
+	--bip-border: #{$bip-border};
+	--bip-border-strong: #{$bip-border-strong};
+	--bip-footer-bar: #{$bip-footer-bar};
+	--bip-topbar: #e9ecef;
+	--bip-link: #{$bip-link};
+	--bip-link-hover: #{$bip-link-hover};
+	--bip-focus: #{$bip-focus};
+	--bip-strong: #000;
+	--bip-hover: rgba(0, 0, 0, .04);
+	--bip-hover-strong: #e9ecef;
+	--bip-card-border: rgba(0, 0, 0, .175);
+	--bip-shadow: rgba(0, 0, 0, .15);
+	--bip-secondary: #{$secondary};
+	--bip-on-fill: #fff;
+	--bip-info-bg: #e7f1ff;
+	--bip-info-border: #9ec5fe;
+	--bip-info-text: #052c65;
+	--bip-warn-bg: #fff3cd;
+	--bip-warn-border: #ffda6a;
+	--bip-warn-text: #523e02;
+	--bip-logo-plate: transparent;
+	--bip-logo-pad: 0;
+}
+
+@mixin wp-bip-dark-colors {
+	color-scheme: dark;
+	--bip-bg: #121416;
+	--bip-surface: #1b1e21;
+	--bip-text: #e3e6e8;
+	--bip-text-2: #c5cbd0;
+	--bip-muted: #a7b0b8;
+	--bip-light: #1b1e21;
+	--bip-border: #343a40;
+	--bip-border-strong: #7d868e;
+	--bip-footer-bar: #262a2e;
+	--bip-topbar: #262a2e;
+	--bip-link: #8ab4f8;
+	--bip-link-hover: #b3cdfb;
+	--bip-focus: #8ab4f8;
+	--bip-strong: #fff;
+	--bip-hover: rgba(255, 255, 255, .06);
+	--bip-hover-strong: #2c3136;
+	--bip-card-border: #343a40;
+	--bip-shadow: rgba(0, 0, 0, .5);
+	--bip-secondary: #adb5bd;
+	--bip-on-fill: #121416;
+	--bip-info-bg: #0d2440;
+	--bip-info-border: #2d5a94;
+	--bip-info-text: #cfe2ff;
+	--bip-warn-bg: #332701;
+	--bip-warn-border: #997404;
+	--bip-warn-text: #ffe69c;
+	// Znak BIP zostaje w oryginalnych barwach – na jasnej podkładce (czerwień na ciemnym tle ma kontrast 2,6:1).
+	--bip-logo-plate: #fff;
+	--bip-logo-pad: .25rem .5rem;
+	// Bootstrap (tabele, pola formularzy, stronicowanie, odnośniki).
+	--bs-body-bg: #121416;
+	--bs-body-bg-rgb: 18, 20, 22;
+	--bs-body-color: #e3e6e8;
+	--bs-body-color-rgb: 227, 230, 232;
+	--bs-emphasis-color: #fff;
+	--bs-emphasis-color-rgb: 255, 255, 255;
+	--bs-secondary-color: rgba(227, 230, 232, .75);
+	--bs-secondary-bg: #262a2e;
+	--bs-tertiary-bg: #1b1e21;
+	--bs-border-color: #343a40;
+	--bs-link-color: #8ab4f8;
+	--bs-link-color-rgb: 138, 180, 248;
+	--bs-link-hover-color: #b3cdfb;
+	--bs-link-hover-color-rgb: 179, 205, 251;
+	--bs-code-color: #e685b5;
+}
+
+// Reguły tylko dla trybu ciemnego (automatycznego albo wybranego): @include wp-bip-dark { … } wewnątrz selektora.
+@mixin wp-bip-dark {
+	@media screen and (prefers-color-scheme: dark) {
+		:root:not([data-theme="light"]) & {
+			@content;
+		}
+	}
+	@media screen {
+		:root[data-theme="dark"] & {
+			@content;
+		}
+	}
+}
+
+:root {
+	color-scheme: light;
+	@include wp-bip-light-colors;
+}
+@media screen and (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) {
+		@include wp-bip-dark-colors;
+	}
+}
+@media screen {
+	:root[data-theme="dark"] {
+		@include wp-bip-dark-colors;
+	}
+}
+
+// Od tego miejsca kolory motywu to zmienne CSS.
+$bip-text: var(--bip-text);
+$bip-muted: var(--bip-muted);
+$bip-light: var(--bip-light);
+$bip-border: var(--bip-border);
+$bip-border-strong: var(--bip-border-strong);
+$bip-footer-bar: var(--bip-footer-bar);
+$bip-link: var(--bip-link);
+$bip-link-hover: var(--bip-link-hover);
+$bip-focus: var(--bip-focus);
+
+// Komponenty Bootstrapa skompilowane z literalnymi kolorami.
+.breadcrumb {
+	--bs-breadcrumb-divider-color: var(--bip-muted);
+	--bs-breadcrumb-item-active-color: var(--bip-text);
+}
+.pagination {
+	--bs-pagination-color: var(--bip-text-2);
+}
+.form-control {
+	border-color: var(--bip-border-strong);
+
+	&::placeholder {
+		color: var(--bip-muted);
+	}
+}
+.btn-outline-primary {
+	--bs-btn-color: var(--bip-link);
+	--bs-btn-border-color: var(--bip-link);
+	--bs-btn-hover-color: var(--bip-on-fill);
+	--bs-btn-hover-bg: var(--bip-link);
+	--bs-btn-hover-border-color: var(--bip-link);
+	--bs-btn-active-color: var(--bip-on-fill);
+	--bs-btn-active-bg: var(--bip-link);
+	--bs-btn-active-border-color: var(--bip-link);
+}

@@ -1,0 +1,300 @@
+// Nagłówek: pasek górny (menu główne, przełącznik trybu ciemnego), znak BIP i nazwa, wyszukiwarka.
+// Na telefonie w pasku górnym sam przełącznik, reszta w panelu „Menu”.
+
+.bip-topbar {
+	background: var(--bip-topbar);
+	border-bottom: 1px solid $bip-border;
+	font-size: .9375rem;
+}
+.bip-topbar__inner {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	column-gap: 1rem;
+	min-height: 2.5rem;
+}
+.bip-topbar .bip-mainnav {
+	margin-left: -.5rem;
+}
+
+// Przełącznik trybu ciemnego: „Tryb jasny [☀ ☾] Tryb ciemny”.
+.bip-theme-switch {
+	display: inline-flex;
+	align-items: center;
+	gap: .5rem;
+	min-height: 2.5rem;
+	margin-left: auto;
+	padding: 0 .25rem;
+	border: 0;
+	background: none;
+	color: $bip-text;
+	cursor: pointer;
+
+	&:hover .bip-theme-switch__label--dark,
+	&:hover .bip-theme-switch__label--light {
+		text-decoration: underline;
+	}
+}
+.no-js .bip-theme-switch {
+	display: none;
+}
+.bip-theme-switch__track {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: space-between;
+	width: 3.5rem;
+	height: 1.75rem;
+	padding-inline: .375rem;
+	border: 1px solid var(--bip-border-strong);
+	border-radius: 1rem;
+	background: var(--bip-surface);
+	color: $bip-muted;
+
+	.bip-icon {
+		position: relative;
+		z-index: 1;
+		width: .875rem;
+		height: .875rem;
+		transition: color .2s ease;
+	}
+}
+.bip-theme-switch__knob {
+	position: absolute;
+	top: 2px;
+	left: 2px;
+	width: calc(1.75rem - 6px);
+	height: calc(1.75rem - 6px);
+	border-radius: 50%;
+	background: $bip-blue;
+	transition: transform .2s ease;
+}
+.bip-theme-switch[aria-checked="false"] .bip-theme-switch__sun,
+.bip-theme-switch[aria-checked="true"] .bip-theme-switch__moon {
+	color: #fff;
+}
+.bip-theme-switch[aria-checked="true"] .bip-theme-switch__knob {
+	transform: translateX(1.75rem);
+}
+@media (prefers-reduced-motion: reduce) {
+	.bip-theme-switch__knob,
+	.bip-theme-switch__track .bip-icon {
+		transition: none;
+	}
+}
+@media (forced-colors: active) {
+	.bip-theme-switch__knob {
+		background: ButtonText;
+	}
+	.bip-theme-switch__track .bip-icon {
+		color: ButtonText;
+	}
+	.bip-theme-switch[aria-checked="false"] .bip-theme-switch__sun,
+	.bip-theme-switch[aria-checked="true"] .bip-theme-switch__moon {
+		color: ButtonFace;
+	}
+}
+
+.bip-header {
+	background: $bip-light;
+	border-bottom: 1px solid $bip-border;
+}
+
+.bip-header__inner {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	column-gap: 1.5rem;
+	padding-block: 1rem;
+}
+
+.bip-brand {
+	display: flex;
+	align-items: center;
+	gap: .5rem;
+	margin-right: auto;
+	color: $bip-text;
+	text-decoration: none;
+
+	&:hover {
+		color: $bip-text;
+		text-decoration: none;
+
+		.bip-brand__name,
+		.bip-brand__desc {
+			text-decoration: underline;
+		}
+	}
+}
+.bip-brand__bip {
+	box-sizing: content-box;
+	width: auto;
+	height: 64px;
+	padding: var(--bip-logo-pad);
+	border-radius: .375rem;
+	background: var(--bip-logo-plate);
+}
+.bip-brand__herb {
+	width: auto;
+	max-height: 64px;
+}
+.bip-brand__text {
+	display: flex;
+	flex-direction: column;
+	line-height: 1.25;
+}
+.bip-brand__name {
+	font-size: 1.25rem;
+	font-weight: 600;
+}
+.bip-brand__desc {
+	font-size: .9rem;
+	color: $bip-muted;
+}
+
+.bip-menu-toggle {
+	display: inline-flex;
+	align-items: center;
+	gap: .5rem;
+	min-height: 44px;
+	padding: .375rem .75rem;
+	border: 1px solid $bip-border-strong;
+	border-radius: .375rem;
+	background: var(--bip-surface);
+	color: $bip-text;
+	font-weight: 600;
+
+	.bip-icon {
+		width: 1.5rem;
+		height: 1.5rem;
+	}
+	.bip-menu-toggle__close {
+		display: none;
+	}
+	&[aria-expanded="true"] {
+		.bip-menu-toggle__open {
+			display: none;
+		}
+		.bip-menu-toggle__close {
+			display: inline;
+		}
+	}
+}
+
+.bip-mainnav__list {
+	display: flex;
+	flex-wrap: wrap;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+// Selektor z .bip-nav__item – mocniejszy niż wcięcie pozycji menu bocznego (_sidebar.scss, padding-left: 2rem).
+.bip-mainnav .bip-nav__item > .bip-nav__link {
+	display: inline-flex;
+	align-items: center;
+	min-height: 2.5rem;
+	padding: .5rem;
+	color: var(--bip-strong);
+	text-decoration: none;
+
+	&:hover {
+		background: var(--bip-hover);
+		color: var(--bip-strong);
+		text-decoration: underline;
+	}
+	&[aria-current="page"] {
+		font-weight: 600;
+	}
+}
+
+.bip-search {
+	.input-group {
+		flex-wrap: nowrap;
+	}
+	.btn {
+		display: inline-flex;
+		align-items: center;
+		gap: .375rem;
+	}
+}
+
+// Komputer: menu główne na środku, wyszukiwarka po prawej.
+@include media-breakpoint-up(lg) {
+	.bip-menu-toggle {
+		display: none;
+	}
+	.bip-header__nav {
+		display: flex;
+		flex: 1 1 auto;
+		align-items: center;
+		gap: 1rem;
+	}
+	.bip-search {
+		flex: 0 1 28rem;
+		margin-left: auto;
+	}
+	.bip-header__menus {
+		display: none;
+	}
+}
+
+// Telefon i tablet: rozwijany panel (wyszukiwarka, menu główne, menu podmiotowe i przedmiotowe).
+@include media-breakpoint-down(lg) {
+	.bip-brand__text {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+	}
+	.bip-header__nav {
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+		width: 100%;
+		padding-top: 1rem;
+	}
+	.js .bip-header__nav:not(.is-open) {
+		display: none;
+	}
+	// Menu główne przenosi skrypt do panelu „Menu” – w pasku górnym zostaje sam przełącznik.
+	.js .bip-topbar .bip-mainnav {
+		display: none;
+	}
+	.bip-theme-switch__label--light {
+		display: none;
+	}
+	.bip-theme-switch__label--dark {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+	}
+	.bip-search {
+		order: -1;
+	}
+	.bip-mainnav__list {
+		flex-direction: column;
+	}
+	.bip-mainnav .bip-nav__link {
+		width: 100%;
+	}
+	// Menu przeniesione przez skrypt z panelu bocznego.
+	.js .bip-sidebar .bip-sidebar__menus {
+		display: none;
+	}
+}
+@include media-breakpoint-between(md, lg) {
+	.bip-brand__text {
+		position: static;
+		width: auto;
+		height: auto;
+		overflow: visible;
+		clip: auto;
+		white-space: normal;
+	}
+}

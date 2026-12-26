@@ -1,0 +1,493 @@
+// Panel: meta boksy BIP, statusy, ekran ustawień.
+
+.wp-bip-required-note {
+	margin-top: 0;
+	color: #50575e;
+}
+.wp-bip-fields {
+	label {
+		display: block;
+		margin-bottom: 4px;
+		font-weight: 600;
+	}
+	.description {
+		display: block;
+		margin-top: 4px;
+	}
+	.wp-bip-invalid {
+		border-color: #d63638;
+		box-shadow: 0 0 0 1px #d63638;
+	}
+}
+.wp-bip-error {
+	margin: 4px 0 0;
+	color: #b32d2e;
+	font-weight: 600;
+}
+.wp-bip-meta-info {
+	margin-bottom: 0;
+	padding-top: 8px;
+	border-top: 1px solid #dcdcde;
+	color: #50575e;
+}
+
+.wp-bip-attachments {
+	margin: 12px 0;
+	padding: 0;
+	list-style: none;
+}
+.wp-bip-attachment {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 8px 12px;
+	margin-bottom: 8px;
+	padding: 10px;
+	background: #f6f7f7;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+
+	&.ui-sortable-helper {
+		background: #fff;
+		box-shadow: 0 2px 8px rgba(0, 0, 0, .2);
+	}
+	label {
+		display: block;
+		font-weight: 600;
+	}
+}
+.wp-bip-attachment--missing {
+	border-color: #d63638;
+	background: #fcf0f1;
+}
+.wp-bip-attachment-warning {
+	flex: 1 1 100%;
+	margin: 0;
+	color: #8a2424;
+	font-weight: 600;
+}
+.wp-bip-attachments .ui-sortable-placeholder {
+	visibility: visible !important;
+	height: 60px;
+	border: 2px dashed #2271b1;
+	background: #f0f6fc;
+}
+.wp-bip-drag {
+	align-self: center;
+	color: #646970;
+	cursor: move;
+}
+.wp-bip-attachment-fields {
+	display: grid;
+	flex: 1 1 380px;
+	grid-template-columns: 1fr 1.4fr;
+	gap: 2px 8px;
+
+	label:nth-of-type(1) { grid-area: 1 / 1; }
+	label:nth-of-type(2) { grid-area: 1 / 2; }
+	.wp-bip-attachment-name { grid-area: 2 / 1; }
+	.wp-bip-attachment-url { grid-area: 2 / 2; }
+}
+.wp-bip-attachment-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+}
+
+.wp-bip-status {
+	display: inline-block;
+	padding: 1px 8px;
+	border-radius: 10px;
+	font-size: 12px;
+	font-weight: 600;
+}
+.wp-bip-status--ok {
+	background: #d1e7dd;
+	color: #0a3622;
+}
+.wp-bip-status--warn {
+	background: #fff3cd;
+	color: #664d03;
+}
+.wp-bip-status--draft {
+	background: #e2e3e5;
+	color: #2b2f32;
+}
+.wp-bip-status--pending,
+.wp-bip-status--future {
+	background: #cfe2ff;
+	color: #052c65;
+}
+.wp-bip-status-note {
+	display: inline-block;
+	margin-top: 2px;
+	color: #50575e;
+}
+.wp-bip-status-note--warn {
+	color: #8a2424;
+}
+.wp-bip-status--blocked {
+	background: #f8d7da;
+	color: #58151c;
+}
+
+.wp-bip-redaktorzy {
+	max-width: 1100px;
+
+	td {
+		vertical-align: middle;
+	}
+}
+.wp-bip-log-filters {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 10px;
+	margin: 12px 0;
+}
+.wp-bip-log-level {
+	font-weight: 600;
+}
+.wp-bip-log-level--warning {
+	color: #b32d2e;
+}
+.wp-bip-log-level--change {
+	color: #2271b1;
+}
+
+.wp-bip-req {
+	color: #b32d2e;
+}
+
+// Weryfikacja dwuetapowa: baner, ekran konfiguracji.
+.wp-bip-2fa-nag.notice {
+	border-left-width: 6px;
+	border-left-color: #f97316;
+	background: #fff4e5;
+
+	p {
+		font-size: 14px;
+		line-height: 1.5;
+	}
+	.dashicons {
+		color: #7c3a00;
+	}
+}
+.wp-bip-2fa {
+	max-width: 760px;
+
+	.wp-bip-2fa-input {
+		font-size: 18px;
+		letter-spacing: .1em;
+	}
+}
+.wp-bip-2fa-state {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 10px 12px;
+	border-left: 6px solid;
+	font-size: 14px;
+	font-weight: 600;
+}
+.wp-bip-2fa-state--on {
+	border-color: #00a32a;
+	background: #edfaef;
+	color: #00450c;
+}
+.wp-bip-2fa-state--off {
+	border-color: #f97316;
+	background: #fff4e5;
+	color: #7c3a00;
+}
+.wp-bip-2fa-warn {
+	color: #8a2424;
+	font-weight: 600;
+}
+.wp-bip-2fa-box {
+	margin: 20px 0;
+	padding: 4px 20px 12px;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+}
+.wp-bip-2fa-box--codes {
+	border: 2px solid #2271b1;
+}
+.wp-bip-2fa-codes {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+	gap: 6px 24px;
+
+	code {
+		font-size: 16px;
+	}
+}
+.wp-bip-2fa-qr svg {
+	display: block;
+	margin: 12px 0;
+	border: 1px solid #c3c4c7;
+}
+.wp-bip-2fa-secret {
+	display: inline-block;
+	margin-top: 4px;
+	padding: 4px 8px;
+	font-size: 16px;
+	letter-spacing: .05em;
+	word-break: break-all;
+}
+.wp-bip-2fa-steps > li {
+	margin-bottom: 16px;
+}
+@media print {
+	#adminmenumain,
+	#wpadminbar,
+	#wpfooter,
+	.notice,
+	.wp-bip-2fa > :not(h1, .wp-bip-2fa-box--codes),
+	.wp-bip-2fa-box--codes .button {
+		display: none !important;
+	}
+	#wpcontent {
+		margin-left: 0 !important;
+	}
+}
+
+// Diagnostyka bezpieczeństwa.
+.wp-bip-sec {
+	max-width: 1100px;
+
+	h2 {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px 12px;
+		margin-top: 32px;
+		font-size: 1.4em;
+	}
+}
+.wp-bip-sec-intro {
+	max-width: 80ch;
+	font-size: 14px;
+}
+.wp-bip-sec-summary {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin: 16px 0;
+	padding: 0;
+	list-style: none;
+}
+.wp-bip-sec-tile {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-width: 170px;
+	margin: 0;
+	padding: 12px 16px;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-left: 6px solid;
+	font-size: 14px;
+
+	strong {
+		font-size: 26px;
+		line-height: 1;
+	}
+}
+.wp-bip-sec-meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 16px;
+
+	p {
+		margin: 0;
+	}
+}
+.wp-bip-sec-todo {
+	margin-top: 20px;
+	padding: 4px 20px 12px;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+
+	h2 {
+		margin-top: 12px;
+	}
+	li {
+		margin-bottom: 6px;
+	}
+}
+.wp-bip-sec-allgood {
+	padding: 12px 16px;
+	border-left: 6px solid #00a32a;
+	background: #edfaef;
+	font-size: 14px;
+	font-weight: 600;
+}
+.wp-bip-sec-desc {
+	max-width: 80ch;
+	margin-top: 0;
+	color: #50575e;
+}
+.wp-bip-sec-checks {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.wp-bip-sec-check {
+	margin: 0 0 10px;
+	padding: 4px 16px 8px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-left: 6px solid;
+
+	&:target,
+	&:focus {
+		outline: 2px solid #2271b1;
+		outline-offset: 2px;
+	}
+	h3 {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 6px 10px;
+		margin: 10px 0 4px;
+		font-size: 1.1em;
+	}
+	p {
+		max-width: 90ch;
+	}
+}
+.wp-bip-sec-fix {
+	margin: 4px 0 8px;
+
+	summary {
+		padding: 4px 0;
+		cursor: pointer;
+		color: #2271b1;
+		font-weight: 600;
+		line-height: 1.5;
+	}
+	ol {
+		max-width: 90ch;
+	}
+}
+.wp-bip-sec-snippet-label {
+	margin: 8px 0 2px;
+	font-weight: 600;
+}
+.wp-bip-sec-snippet {
+	margin: 0 0 8px;
+	padding: 8px 12px;
+	overflow-x: auto;
+	background: #f6f7f7;
+	border: 1px solid #dcdcde;
+	white-space: pre;
+}
+.wp-bip-sec-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 3px;
+	padding: 2px 8px;
+	border-radius: 3px;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.6;
+	white-space: nowrap;
+
+	.dashicons {
+		width: 16px;
+		height: 16px;
+		font-size: 16px;
+	}
+}
+
+$wp-bip-sec: (
+	critical: (#d63638, #fff, #fcf0f1),
+	warning: (#f97316, #1d2327, #fff4e5),
+	unknown: (#646970, #fff, #f6f7f7),
+	info: (#2271b1, #fff, #f0f6fc),
+	ok: (#00a32a, #fff, #fff),
+);
+@each $name, $c in $wp-bip-sec {
+	.wp-bip-sec-badge--#{$name} {
+		background: if($name == ok, #007017, nth($c, 1));
+		color: nth($c, 2);
+	}
+	.wp-bip-sec-check--#{$name},
+	.wp-bip-sec-tile--#{$name} {
+		border-left-color: nth($c, 1);
+		background: nth($c, 3);
+	}
+	.wp-bip-sec-tile--#{$name} .dashicons {
+		color: if($name == warning, #7c3a00, if($name == ok, #007017, nth($c, 1)));
+	}
+}
+
+
+// Ustawienia poczty e-mail.
+.wp-bip-mail-state {
+	margin: 0 0 16px;
+
+	li {
+		margin-bottom: 4px;
+	}
+}
+.wp-bip-mail-state--error {
+	padding: 4px 8px;
+	border-left: 4px solid #d63638;
+	background: #fcf0f1;
+}
+.wp-bip-mail-presets {
+	max-width: 960px;
+	margin: 8px 0 16px;
+
+	summary {
+		padding: 4px 0;
+		cursor: pointer;
+		font-weight: 600;
+	}
+	table {
+		margin-top: 8px;
+	}
+	.button-link {
+		min-height: 24px;
+	}
+}
+.wp-bip-mail-log {
+	margin: 0 0 8px;
+
+	summary {
+		padding: 4px 0;
+		cursor: pointer;
+	}
+	.wp-bip-sec-snippet {
+		max-height: 360px;
+		white-space: pre-wrap;
+		word-break: break-all;
+	}
+}
+.wp-bip-mail-test .button {
+	vertical-align: middle;
+}
+
+// BIP → Błędy 404 i przekierowania.
+.wp-bip-404-table th[scope="row"] code {
+	word-break: break-all;
+}
+.wp-bip-404-inline {
+	display: inline;
+	margin: 0;
+}
+.wp-bip-404-redirect {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .25rem;
+	margin: 0;
+
+	.regular-text {
+		width: 16rem;
+		max-width: 100%;
+	}
+}

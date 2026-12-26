@@ -1,0 +1,108 @@
+// Stopka i przycisk „do góry”.
+
+.bip-footer {
+	margin-top: auto;
+}
+.bip-footer__menu {
+	padding-block: .5rem;
+	background: $bip-footer-bar;
+}
+.bip-footer-nav {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: center;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	.bip-nav__item {
+		display: flex;
+		align-items: center;
+		margin: 0;
+	}
+	// Separator – romb w kolorze odnośników (rysowany CSS, bez znaków spoza czcionek systemowych).
+	.bip-nav__item:not(:last-child)::after {
+		content: "";
+		width: .45rem;
+		height: .45rem;
+		margin-inline: .35rem;
+		background: $bip-link;
+		transform: rotate(45deg);
+	}
+	.bip-nav__link {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2rem;
+		padding: .2rem .5rem;
+		color: var(--bip-strong);
+
+		&:hover {
+			color: $bip-link-hover;
+		}
+	}
+}
+@include media-breakpoint-down(md) {
+	.bip-footer-nav {
+		flex-direction: column;
+
+		.bip-nav__item:not(:last-child)::after {
+			content: none;
+		}
+	}
+}
+
+.bip-footer__info {
+	padding-block: 1rem;
+	background: $bip-light;
+	border-top: 1px solid $bip-border;
+	text-align: center;
+}
+.bip-totop {
+	position: fixed;
+	right: 1.875rem;
+	bottom: 1.875rem;
+	z-index: 1030;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 3.5rem;
+	height: 3.5rem;
+	border: 2px solid var(--bip-bg);
+	border-radius: 50%;
+	background: $bip-blue;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, .2);
+	color: #fff;
+	transition: transform .2s ease, background-color .2s ease;
+
+	&[hidden] {
+		display: none;
+	}
+	&:hover {
+		background: #084298;
+		color: #fff;
+		transform: translateY(-3px);
+	}
+	.bip-icon {
+		width: 1.5rem;
+		height: 1.5rem;
+	}
+	@include media-breakpoint-down(md) {
+		right: 1rem;
+		bottom: 1rem;
+		width: 3rem;
+		height: 3rem;
+	}
+}
+
+// Tryb wysokiego kontrastu systemu (Windows): elementy rysowane tłem dostają obramowania.
+@media (forced-colors: active) {
+	.bip-totop,
+	.bip-badge,
+	.bip-docinfo__toggle {
+		border: 2px solid ButtonText;
+	}
+	.bip-footer-nav .bip-nav__item:not(:last-child)::after {
+		background: CanvasText;
+	}
+}

@@ -1,0 +1,114 @@
+// Wydruk: sam dokument z metryczką i stopką „Wydruk z dnia … pochodzi ze strony …”.
+
+@media print {
+	// Margines jest częścią dokumentu (padding powtarzany na każdej stronie), a nie ustawieniem okna druku –
+	// dzięki temu wydruk ma 15 mm marginesu także przy marginesach „Brak” / „Minimalne” (np. drukarka PDF).
+	@page {
+		size: A4 portrait;
+		margin: 0;
+	}
+
+	html,
+	body {
+		margin: 0;
+		padding: 0;
+	}
+	body {
+		display: block;
+		background: #fff !important;
+		color: #000;
+		font-size: 11pt;
+	}
+	.bip-main {
+		padding: 15mm 15mm 12mm !important;
+		-webkit-box-decoration-break: clone;
+		box-decoration-break: clone;
+	}
+	.bip-layout > .row {
+		display: block;
+		margin: 0;
+	}
+
+	.bip-skiplinks,
+	.bip-header,
+	.bip-sidebar-col,
+	.bip-breadcrumbs,
+	.bip-doc__actions,
+	.bip-docinfo__tabs,
+	#bip-rejestr,
+	.bip-footer,
+	.bip-totop,
+	.bip-pagination {
+		display: none !important;
+	}
+
+	.bip-layout {
+		max-width: none;
+		margin: 0;
+		padding: 0;
+	}
+	.bip-main {
+		width: auto;
+		max-width: none;
+		flex: none;
+	}
+
+	.bip-print-only {
+		display: block;
+	}
+	.bip-print-footer {
+		margin-top: 8mm;
+		padding-top: 3mm;
+		border-top: 1px solid #999;
+		font-size: 9pt;
+		text-align: center;
+	}
+
+	.bip-docinfo__panel,
+	.js .bip-docinfo__panel#bip-metryczka {
+		display: block !important;
+		padding: 0;
+		background: none;
+		border: 0;
+	}
+	.bip-metryczka {
+		grid-template-columns: 35% 1fr;
+		gap: 1mm 4mm;
+	}
+
+	a {
+		color: #000;
+		text-decoration: underline;
+	}
+
+	h1,
+	h2,
+	h3 {
+		break-after: avoid;
+	}
+	table,
+	img,
+	.bip-metryczka__row {
+		break-inside: avoid;
+	}
+
+	// Ramka na wydruku: tytuł i serwis zamiast pustej zaślepki lub filmu.
+	.bip-embed {
+		display: block;
+		aspect-ratio: auto;
+		min-height: 0;
+		padding: 2mm 0;
+		background: none;
+		border: 0;
+		text-align: left;
+	}
+	.bip-embed__icon,
+	.bip-embed__load,
+	.bip-embed__note,
+	.bip-embed iframe {
+		display: none !important;
+	}
+	.bip-embed__actions {
+		justify-content: flex-start;
+	}
+}

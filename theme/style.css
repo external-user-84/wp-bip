@@ -1,0 +1,19 @@
+/*
+Theme Name:        WP BIP
+Theme URI:         https://bip.com.pl
+Author:            Jakub Górny
+Author URI:        https://bip.com.pl/o-mnie/
+Description:       Motyw Biuletynu Informacji Publicznej dla WordPressa: metryczka, rejestr zmian z wersjami archiwalnymi, menu podmiotowe i przedmiotowe, załączniki, PDF, dziennik zdarzeń i redakcja – bez dodatkowych wtyczek. Zgodny z WCAG 2.2 AA.
+Version:           1.3.1
+Requires at least: 6.4
+Tested up to:      7.2
+Requires PHP:      8.1
+License:           GNU General Public License v2 or later
+License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain:       wp-bip
+Domain Path:       /languages
+Update URI:        https://bip.com.pl/
+Tags:              two-columns, left-sidebar, custom-menu, custom-logo, accessibility-ready, translation-ready
+*/
+
+/* Style motywu: assets/dist/theme.css (źródła SCSS w repozytorium motywu). */

@@ -1,0 +1,274 @@
+// Moduły BIP: załączniki, metryczka, rejestr zmian, wersja archiwalna, mapa strony, redakcja.
+
+.bip-attachments {
+	margin-block: 1.5rem;
+	border: 1px solid $bip-border;
+	border-radius: .375rem;
+	overflow: hidden;
+}
+.bip-attachments__title {
+	margin: 0;
+	padding: .5rem 1rem;
+	background: $bip-footer-bar;
+	border-bottom: 1px solid $bip-border;
+	font-size: 1rem;
+	font-weight: 600;
+}
+.bip-attachments__list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	li + li {
+		border-top: 1px solid $bip-border;
+	}
+	a {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: .25rem .5rem;
+		min-height: 2.75rem;
+		padding: .5rem 1rem;
+		color: $bip-text;
+
+		&:hover {
+			background: $bip-light;
+			color: $bip-text;
+		}
+		.bip-icon {
+			width: 1.2rem;
+			height: 1.2rem;
+			color: $bip-link;
+		}
+	}
+}
+.bip-attachments__info {
+	color: $bip-muted;
+	font-size: .875rem;
+}
+
+.bip-archival {
+	display: flex;
+	gap: .75rem;
+	margin-bottom: 1rem;
+	padding: .75rem 1rem;
+	background: var(--bip-warn-bg);
+	border: 1px solid var(--bip-warn-border);
+	border-radius: .375rem;
+	color: var(--bip-warn-text);
+
+	.bip-icon {
+		width: 1.25rem;
+		height: 1.25rem;
+		margin-top: .15rem;
+	}
+	p {
+		margin: 0;
+	}
+	a {
+		color: var(--bip-warn-text);
+		font-weight: 600;
+		text-decoration: underline;
+	}
+}
+
+// Metryczka i rejestr zmian.
+.bip-docinfo {
+	margin-top: 1.5rem;
+}
+.bip-docinfo__tabs {
+	display: flex;
+	gap: .75rem;
+	margin-bottom: 1rem;
+}
+.bip-docinfo__heading {
+	flex: 1 1 0;
+	margin: 0;
+	font-size: .875rem;
+}
+.bip-docinfo__toggle {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: .5rem;
+	width: 100%;
+	min-height: 2.75rem;
+	padding: .625rem 1rem;
+	background: transparent;
+	border: 1px solid $bip-border-strong;
+	border-radius: .375rem;
+	color: var(--bip-text-2);
+	font-size: .875rem;
+
+	&:hover {
+		background: $bip-light;
+		color: $bip-text;
+	}
+	&[aria-expanded="true"] {
+		background: $bip-light;
+		border-color: var(--bip-secondary);
+		color: $bip-text;
+		font-weight: 500;
+	}
+}
+.bip-docinfo__panel {
+	margin-bottom: 1rem;
+	padding: 1.25rem;
+	background: $bip-light;
+	border: 1px solid $bip-border;
+	border-radius: .375rem;
+	font-size: .875rem;
+}
+.js .bip-docinfo__panel:not(.is-open) {
+	display: none;
+}
+
+.bip-metryczka {
+	display: grid;
+	grid-template-columns: minmax(180px, 30%) 1fr;
+	gap: .75rem;
+	margin: 0;
+}
+.bip-metryczka__row {
+	display: contents;
+}
+.bip-metryczka dt {
+	padding-block: .375rem;
+	color: var(--bip-text-2);
+	font-weight: 600;
+}
+.bip-metryczka dd {
+	margin: 0;
+	padding-block: .375rem;
+	overflow-wrap: break-word;
+}
+.bip-empty {
+	color: $bip-muted;
+}
+
+.bip-rejestr {
+	width: 100%;
+	border-collapse: collapse;
+
+	th,
+	td {
+		padding: .5rem;
+		border-bottom: 1px solid $bip-border;
+		text-align: left;
+		vertical-align: middle;
+	}
+	thead th {
+		border-bottom: 2px solid $bip-border-strong;
+		font-weight: 600;
+	}
+	tbody tr:hover,
+	tr.is-current {
+		background: var(--bip-hover);
+	}
+	.btn {
+		white-space: nowrap;
+	}
+}
+.bip-rejestr__here {
+	color: $bip-muted;
+	font-style: italic;
+}
+
+.bip-badges {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: .25rem;
+}
+.bip-badge {
+	display: inline-block;
+	padding: .2em .55em;
+	border-radius: .375rem;
+	background: $bip-blue;
+	color: #fff;
+	font-size: .75rem;
+	font-weight: 600;
+}
+.bip-badge--attachments {
+	background: #055160;
+}
+.bip-badge--metryczka {
+	background: #5c636a;
+}
+.bip-badge--publication {
+	background: #146c43;
+}
+
+@include media-breakpoint-down(md) {
+	.bip-docinfo__tabs {
+		flex-direction: column;
+		gap: .5rem;
+	}
+	.bip-metryczka {
+		grid-template-columns: 1fr;
+		gap: 0;
+	}
+	.bip-metryczka dt {
+		padding-bottom: 0;
+	}
+	.bip-metryczka dd {
+		padding-bottom: .75rem;
+	}
+	// Rejestr jako karty z etykietami.
+	.bip-rejestr {
+		thead {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip: rect(0, 0, 0, 0);
+		}
+		tr {
+			display: block;
+			margin-bottom: 1rem;
+			border-bottom: 2px solid $bip-border;
+		}
+		td {
+			display: flex;
+			justify-content: space-between;
+			gap: 1rem;
+			border: 0;
+		}
+		td::before {
+			content: attr(data-label);
+			font-weight: 600;
+		}
+	}
+}
+
+// Mapa strony.
+.bip-sitemap {
+	ul {
+		padding-left: 1.5rem;
+	}
+	> ul {
+		padding-left: 1.25rem;
+	}
+	li {
+		margin-block: .375rem;
+	}
+	.bip-sitemap__cat {
+		font-weight: 600;
+	}
+	li li .bip-sitemap__cat {
+		font-weight: 500;
+	}
+}
+.bip-sitemap__count {
+	color: $bip-muted;
+	font-size: .85em;
+}
+
+// Redakcja.
+.bip-table {
+	th[scope="row"] {
+		font-weight: 600;
+	}
+}
+.bip-address {
+	white-space: normal;
+}

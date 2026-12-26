@@ -2,7 +2,7 @@
 /**
  * Polecenia wp-cli motywu (ładowane tylko w wierszu poleceń).
  *
- *   wp bip ustaw [klucz=wartość …]   – ustawienia BIP z tą samą walidacją co w panelu (inc/cli/ustaw.php)
+ *   wp bip ustaw [klucz=wartość …]   - ustawienia BIP z tą samą walidacją co w panelu (inc/cli/ustaw.php)
  *
  * @package WP_BIP
  */

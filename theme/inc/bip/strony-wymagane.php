@@ -4,7 +4,7 @@
  * Redakcja BIP, Instrukcja korzystania z BIP, Mapa strony, Informacje nieudostępnione w BIP,
  * Deklaracja dostępności, Ochrona danych osobowych (RODO).
  *
- * Opublikowane strony wymagane pojawiają się automatycznie w stałym menu stopki (Mapa strony – w nagłówku),
+ * Opublikowane strony wymagane pojawiają się automatycznie w stałym menu stopki (Mapa strony - w nagłówku),
  * patrz inc/bip/odnosniki.php. Szkic trafia tam dopiero po opublikowaniu przez redaktora.
  *
  * @package WP_BIP
@@ -17,11 +17,11 @@ defined( 'ABSPATH' ) || exit;
  */
 function wp_bip_required_pages(): array {
 	return array(
-		'redakcja'         => array( __( 'Redakcja BIP', 'wp-bip' ), 'redakcja-bip', 'template-redakcja.php', 'publish', __( 'Adres redakcji i osoby redagujące (§ 11 ust. 1 pkt 2–3 rozporządzenia). Dane z ustawień BIP.', 'wp-bip' ) ),
+		'redakcja'         => array( __( 'Redakcja BIP', 'wp-bip' ), 'redakcja-bip', 'template-redakcja.php', 'publish', __( 'Adres redakcji i osoby redagujące (§ 11 ust. 1 pkt 2-3 rozporządzenia). Dane z ustawień BIP.', 'wp-bip' ) ),
 		'instrukcja'       => array( __( 'Instrukcja korzystania z BIP', 'wp-bip' ), 'instrukcja-korzystania-z-bip', '', 'publish', __( 'Wymagana przez § 11 ust. 1 pkt 4. Kreator wstawia gotowy opis obsługi tego serwisu.', 'wp-bip' ) ),
-		'mapa'             => array( __( 'Mapa strony', 'wp-bip' ), 'mapa-strony', 'template-mapa.php', 'publish', __( 'Spis działów, dokumentów i stron – generowany automatycznie.', 'wp-bip' ) ),
+		'mapa'             => array( __( 'Mapa strony', 'wp-bip' ), 'mapa-strony', 'template-mapa.php', 'publish', __( 'Spis działów, dokumentów i stron - generowany automatycznie.', 'wp-bip' ) ),
 		'nieudostepnione'  => array( __( 'Informacje nieudostępnione w BIP', 'wp-bip' ), 'informacje-nieudostepnione-w-bip', '', 'draft', __( 'Jak uzyskać informację publiczną, której nie ma w BIP (wniosek). Szkic do uzupełnienia danymi podmiotu.', 'wp-bip' ) ),
-		'dostepnosc'       => array( __( 'Deklaracja dostępności', 'wp-bip' ), 'deklaracja-dostepnosci', '', 'draft', __( 'Wymagana ustawą o dostępności cyfrowej. Szkic według wzoru – do uzupełnienia.', 'wp-bip' ) ),
+		'dostepnosc'       => array( __( 'Deklaracja dostępności', 'wp-bip' ), 'deklaracja-dostepnosci', '', 'draft', __( 'Wymagana ustawą o dostępności cyfrowej. Szkic według wzoru - do uzupełnienia.', 'wp-bip' ) ),
 		'rodo'             => array( __( 'Ochrona danych osobowych (RODO)', 'wp-bip' ), 'ochrona-danych-osobowych', '', 'draft', __( 'Klauzula informacyjna (art. 13 RODO). Szkic do uzupełnienia.', 'wp-bip' ) ),
 	);
 }
@@ -129,7 +129,7 @@ function wp_bip_required_page_ids(): array {
 }
 
 /**
- * Stron wymaganych nie można przenieść do kosza ani usunąć (także szkiców) – znika „Przenieś do kosza”,
+ * Stron wymaganych nie można przenieść do kosza ani usunąć (także szkiców) - znika „Przenieś do kosza”,
  * a próba z listy lub akcji masowej kończy się odmową. Treść nadal można edytować.
  */
 add_filter(
@@ -186,7 +186,7 @@ function wp_bip_required_pages_screen(): void {
 				?>
 			</p></div>
 		<?php endif; ?>
-		<p><?php esc_html_e( 'Kreator tworzy brakujące strony z gotową treścią. Opublikowane strony pojawiają się automatycznie w stopce (Mapa strony – w menu w nagłówku); szkic pojawi się tam po opublikowaniu przez redaktora.', 'wp-bip' ); ?></p>
+		<p><?php esc_html_e( 'Kreator tworzy brakujące strony z gotową treścią. Opublikowane strony pojawiają się automatycznie w stopce (Mapa strony - w menu w nagłówku); szkic pojawi się tam po opublikowaniu przez redaktora.', 'wp-bip' ); ?></p>
 		<table class="widefat striped">
 			<caption class="screen-reader-text"><?php esc_html_e( 'Stan stron wymaganych', 'wp-bip' ); ?></caption>
 			<thead>
@@ -210,7 +210,7 @@ function wp_bip_required_pages_screen(): void {
 									| <a href="<?php echo esc_url( (string) get_edit_post_link( $page ) ); ?>"><?php esc_html_e( 'Edytuj', 'wp-bip' ); ?><span class="screen-reader-text"> <?php echo esc_html( $title ); ?></span></a>
 								<?php endif; ?>
 							<?php elseif ( $page ) : ?>
-								<span class="wp-bip-status wp-bip-status--warn"><?php esc_html_e( 'Szkic – do uzupełnienia', 'wp-bip' ); ?></span>
+								<span class="wp-bip-status wp-bip-status--warn"><?php esc_html_e( 'Szkic - do uzupełnienia', 'wp-bip' ); ?></span>
 								<?php if ( current_user_can( 'edit_post', $page->ID ) ) : ?>
 									<a href="<?php echo esc_url( (string) get_edit_post_link( $page ) ); ?>"><?php esc_html_e( 'Edytuj', 'wp-bip' ); ?><span class="screen-reader-text"> <?php echo esc_html( $title ); ?></span></a>
 								<?php endif; ?>
@@ -262,21 +262,21 @@ add_action(
 		if ( ! $problems && ! $menus && ! $dane && wp_bip_option( 'redaktorzy' ) ) {
 			return;
 		}
-		echo '<div class="notice notice-warning"><p><strong>' . esc_html__( 'BIP – do uzupełnienia:', 'wp-bip' ) . '</strong></p><ul class="ul-disc">';
+		echo '<div class="notice notice-warning"><p><strong>' . esc_html__( 'BIP - do uzupełnienia:', 'wp-bip' ) . '</strong></p><ul class="ul-disc">';
 		if ( $problems ) {
 			/* translators: %s: lista stron */
-			echo '<li>' . esc_html( sprintf( __( 'strony: %s', 'wp-bip' ), implode( ', ', $problems ) ) ) . ' – <a href="' . esc_url( admin_url( 'admin.php?page=wp-bip-strony' ) ) . '">' . esc_html__( 'kreator stron', 'wp-bip' ) . '</a></li>';
+			echo '<li>' . esc_html( sprintf( __( 'strony: %s', 'wp-bip' ), implode( ', ', $problems ) ) ) . ' - <a href="' . esc_url( admin_url( 'admin.php?page=wp-bip-strony' ) ) . '">' . esc_html__( 'kreator stron', 'wp-bip' ) . '</a></li>';
 		}
 		if ( $menus ) {
 			/* translators: %s: lista menu */
-			echo '<li>' . esc_html( sprintf( __( 'menu bez przypisania: %s', 'wp-bip' ), implode( ', ', $menus ) ) ) . ' – <a href="' . esc_url( admin_url( 'nav-menus.php?action=locations' ) ) . '">' . esc_html__( 'lokalizacje menu', 'wp-bip' ) . '</a></li>';
+			echo '<li>' . esc_html( sprintf( __( 'menu bez przypisania: %s', 'wp-bip' ), implode( ', ', $menus ) ) ) . ' - <a href="' . esc_url( admin_url( 'nav-menus.php?action=locations' ) ) . '">' . esc_html__( 'lokalizacje menu', 'wp-bip' ) . '</a></li>';
 		}
 		if ( $dane ) {
 			/* translators: %s: lista pól */
-			echo '<li>' . esc_html( sprintf( __( 'dane podmiotu: %s', 'wp-bip' ), implode( ', ', $dane ) ) ) . ' – <a href="' . esc_url( admin_url( 'admin.php?page=wp-bip' ) ) . '">' . esc_html__( 'ustawienia BIP', 'wp-bip' ) . '</a></li>';
+			echo '<li>' . esc_html( sprintf( __( 'dane podmiotu: %s', 'wp-bip' ), implode( ', ', $dane ) ) ) . ' - <a href="' . esc_url( admin_url( 'admin.php?page=wp-bip' ) ) . '">' . esc_html__( 'ustawienia BIP', 'wp-bip' ) . '</a></li>';
 		}
 		if ( ! wp_bip_option( 'redaktorzy' ) ) {
-			echo '<li>' . esc_html__( 'dane osób redagujących', 'wp-bip' ) . ' – <a href="' . esc_url( admin_url( 'admin.php?page=wp-bip' ) ) . '">' . esc_html__( 'ustawienia BIP', 'wp-bip' ) . '</a></li>';
+			echo '<li>' . esc_html__( 'dane osób redagujących', 'wp-bip' ) . ' - <a href="' . esc_url( admin_url( 'admin.php?page=wp-bip' ) ) . '">' . esc_html__( 'ustawienia BIP', 'wp-bip' ) . '</a></li>';
 		}
 		echo '</ul></div>';
 	}

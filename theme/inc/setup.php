@@ -9,7 +9,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Lokalizacje menu redagowanych w WordPressie – nazwy stałe między wersjami (nie zmieniać).
+ * Lokalizacje menu redagowanych w WordPressie - nazwy stałe między wersjami (nie zmieniać).
  * Menu w nagłówku i stopce są stałe i buduje je motyw (inc/bip/odnosniki.php).
  */
 function wp_bip_menu_locations(): array {
@@ -91,7 +91,7 @@ function wp_bip_term_has_posts( int $term_id, string $taxonomy ): bool {
 
 /**
  * Menu bez pustych działów: pozycja działu bez opublikowanych dokumentów znika razem ze swoimi podpozycjami,
- * a grupa bez adresu („#”), w której nic nie zostało – również. Dział na kolejny rok można więc dodać do menu
+ * a grupa bez adresu („#”), w której nic nie zostało - również. Dział na kolejny rok można więc dodać do menu
  * zawczasu: pojawi się po publikacji pierwszego dokumentu (także zaplanowanego). Filtr wp_bip_hide_empty_menu_terms.
  */
 add_filter(
@@ -101,7 +101,7 @@ add_filter(
 			return $items;
 		}
 		// Kandydaci do ukrycia: dział bez opublikowanych dokumentów (licząc poddziały) i pusta grupa „#”.
-		// Ukrywamy ich tylko wtedy, gdy nie mają żadnej widocznej podpozycji – dział bywa nagłówkiem grupy,
+		// Ukrywamy ich tylko wtedy, gdy nie mają żadnej widocznej podpozycji - dział bywa nagłówkiem grupy,
 		// pod którym w menu są pojedyncze dokumenty (np. „Organy szkoły” → „Dyrekcja”, „Rada Rodziców”).
 		// Od końca listy: podpozycje (zawsze po rodzicu) są rozstrzygnięte, zanim dojdziemy do rodzica.
 		$hidden  = array();
@@ -120,7 +120,7 @@ add_filter(
 );
 
 /*
- * Komentarze i pingi – wyłączone w całym serwisie.
+ * Komentarze i pingi - wyłączone w całym serwisie.
  */
 add_action(
 	'init',
@@ -153,7 +153,7 @@ add_action(
 );
 
 /*
- * Archiwa autorów nie istnieją w BIP (dane osób są w metryczce) – zwracamy 404 zamiast przekierowania.
+ * Archiwa autorów nie istnieją w BIP (dane osób są w metryczce) - zwracamy 404 zamiast przekierowania.
  */
 add_action(
 	'template_redirect',
@@ -184,7 +184,7 @@ add_filter(
 );
 
 /**
- * Wpisy w archiwum działu (kategorii) – tylko z bieżącego działu, bez działów podrzędnych.
+ * Wpisy w archiwum działu (kategorii) - tylko z bieżącego działu, bez działów podrzędnych.
  * Dział bez własnych wpisów pokazuje listę działów podrzędnych (szablon archive.php).
  */
 add_action(
@@ -211,7 +211,7 @@ add_filter(
 );
 
 /**
- * Opis strony (meta description) – zajawka, początek treści albo opis działu; strona główna: nazwa podmiotu
+ * Opis strony (meta description) - zajawka, początek treści albo opis działu; strona główna: nazwa podmiotu
  * (wp_bip_seo_description() w inc/bip/seo.php). Pomijany, gdy działa wtyczka SEO, która robi to sama.
  */
 add_action(
@@ -281,7 +281,7 @@ add_action(
 );
 
 /**
- * Bloki komentarzy nie są wyświetlane (komentarze w BIP są wyłączone) – np. domyślny widżet „Najnowsze komentarze”.
+ * Bloki komentarzy nie są wyświetlane (komentarze w BIP są wyłączone) - np. domyślny widżet „Najnowsze komentarze”.
  */
 add_filter(
 	'render_block',

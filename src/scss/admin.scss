@@ -373,6 +373,28 @@
 		max-width: 90ch;
 	}
 }
+.wp-bip-sec-repair {
+	margin: 8px 0;
+
+	label {
+		display: block;
+		max-width: 90ch;
+		margin-bottom: 8px;
+	}
+	p {
+		margin: 6px 0 0;
+		color: #50575e;
+	}
+}
+.wp-bip-sec-repair--all {
+	margin: 0 0 12px;
+	padding-bottom: 12px;
+	border-bottom: 1px solid #dcdcde;
+}
+.wp-bip-sec-fixable {
+	color: #50575e;
+}
+
 .wp-bip-sec-snippet-label {
 	margin: 8px 0 2px;
 	font-weight: 600;

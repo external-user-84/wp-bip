@@ -1,14 +1,14 @@
 // Kolory jako zmienne CSS: tryb jasny (domyślny) i ciemny.
 //
-// Tryb ciemny włącza się sam, gdy system/przeglądarka działa w ciemnym trybie (prefers-color-scheme) – także bez
+// Tryb ciemny włącza się sam, gdy system/przeglądarka działa w ciemnym trybie (prefers-color-scheme) - także bez
 // JavaScriptu. Wybór z przełącznika w pasku górnym zapisuje przeglądarka (inc/bip/tryb-ciemny.php ustawia
-// <html data-theme="dark|light"> przed narysowaniem strony). Tylko na ekranie – wydruk zawsze jasny.
+// <html data-theme="dark|light"> przed narysowaniem strony). Tylko na ekranie - wydruk zawsze jasny.
 //
 // Po tym pliku zmienne Sass $bip-* wskazują na zmienne CSS, więc reszta arkuszy (_header, _sidebar…) dostaje kolory
-// zależne od trybu bez zmian. Bootstrap jest już skompilowany wcześniej z literalnymi wartościami z _variables.scss –
+// zależne od trybu bez zmian. Bootstrap jest już skompilowany wcześniej z literalnymi wartościami z _variables.scss -
 // jego zmienne --bs-* nadpisujemy niżej. Kontrast tekstu w trybie ciemnym ≥ 7:1, obramowań kontrolek ≥ 3:1.
 
-$bip-blue: $bip-link; // tło przycisków i plakietek z białym tekstem – takie samo w obu trybach (6,4:1)
+$bip-blue: $bip-link; // tło przycisków i plakietek z białym tekstem - takie samo w obu trybach (6,4:1)
 
 @mixin wp-bip-light-colors {
 	--bip-bg: #fff;
@@ -69,7 +69,7 @@ $bip-blue: $bip-link; // tło przycisków i plakietek z białym tekstem – taki
 	--bip-warn-bg: #332701;
 	--bip-warn-border: #997404;
 	--bip-warn-text: #ffe69c;
-	// Znak BIP zostaje w oryginalnych barwach – na jasnej podkładce (czerwień na ciemnym tle ma kontrast 2,6:1).
+	// Znak BIP zostaje w oryginalnych barwach - na jasnej podkładce (czerwień na ciemnym tle ma kontrast 2,6:1).
 	--bip-logo-plate: #fff;
 	--bip-logo-pad: .25rem .5rem;
 	// Bootstrap (tabele, pola formularzy, stronicowanie, odnośniki).

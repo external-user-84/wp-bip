@@ -1,11 +1,11 @@
 <?php
 /**
  * Udostępnianie i wyszukiwarki (bez wtyczek SEO):
- * - Open Graph i karta X/Twitter – link do przetargu czy ogłoszenia wklejony na Facebooku pokazuje tytuł, opis
- *   i herb podmiotu (Wygląd → Dostosuj → Logo; bez herbu – znak BIP),
- * - dane strukturalne JSON-LD: podmiot (GovernmentOrganization – adres, telefon, e-mail, NIP, REGON z ustawień BIP),
+ * - Open Graph i karta X/Twitter - link do przetargu czy ogłoszenia wklejony na Facebooku pokazuje tytuł, opis
+ *   i herb podmiotu (Wygląd → Dostosuj → Logo; bez herbu - znak BIP),
+ * - dane strukturalne JSON-LD: podmiot (GovernmentOrganization - adres, telefon, e-mail, NIP, REGON z ustawień BIP),
  *   serwis z wyszukiwarką, ścieżka nawigacji i dokument (data udostępnienia i ostatniej zmiany).
- * Pomijane, gdy działa wtyczka SEO, która robi to sama (wp_bip_seo_plugin()). Opis strony – inc/setup.php.
+ * Pomijane, gdy działa wtyczka SEO, która robi to sama (wp_bip_seo_plugin()). Opis strony - inc/setup.php.
  *
  * @package WP_BIP
  */
@@ -25,10 +25,10 @@ function wp_bip_seo_description(): string {
 		$post = get_queried_object();
 		$text = post_password_required( $post ) ? '' : ( has_excerpt( $post ) ? $post->post_excerpt : wp_trim_words( excerpt_remove_blocks( strip_shortcodes( $post->post_content ) ), 30, '…' ) );
 	} elseif ( is_category() || is_tag() || is_tax() ) {
-		$text = term_description() ?: sprintf( /* translators: 1: dział, 2: podmiot */ __( 'Dział „%1$s” w Biuletynie Informacji Publicznej – %2$s.', 'wp-bip' ), single_term_title( '', false ), wp_bip_podmiot() );
+		$text = term_description() ?: sprintf( /* translators: 1: dział, 2: podmiot */ __( 'Dział „%1$s” w Biuletynie Informacji Publicznej - %2$s.', 'wp-bip' ), single_term_title( '', false ), wp_bip_podmiot() );
 	} elseif ( is_front_page() || is_home() ) {
 		/* translators: %s: podmiot */
-		$text = sprintf( __( 'Biuletyn Informacji Publicznej – %s. Informacja publiczna, ogłoszenia, przetargi i dokumenty.', 'wp-bip' ), wp_bip_podmiot() );
+		$text = sprintf( __( 'Biuletyn Informacji Publicznej - %s. Informacja publiczna, ogłoszenia, przetargi i dokumenty.', 'wp-bip' ), wp_bip_podmiot() );
 	}
 	return mb_substr( trim( (string) preg_replace( '/\s+/', ' ', wp_strip_all_tags( (string) $text ) ) ), 0, 300 );
 }
@@ -61,7 +61,7 @@ add_action(
 		$image = wp_bip_seo_image();
 		$tags  = array(
 			'og:type'        => $single ? 'article' : 'website',
-			'og:site_name'   => __( 'Biuletyn Informacji Publicznej', 'wp-bip' ) . ' – ' . wp_bip_podmiot(),
+			'og:site_name'   => __( 'Biuletyn Informacji Publicznej', 'wp-bip' ) . ' - ' . wp_bip_podmiot(),
 			'og:title'       => $single ? wp_strip_all_tags( get_the_title() ) : wp_get_document_title(),
 			'og:description' => wp_bip_seo_description(),
 			'og:url'         => is_string( $url ) ? $url : '',
@@ -129,7 +129,7 @@ function wp_bip_seo_schema(): array {
 			'@type'           => 'WebSite',
 			'@id'             => $home . '#serwis',
 			'url'             => $home,
-			'name'            => __( 'Biuletyn Informacji Publicznej', 'wp-bip' ) . ' – ' . wp_bip_podmiot(),
+			'name'            => __( 'Biuletyn Informacji Publicznej', 'wp-bip' ) . ' - ' . wp_bip_podmiot(),
 			'inLanguage'      => 'pl-PL',
 			'publisher'       => array( '@id' => $home . '#podmiot' ),
 			'potentialAction' => array(

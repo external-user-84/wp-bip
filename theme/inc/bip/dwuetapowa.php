@@ -1,13 +1,13 @@
 <?php
 /**
- * Weryfikacja dwuetapowa (2FA) – kody jednorazowe TOTP (RFC 6238) z aplikacji uwierzytelniającej
+ * Weryfikacja dwuetapowa (2FA) - kody jednorazowe TOTP (RFC 6238) z aplikacji uwierzytelniającej
  * oraz kody zapasowe. Zastępuje wtyczki typu Two Factor.
  *
  * - Każdy użytkownik włącza ją sam: Użytkownicy (Profil) → Weryfikacja dwuetapowa. Do czasu włączenia
  *   na każdym ekranie panelu widzi baner z zaleceniem.
  * - Logowanie: po poprawnym haśle WordPress nie tworzy sesji, tylko pyta o kod (15 minut, 5 prób; błędne kody
  *   liczą się do limitu nieudanych logowań). Kod z aplikacji działa jeden raz (ochrona przed powtórzeniem).
- * - Sekret jest zaszyfrowany kluczem z soli wp-config.php (sam zrzut bazy go nie ujawnia), kody zapasowe –
+ * - Sekret jest zaszyfrowany kluczem z soli wp-config.php (sam zrzut bazy go nie ujawnia), kody zapasowe -
  *   zapisane jako skróty haseł, każdy działa raz.
  * - Utrata telefonu i kodów: inny administrator wyłącza weryfikację w profilu konta. W ostateczności
  *   stała WP_BIP_DISABLE_2FA w wp-config.php wyłącza ją dla wszystkich (diagnostyka bezpieczeństwa to pokazuje).
@@ -60,7 +60,7 @@ function wp_bip_base32( string $data ): string {
 }
 
 /**
- * Kod TOTP (6 cyfr, krok 30 s, HMAC-SHA1 – standard obsługiwany przez wszystkie aplikacje).
+ * Kod TOTP (6 cyfr, krok 30 s, HMAC-SHA1 - standard obsługiwany przez wszystkie aplikacje).
  */
 function wp_bip_totp( string $secret, int $step ): string {
 	$hash   = hash_hmac( 'sha1', pack( 'J', $step ), $secret, true );
@@ -124,7 +124,7 @@ function wp_bip_2fa_check_recovery( int $user_id, string $code ): bool {
 	foreach ( $hashes as $i => $hash ) {
 		if ( is_string( $hash ) && wp_check_password( $code, $hash ) ) {
 			if ( 1 !== wp_bip_counter_incr( '2fa_rec|' . $user_id . '|' . md5( $hash ), DAY_IN_SECONDS ) ) {
-				return false; // ten sam kod zapasowy wysłany równolegle – działa tylko raz
+				return false; // ten sam kod zapasowy wysłany równolegle - działa tylko raz
 			}
 			unset( $hashes[ $i ] );
 			update_user_meta( $user_id, WP_BIP_2FA_CODES, array_values( $hashes ) );
@@ -178,7 +178,7 @@ function wp_bip_qr_svg( string $data, string $label ): string {
 		return '';
 	}
 	// Pojemność kodu QR wersji 10 w trybie bajtowym (dane większych wersji usuwa scripts/trim-vendor.mjs):
-	// poziom korekcji M, dla dłuższych danych L. Więcej się nie zmieści – zostaje klucz do przepisania.
+	// poziom korekcji M, dla dłuższych danych L. Więcej się nie zmieści - zostaje klucz do przepisania.
 	$length = strlen( $data );
 	$level  = $length <= WP_BIP_QR_BYTES ? 'M' : ( $length <= 271 ? 'L' : '' );
 	if ( '' === $level ) {
@@ -209,7 +209,7 @@ function wp_bip_qr_svg( string $data, string $label ): string {
 }
 
 /**
- * Adres otpauth:// dla aplikacji uwierzytelniającej. Nazwa wydawcy (podmiotu) występuje raz – w parametrze issuer –
+ * Adres otpauth:// dla aplikacji uwierzytelniającej. Nazwa wydawcy (podmiotu) występuje raz - w parametrze issuer -
  * a parametry domyślne (SHA1, 6 cyfr, 30 s) są pominięte, żeby adres zmieścił się w kodzie QR (WP_BIP_QR_BYTES).
  * Zbyt długa nazwa jest przycinana: polska litera po zakodowaniu zajmuje 6 bajtów. Nazwa: filtr wp_bip_2fa_issuer.
  */
@@ -223,7 +223,7 @@ function wp_bip_2fa_uri( WP_User $user, string $secret ): string {
 }
 
 /*
- * Logowanie: po poprawnym haśle – drugi krok zamiast sesji.
+ * Logowanie: po poprawnym haśle - drugi krok zamiast sesji.
  */
 add_filter(
 	'authenticate',
@@ -231,9 +231,9 @@ add_filter(
 		if ( ! $user instanceof WP_User || ! wp_bip_2fa_available() || ! wp_bip_2fa_enabled( $user->ID ) ) {
 			return $user;
 		}
-		// Poza formularzem logowania (np. wp_signon() wywołane przez inny kod) – bez drugiego kroku nie ma sesji.
+		// Poza formularzem logowania (np. wp_signon() wywołane przez inny kod) - bez drugiego kroku nie ma sesji.
 		if ( 'wp-login.php' !== ( $GLOBALS['pagenow'] ?? '' ) || empty( $_POST['log'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
-			return new WP_Error( 'wp_bip_2fa_required', __( '<strong>Błąd:</strong> to konto wymaga weryfikacji dwuetapowej – zaloguj się przez formularz logowania.', 'wp-bip' ) );
+			return new WP_Error( 'wp_bip_2fa_required', __( '<strong>Błąd:</strong> to konto wymaga weryfikacji dwuetapowej - zaloguj się przez formularz logowania.', 'wp-bip' ) );
 		}
 		$token = wp_generate_password( 40, false );
 		update_user_meta(
@@ -342,7 +342,7 @@ add_action(
 			exit;
 		}
 
-		// Licznik prób zwiększany atomowo PRZED sprawdzeniem kodu – równoległe żądania nie dostaną więcej niż 5 prób.
+		// Licznik prób zwiększany atomowo PRZED sprawdzeniem kodu - równoległe żądania nie dostaną więcej niż 5 prób.
 		$try = wp_bip_counter_incr( '2fa_tries|' . $user->ID . '|' . $data['hash'], 20 * MINUTE_IN_SECONDS );
 		$ok  = $try <= 5 && ( ( '' !== $code && wp_bip_2fa_check_totp( $user->ID, $code ) ) || ( '' !== $recovery && wp_bip_2fa_check_recovery( $user->ID, $recovery ) ) );
 		if ( ! $ok ) {
@@ -469,7 +469,7 @@ function wp_bip_2fa_handle(): void {
 
 		case 'codes':
 			if ( ! wp_bip_2fa_check_totp( $user->ID, $code ) ) {
-				wp_bip_2fa_result( array( 'notice' => array( 'error', __( 'Kod z aplikacji jest nieprawidłowy – nowe kody zapasowe nie zostały utworzone.', 'wp-bip' ) ) ) );
+				wp_bip_2fa_result( array( 'notice' => array( 'error', __( 'Kod z aplikacji jest nieprawidłowy - nowe kody zapasowe nie zostały utworzone.', 'wp-bip' ) ) ) );
 				return;
 			}
 			do_action( 'wp_bip_2fa_codes', $user->ID );
@@ -490,7 +490,7 @@ function wp_bip_2fa_handle(): void {
 			}
 			if ( ! wp_bip_2fa_check_totp( $user->ID, $code ) && ! wp_bip_2fa_check_recovery( $user->ID, $code ) ) {
 				do_action( 'wp_bip_2fa_failed', $user );
-				wp_bip_2fa_result( array( 'notice' => array( 'error', __( 'Kod jest nieprawidłowy – weryfikacja dwuetapowa pozostaje włączona.', 'wp-bip' ) ) ) );
+				wp_bip_2fa_result( array( 'notice' => array( 'error', __( 'Kod jest nieprawidłowy - weryfikacja dwuetapowa pozostaje włączona.', 'wp-bip' ) ) ) );
 				return;
 			}
 			wp_bip_2fa_disable( $user->ID );
@@ -530,7 +530,7 @@ function wp_bip_2fa_page(): void {
 
 		<?php if ( ! empty( $result['codes'] ) ) : ?>
 			<section class="wp-bip-2fa-box wp-bip-2fa-box--codes" aria-labelledby="wp-bip-2fa-codes-h">
-				<h2 id="wp-bip-2fa-codes-h"><?php esc_html_e( 'Kody zapasowe – zapisz je teraz', 'wp-bip' ); ?></h2>
+				<h2 id="wp-bip-2fa-codes-h"><?php esc_html_e( 'Kody zapasowe - zapisz je teraz', 'wp-bip' ); ?></h2>
 				<p><?php esc_html_e( 'Każdy kod działa jeden raz i zastępuje kod z aplikacji, gdy nie masz telefonu (zgubienie, wymiana, rozładowanie). Wydrukuj je albo zapisz w menedżerze haseł i przechowuj w bezpiecznym miejscu. Po opuszczeniu tej strony nie będzie można ich ponownie wyświetlić.', 'wp-bip' ); ?></p>
 				<ol class="wp-bip-2fa-codes">
 					<?php foreach ( $result['codes'] as $recovery ) : ?>
@@ -576,7 +576,7 @@ function wp_bip_2fa_page(): void {
 
 			<section class="wp-bip-2fa-box" aria-labelledby="wp-bip-2fa-off-h">
 				<h2 id="wp-bip-2fa-off-h"><?php esc_html_e( 'Wyłączenie weryfikacji dwuetapowej', 'wp-bip' ); ?></h2>
-				<p><?php esc_html_e( 'Niezalecane: do konta wystarczy wtedy samo hasło. Jeśli zmieniasz telefon – wyłącz weryfikację i od razu włącz ją ponownie na nowym urządzeniu.', 'wp-bip' ); ?></p>
+				<p><?php esc_html_e( 'Niezalecane: do konta wystarczy wtedy samo hasło. Jeśli zmieniasz telefon - wyłącz weryfikację i od razu włącz ją ponownie na nowym urządzeniu.', 'wp-bip' ); ?></p>
 				<form method="post">
 					<?php wp_nonce_field( 'wp_bip_2fa' ); ?>
 					<input type="hidden" name="wp_bip_2fa_action" value="disable">
@@ -620,9 +620,9 @@ function wp_bip_2fa_page(): void {
 		<?php else : ?>
 			<p class="wp-bip-2fa-state wp-bip-2fa-state--off">
 				<span class="dashicons dashicons-warning" aria-hidden="true"></span>
-				<?php esc_html_e( 'Weryfikacja dwuetapowa jest wyłączona – do konta wystarczy samo hasło.', 'wp-bip' ); ?>
+				<?php esc_html_e( 'Weryfikacja dwuetapowa jest wyłączona - do konta wystarczy samo hasło.', 'wp-bip' ); ?>
 			</p>
-			<p><?php esc_html_e( 'Po włączeniu przy logowaniu, oprócz hasła, wpisujesz kod z aplikacji w telefonie (zmienia się co 30 sekund). Ktoś, kto pozna Twoje hasło – np. z wycieku z innego serwisu albo z fałszywej wiadomości – nie zaloguje się bez Twojego telefonu. Przejęte konto redaktora pozwala zmieniać informacje publiczne w imieniu urzędu, dlatego weryfikację warto stosować na co dzień.', 'wp-bip' ); ?></p>
+			<p><?php esc_html_e( 'Po włączeniu przy logowaniu, oprócz hasła, wpisujesz kod z aplikacji w telefonie (zmienia się co 30 sekund). Ktoś, kto pozna Twoje hasło - np. z wycieku z innego serwisu albo z fałszywej wiadomości - nie zaloguje się bez Twojego telefonu. Przejęte konto redaktora pozwala zmieniać informacje publiczne w imieniu urzędu, dlatego weryfikację warto stosować na co dzień.', 'wp-bip' ); ?></p>
 			<p><?php esc_html_e( 'Potrzebujesz bezpłatnej aplikacji uwierzytelniającej, np. Google Authenticator, Microsoft Authenticator, 2FAS, Aegis lub FreeOTP (telefon), albo menedżera haseł obsługującego kody TOTP (np. Bitwarden, KeePassXC).', 'wp-bip' ); ?></p>
 			<form method="post">
 				<?php wp_nonce_field( 'wp_bip_2fa' ); ?>
@@ -643,7 +643,7 @@ function wp_bip_2fa_nag_needed(): bool {
 }
 
 function wp_bip_2fa_nag_text(): string {
-	return __( 'Twoje konto nie ma włączonej weryfikacji dwuetapowej. Bardzo zalecamy jej włączenie i stosowanie na co dzień w pracy z BIP – samo hasło można wykraść lub odgadnąć, a przejęte konto pozwala zmieniać informacje publiczne.', 'wp-bip' );
+	return __( 'Twoje konto nie ma włączonej weryfikacji dwuetapowej. Bardzo zalecamy jej włączenie i stosowanie na co dzień w pracy z BIP - samo hasło można wykraść lub odgadnąć, a przejęte konto pozwala zmieniać informacje publiczne.', 'wp-bip' );
 }
 
 add_action(
@@ -658,7 +658,7 @@ add_action(
 	1
 );
 
-// Edytor blokowy nie wyświetla admin_notices – ten sam komunikat jako stałe powiadomienie edytora.
+// Edytor blokowy nie wyświetla admin_notices - ten sam komunikat jako stałe powiadomienie edytora.
 add_action(
 	'enqueue_block_editor_assets',
 	function () {
@@ -687,7 +687,7 @@ add_action(
 		?>
 		<h2><?php esc_html_e( 'Weryfikacja dwuetapowa', 'wp-bip' ); ?></h2>
 		<p>
-			<?php echo wp_bip_2fa_enabled( $user->ID ) ? esc_html__( 'Włączona.', 'wp-bip' ) : esc_html__( 'Wyłączona – bardzo zalecamy jej włączenie.', 'wp-bip' ); ?>
+			<?php echo wp_bip_2fa_enabled( $user->ID ) ? esc_html__( 'Włączona.', 'wp-bip' ) : esc_html__( 'Wyłączona - bardzo zalecamy jej włączenie.', 'wp-bip' ); ?>
 			<a href="<?php echo esc_url( wp_bip_2fa_url() ); ?>"><?php esc_html_e( 'Zarządzaj weryfikacją dwuetapową', 'wp-bip' ); ?></a>
 		</p>
 		<?php

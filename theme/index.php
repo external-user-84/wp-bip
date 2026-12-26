@@ -16,7 +16,7 @@ wp_bip_layout_start();
 		single_post_title();
 	} else {
 		esc_html_e( 'Ostatnio dodane', 'wp-bip' );
-		// Strzałka (obrócona w dół) wskazuje listę poniżej – dekoracyjna, ukryta przed czytnikami ekranu.
+		// Strzałka (obrócona w dół) wskazuje listę poniżej - dekoracyjna, ukryta przed czytnikami ekranu.
 		echo wp_bip_icon( 'wdol', 'bip-icon--down' ); // phpcs:ignore WordPress.Security.EscapeOutput
 	}
 	?>

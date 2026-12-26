@@ -33,7 +33,7 @@ add_filter(
 );
 
 /**
- * Kolumna „Metryczka” na listach wpisów i stron – od razu widać informacje bez kompletu danych.
+ * Kolumna „Metryczka” na listach wpisów i stron - od razu widać informacje bez kompletu danych.
  */
 foreach ( array( 'post', 'page' ) as $wp_bip_type ) {
 	add_filter(
@@ -66,7 +66,7 @@ foreach ( array( 'post', 'page' ) as $wp_bip_type ) {
 				? sprintf( __( 'brakuje: %s', 'wp-bip' ), implode( ', ', $missing ) )
 				: __( 'metryczka kompletna', 'wp-bip' );
 
-			// Dokument nieopublikowany: najpierw jego stan, pod spodem – czy metryczka jest gotowa do publikacji.
+			// Dokument nieopublikowany: najpierw jego stan, pod spodem - czy metryczka jest gotowa do publikacji.
 			// Klasy: wp-bip-status--draft, wp-bip-status--pending, wp-bip-status--future.
 			$states = array(
 				'draft'   => __( 'Szkic', 'wp-bip' ),

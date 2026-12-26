@@ -96,7 +96,7 @@
 	gap: .5rem;
 }
 // Wyrównanie etykiet: strzałka grupy, strzałka obok linku i zwykły link zaczynają tekst w tym samym miejscu
-// (2rem od lewej). Przycisk obok linku ma 24 px szerokości – minimum WCAG 2.5.8.
+// (2rem od lewej). Przycisk obok linku ma 24 px szerokości - minimum WCAG 2.5.8.
 .bip-nav__row > .bip-nav__toggle:not(.bip-nav__toggle--label) {
 	justify-content: flex-end;
 	min-width: 1.5rem;
@@ -129,7 +129,7 @@
 		margin-bottom: 0;
 	}
 }
-// Dane identyfikacyjne podmiotu: etykieta z ikoną, pod nią wartość (wąska kolumna – układ pionowy).
+// Dane identyfikacyjne podmiotu: etykieta z ikoną, pod nią wartość (wąska kolumna - układ pionowy).
 .bip-dane {
 	display: grid;
 	gap: .375rem;

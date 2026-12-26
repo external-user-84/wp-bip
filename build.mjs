@@ -1,11 +1,11 @@
 /**
  * Build motywu „wp-bip”.
  *
- *   node build.mjs            – produkcyjny build do theme/assets/dist
- *   node build.mjs --dev      – bez minifikacji i PurgeCSS, z mapami źródeł
- *   node build.mjs --deploy   – build + synchronizacja theme/ -> wp-content/themes/wp-bip
- *   node build.mjs --watch    – przebudowa po każdej zmianie w src/ lub theme/
- *   node build.mjs --zip      – build + paczka dist/wp-bip-<wersja>.zip do dystrybucji
+ *   node build.mjs            - produkcyjny build do theme/assets/dist
+ *   node build.mjs --dev      - bez minifikacji i PurgeCSS, z mapami źródeł
+ *   node build.mjs --deploy   - build + synchronizacja theme/ -> wp-content/themes/wp-bip
+ *   node build.mjs --watch    - przebudowa po każdej zmianie w src/ lub theme/
+ *   node build.mjs --zip      - build + paczka dist/wp-bip-<wersja>.zip do dystrybucji
  */
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync, watch } from 'node:fs';
@@ -30,7 +30,7 @@ const DEPLOY = args.has( '--deploy' );
 const WATCH = args.has( '--watch' );
 const ZIP = args.has( '--zip' );
 
-// Usuwanie nieużywanych reguł z theme.css. Klasy z treści w bazie – content-classes.html (npm run content-classes),
+// Usuwanie nieużywanych reguł z theme.css. Klasy z treści w bazie - content-classes.html (npm run content-classes),
 // plus wzorce klas nadawanych przez WordPress (edytor, galerie, wyrównania) i skrypty motywu.
 const PURGE = {
 	content: [
@@ -112,7 +112,7 @@ function zip() {
 	const version = readFileSync( join( THEME, 'style.css' ), 'utf8' ).match( /^\s*Version:\s*(\S+)/m )?.[ 1 ] ?? 'dev';
 	const out = join( ROOT, 'dist' );
 	const stage = join( out, 'wp-bip' );
-	// Tylko własny katalog roboczy i paczka tej wersji – inne pliki w dist/ (np. starsze wydania) zostają.
+	// Tylko własny katalog roboczy i paczka tej wersji - inne pliki w dist/ (np. starsze wydania) zostają.
 	rmSync( stage, { recursive: true, force: true } );
 	rmSync( join( out, `wp-bip-${ version }.zip` ), { force: true } );
 	mkdirSync( stage, { recursive: true } );
@@ -125,7 +125,7 @@ function zip() {
 async function run() {
 	const started = Date.now();
 	if ( ! existsSync( join( THEME, 'vendor', 'autoload.php' ) ) ) {
-		console.warn( '[wp-bip] brak theme/vendor – uruchom `npm run vendor` (PDF nie zadziała)' );
+		console.warn( '[wp-bip] brak theme/vendor - uruchom `npm run vendor` (PDF nie zadziała)' );
 	}
 	mkdirSync( DIST, { recursive: true } );
 	await Promise.all( [ buildStyles(), buildScripts() ] );
@@ -135,7 +135,7 @@ async function run() {
 	if ( ZIP ) {
 		zip();
 	}
-	console.log( `[wp-bip] build ${ DEV ? 'dev' : 'prod' }${ DEPLOY ? ' + deploy' : '' } – ${ Date.now() - started } ms` );
+	console.log( `[wp-bip] build ${ DEV ? 'dev' : 'prod' }${ DEPLOY ? ' + deploy' : '' } - ${ Date.now() - started } ms` );
 }
 
 try {

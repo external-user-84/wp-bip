@@ -1,7 +1,7 @@
 <?php
 /**
  * Nagłówek: skróty klawiszowe (skip links), pasek górny z menu głównym (stałe: bip.gov.pl, strona podmiotu,
- * mapa strony – inc/bip/odnosniki.php) i przełącznikiem trybu ciemnego (inc/bip/tryb-ciemny.php), znak BIP
+ * mapa strony - inc/bip/odnosniki.php) i przełącznikiem trybu ciemnego (inc/bip/tryb-ciemny.php), znak BIP
  * z nazwą podmiotu i wyszukiwarka.
  * Na telefonie w pasku górnym zostaje sam przełącznik; menu główne (przenoszone skryptem), wyszukiwarka oraz menu
  * podmiotowe i przedmiotowe są w jednym rozwijanym panelu.
@@ -74,7 +74,7 @@ $wp_bip_header_links = wp_bip_header_links();
 				<?php if ( get_bloginfo( 'description' ) ) : ?>
 					<span class="bip-brand__desc"><?php bloginfo( 'description' ); ?></span>
 				<?php endif; ?>
-				<span class="visually-hidden"> – <?php esc_html_e( 'strona główna', 'wp-bip' ); ?></span>
+				<span class="visually-hidden"> - <?php esc_html_e( 'strona główna', 'wp-bip' ); ?></span>
 			</span>
 		</a>
 

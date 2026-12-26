@@ -63,7 +63,7 @@ function wp_bip_log( string $event, string $message, string $level = 'info', str
 		wp_bip_log_install();
 	}
 	$user = $user ?? wp_get_current_user();
-	// Próby bez zalogowania: najwyżej 30 wpisów na godzinę z jednej puli adresów (potem jeden wpis zbiorczy) –
+	// Próby bez zalogowania: najwyżej 30 wpisów na godzinę z jednej puli adresów (potem jeden wpis zbiorczy) -
 	// skrypt wysyłający tysiące żądań nie zapcha bazy.
 	if ( 'warning' === $level && ! ( $user && $user->exists() && is_user_logged_in() ) ) {
 		$n = wp_bip_counter_incr( 'log_anon|' . wp_bip_client_ip_bucket(), HOUR_IN_SECONDS );
@@ -114,7 +114,7 @@ add_action(
 add_action( 'wp_bip_login_locked', fn ( $username ) => wp_bip_log( 'login_locked', sprintf( /* translators: %s: login */ __( 'Logowanie wstrzymane po zbyt wielu nieudanych próbach (login „%s”).', 'wp-bip' ), wp_bip_log_login( $username ) ), 'warning', 'user', 0, new WP_User() ) );
 
 /**
- * Login z nieudanej próby do dziennika: istniejący – w całości (do 60 znaków), nieistniejący – zamaskowany.
+ * Login z nieudanej próby do dziennika: istniejący - w całości (do 60 znaków), nieistniejący - zamaskowany.
  * Ludzie często wpisują hasło w pole loginu; nie może ono trafić jawnym tekstem do dziennika i eksportu CSV.
  */
 function wp_bip_log_login( string $username ): string {
@@ -125,7 +125,7 @@ function wp_bip_log_login( string $username ): string {
 	/* translators: 1: pierwsze dwa znaki, 2: liczba znaków */
 	return sprintf( __( '%1$s… (nieistniejący, %2$d zn.)', 'wp-bip' ), mb_substr( $username, 0, 2 ), mb_strlen( $username ) );
 }
-add_action( 'wp_bip_reset_ignored', fn ( $why ) => wp_bip_log( 'reset_ignored', 'limit' === $why ? __( 'Odrzucono wniosek o reset hasła – limit wniosków z jednego adresu IP.', 'wp-bip' ) : __( 'Wniosek o reset hasła dla nieistniejącego konta.', 'wp-bip' ), 'warning', 'user', 0, new WP_User() ) );
+add_action( 'wp_bip_reset_ignored', fn ( $why ) => wp_bip_log( 'reset_ignored', 'limit' === $why ? __( 'Odrzucono wniosek o reset hasła - limit wniosków z jednego adresu IP.', 'wp-bip' ) : __( 'Wniosek o reset hasła dla nieistniejącego konta.', 'wp-bip' ), 'warning', 'user', 0, new WP_User() ) );
 add_action( 'wp_bip_blocked_login', fn ( $user ) => wp_bip_log( 'login_blocked', __( 'Próba logowania na zablokowane konto.', 'wp-bip' ), 'warning', 'user', $user->ID, new WP_User() ) );
 add_action( 'wp_bip_user_blocked', fn ( $id ) => wp_bip_log( 'user_blocked', sprintf( /* translators: %s: użytkownik */ __( 'Zablokowano konto: %s.', 'wp-bip' ), wp_bip_user_name( $id ) ), 'info', 'user', $id ) );
 add_action( 'wp_bip_user_unblocked', fn ( $id ) => wp_bip_log( 'user_unblocked', sprintf( /* translators: %s: użytkownik */ __( 'Odblokowano konto: %s.', 'wp-bip' ), wp_bip_user_name( $id ) ), 'info', 'user', $id ) );
@@ -166,6 +166,8 @@ add_action( 'wp_bip_redirect_deleted', fn ( $from ) => wp_bip_log( 'redirect_del
 add_action( 'wp_bip_backup_failed', fn ( $error ) => wp_bip_log( 'backup_failed', sprintf( /* translators: %s: błąd */ __( 'Codzienna kopia bazy nie powiodła się: %s', 'wp-bip' ), $error ), 'warning' ) );
 add_action( 'wp_bip_backup_done', fn ( $state ) => wp_bip_log( 'backup_done', sprintf( /* translators: 1: plik, 2: rozmiar */ __( 'Wykonano kopię bazy: %1$s (%2$s).', 'wp-bip' ), $state['file'], size_format( (int) $state['size'] ) ), 'info' ) );
 add_action( 'wp_bip_security_notice_sent', fn ( $count ) => wp_bip_log( 'security_notice', sprintf( /* translators: %d: liczba */ __( 'Wysłano powiadomienie o nowych problemach bezpieczeństwa (%d).', 'wp-bip' ), $count ), 'info' ) );
+add_action( 'wp_bip_security_fix', fn ( $title, $ok, $message ) => wp_bip_log( 'security_fix', sprintf( /* translators: 1: nazwa sprawdzenia, 2: wynik */ $ok ? __( 'Naprawa z diagnostyki bezpieczeństwa: %1$s. %2$s', 'wp-bip' ) : __( 'Nieudana naprawa z diagnostyki bezpieczeństwa: %1$s. %2$s', 'wp-bip' ), $title, $message ), $ok ? 'info' : 'warning' ), 10, 3 );
+add_action( 'wp_bip_security_fix_undone', fn ( $title, $ok, $message ) => wp_bip_log( 'security_fix_undone', sprintf( /* translators: 1: nazwa sprawdzenia, 2: wynik */ $ok ? __( 'Cofnięto naprawę z diagnostyki bezpieczeństwa: %1$s. %2$s', 'wp-bip' ) : __( 'Nie udało się cofnąć naprawy z diagnostyki bezpieczeństwa: %1$s. %2$s', 'wp-bip' ), $title, $message ), $ok ? 'info' : 'warning' ), 10, 3 );
 add_action( 'after_password_reset', fn ( $user ) => wp_bip_log( 'password_reset', __( 'Ustawiono nowe hasło (reset hasła).', 'wp-bip' ), 'info', 'user', $user->ID, $user ) );
 
 /*
@@ -241,7 +243,7 @@ add_action( 'activated_plugin', fn ( $plugin ) => wp_bip_log( 'plugin_activated'
 add_action( 'deactivated_plugin', fn ( $plugin ) => wp_bip_log( 'plugin_deactivated', sprintf( /* translators: %s: wtyczka */ __( 'Wyłączono wtyczkę: %s.', 'wp-bip' ), $plugin ), 'info' ) );
 add_action( 'switch_theme', fn ( $name ) => wp_bip_log( 'theme_switched', sprintf( /* translators: %s: motyw */ __( 'Zmieniono motyw na: %s.', 'wp-bip' ), $name ), 'info' ) );
 // Aktualizacja motywu: wersja sprzed instalacji (upgrader_pre_install działa tylko dla pobranej i rozpakowanej
-// paczki), wpis po zakończeniu – tylko gdy wersja w pliku faktycznie się zmieniła (WordPress woła
+// paczki), wpis po zakończeniu - tylko gdy wersja w pliku faktycznie się zmieniła (WordPress woła
 // upgrader_process_complete także po nieudanej aktualizacji).
 add_filter(
 	'upgrader_pre_install',
@@ -272,7 +274,7 @@ add_action(
 	10,
 	2
 );
-add_action( 'wp_bip_update_rejected', fn ( $package, $version ) => wp_bip_log( 'update_rejected', sprintf( /* translators: 1: wersja, 2: adres paczki */ __( 'Odrzucono paczkę aktualizacji wp-bip %1$s – suma kontrolna nie zgadza się z opublikowaną (%2$s).', 'wp-bip' ), $version, $package ), 'warning' ), 10, 2 );
+add_action( 'wp_bip_update_rejected', fn ( $package, $version ) => wp_bip_log( 'update_rejected', sprintf( /* translators: 1: wersja, 2: adres paczki */ __( 'Odrzucono paczkę aktualizacji wp-bip %1$s - suma kontrolna nie zgadza się z opublikowaną (%2$s).', 'wp-bip' ), $version, $package ), 'warning' ), 10, 2 );
 add_action( 'update_option_' . WP_BIP_OPTION, fn () => wp_bip_log( 'settings', __( 'Zmieniono ustawienia BIP.', 'wp-bip' ), 'info' ) );
 add_action( 'wp_update_nav_menu', fn ( $menu_id ) => wp_bip_log( 'menu_updated', sprintf( /* translators: %s: menu */ __( 'Zmieniono menu: %s.', 'wp-bip' ), wp_get_nav_menu_object( $menu_id )->name ?? $menu_id ), 'change', 'menu', (int) $menu_id ) );
 
@@ -321,11 +323,11 @@ add_action(
 		$days  = max( 30, (int) wp_bip_option( 'dziennik_dni' ) );
 		$table = wp_bip_log_table();
 		$wpdb->query( $wpdb->prepare( "DELETE FROM {$table} WHERE created < %s", gmdate( 'Y-m-d H:i:s', time() - $days * DAY_IN_SECONDS ) ) ); // phpcs:ignore
-		// Adresy IP prób bez zalogowania po 90 dniach skracane (IPv4 bez ostatniego oktetu, IPv6 do /48) – RODO.
+		// Adresy IP prób bez zalogowania po 90 dniach skracane (IPv4 bez ostatniego oktetu, IPv6 do /48) - RODO.
 		$old = gmdate( 'Y-m-d H:i:s', time() - 90 * DAY_IN_SECONDS );
 		$wpdb->query( $wpdb->prepare( "UPDATE {$table} SET ip = CONCAT(SUBSTRING_INDEX(ip, '.', 3), '.0') WHERE level = 'warning' AND user_id = 0 AND created < %s AND ip LIKE %s AND ip NOT LIKE %s", $old, '%.%.%.%', '%.0' ) ); // phpcs:ignore
 		$wpdb->query( $wpdb->prepare( "UPDATE {$table} SET ip = CONCAT(SUBSTRING_INDEX(ip, ':', 3), '::/48') WHERE level = 'warning' AND user_id = 0 AND created < %s AND ip LIKE %s AND ip NOT LIKE %s", $old, '%:%', '%/48' ) ); // phpcs:ignore
-		// Twardy limit wielkości: najwyżej 200 000 wpisów – nadmiar usuwany od najstarszych prób nieuprawnionych.
+		// Twardy limit wielkości: najwyżej 200 000 wpisów - nadmiar usuwany od najstarszych prób nieuprawnionych.
 		$count = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$table}" ); // phpcs:ignore
 		$max   = (int) apply_filters( 'wp_bip_log_max_rows', 200000 );
 		if ( $count > $max ) {
@@ -413,9 +415,9 @@ add_action(
 		foreach ( $rows as $row ) {
 			$row[0] = get_date_from_gmt( $row[0] );
 			// Komórka zaczynająca się od =, +, -, @ albo tabulatora byłaby w arkuszu formułą (treść pochodzi od użytkowników,
-			// np. login albo tytuł dokumentu) – apostrof na początku każe traktować ją jako tekst.
+			// np. login albo tytuł dokumentu) - apostrof na początku każe traktować ją jako tekst.
 			$row = array_map( fn ( $cell ) => preg_match( '/^[=+\-@\t\r]/', (string) $cell ) ? "'" . $cell : $cell, $row );
-			fputcsv( $out, $row, ';', '"', '' ); // Bez znaku ucieczki – cudzysłowy podwajane (RFC 4180, Excel).
+			fputcsv( $out, $row, ';', '"', '' ); // Bez znaku ucieczki - cudzysłowy podwajane (RFC 4180, Excel).
 		}
 		fclose( $out ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 		exit;
@@ -446,7 +448,7 @@ function wp_bip_log_page(): void {
 	?>
 	<div class="wrap">
 		<h1><?php esc_html_e( 'Dziennik zdarzeń BIP', 'wp-bip' ); ?></h1>
-		<p><?php esc_html_e( 'Dziennik jest prowadzony automatycznie (§ 16 rozporządzenia w sprawie BIP). Administrator powinien go kontrolować w każdy dzień roboczy – szczególnie pozycje „Próba nieuprawniona”.', 'wp-bip' ); ?></p>
+		<p><?php esc_html_e( 'Dziennik jest prowadzony automatycznie (§ 16 rozporządzenia w sprawie BIP). Administrator powinien go kontrolować w każdy dzień roboczy - szczególnie pozycje „Próba nieuprawniona”.', 'wp-bip' ); ?></p>
 		<form method="get" class="wp-bip-log-filters">
 			<input type="hidden" name="page" value="wp-bip-dziennik">
 			<label for="wp-bip-log-level"><?php esc_html_e( 'Rodzaj', 'wp-bip' ); ?></label>
@@ -496,7 +498,7 @@ function wp_bip_log_page(): void {
 								<a href="<?php echo esc_url( (string) get_edit_post_link( (int) $row->object_id ) ); ?>"><?php esc_html_e( 'Edytuj', 'wp-bip' ); ?></a>
 							<?php endif; ?>
 						</td>
-						<td><?php echo esc_html( $row->user_login ?: '–' ); ?></td>
+						<td><?php echo esc_html( $row->user_login ?: '-' ); ?></td>
 						<td><?php echo esc_html( $row->ip ); ?></td>
 					</tr>
 				<?php endforeach; ?>
@@ -526,7 +528,7 @@ add_action(
 	'wp_dashboard_setup',
 	function () {
 		if ( current_user_can( 'manage_options' ) ) {
-			wp_add_dashboard_widget( 'wp_bip_log', __( 'BIP – dziennik zdarzeń (24 h)', 'wp-bip' ), 'wp_bip_log_widget' );
+			wp_add_dashboard_widget( 'wp_bip_log', __( 'BIP - dziennik zdarzeń (24 h)', 'wp-bip' ), 'wp_bip_log_widget' );
 		}
 	}
 );

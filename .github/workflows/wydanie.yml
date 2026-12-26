@@ -1,0 +1,58 @@
+name: Wydanie
+
+# Tag vX.Y.Z tworzy wydanie z tą samą paczką ZIP, którą można pobrać z bip.com.pl.
+# Paczka nie jest tu budowana od nowa - inaczej miałaby inną sumę SHA-256 niż ta, którą sprawdza motyw.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Istniejący tag, np. v1.3.2'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  wydanie:
+    name: Wydanie z paczką ZIP
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Numer wersji
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Zły tag: $TAG"; exit 1; }
+          echo "WERSJA=${TAG#v}" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v7
+        with:
+          ref: refs/tags/${{ inputs.tag || github.ref_name }}
+          persist-credentials: false
+      - name: Paczka z bip.com.pl i jej suma SHA-256
+        run: |
+          curl -fsS --retry 3 -o wersja.json https://bip.com.pl/api/wersja.json
+          test "$(jq -r .version wersja.json)" = "$WERSJA" || { echo "Na bip.com.pl jest inna wersja niż $WERSJA"; exit 1; }
+          zip="wp-bip-$WERSJA.zip"
+          curl -fsS --retry 3 -o "$zip" "https://bip.com.pl/pobierz/$zip"
+          echo "$(jq -r .sha256 wersja.json)  $zip" | tee "$zip.sha256"
+          sha256sum -c "$zip.sha256"
+          test "$(unzip -p "$zip" wp-bip/style.css | sed -nE 's/^Version:[[:space:]]+([0-9.]+).*/\1/p')" = "$WERSJA"
+      - name: Opis zmian z CHANGELOG.md
+        run: |
+          awk -v w="$WERSJA" '/^## /{ok=($2==w);next} ok' CHANGELOG.md > opis.md
+          grep -q . opis.md || { echo "Brak opisu wersji $WERSJA w CHANGELOG.md"; exit 1; }
+          {
+            printf '\n## Instalacja\n\nPobierz **wp-bip-%s.zip** i wgraj w panelu WordPressa: Wygląd → Motywy → Dodaj motyw → Wyślij motyw na serwer. ' "$WERSJA"
+            printf 'Plików „Source code” nie wgrywaj do WordPressa - to same źródła, bez zbudowanych stylów i bibliotek.\n\n'
+            printf 'Suma SHA-256: `%s`\n' "$(jq -r .sha256 wersja.json)"
+          } >> opis.md
+      - name: Wydanie
+        run: |
+          pliki=("wp-bip-$WERSJA.zip" "wp-bip-$WERSJA.zip.sha256")
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" "${pliki[@]}" --clobber
+          else
+            gh release create "$TAG" "${pliki[@]}" --verify-tag --title "wp-bip $WERSJA" --notes-file opis.md
+          fi

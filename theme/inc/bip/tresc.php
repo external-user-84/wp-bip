@@ -1,12 +1,12 @@
 <?php
 /**
- * Treść dokumentów przy wyświetlaniu (bez zmian w bazie – rejestr zmian zostaje nietknięty):
- * - ramki (nagrania obrad, filmy, mapy) wczytywane dopiero po kliknięciu – do tego czasu żadnego połączenia
+ * Treść dokumentów przy wyświetlaniu (bez zmian w bazie - rejestr zmian zostaje nietknięty):
+ * - ramki (nagrania obrad, filmy, mapy) wczytywane dopiero po kliknięciu - do tego czasu żadnego połączenia
  *   z obcym serwisem (adres IP odwiedzającego, ciasteczka); YouTube w trybie bez ciasteczek (youtube-nocookie.com),
- * - ramki z serwisów spoza listy w ustawieniach BIP (wp_bip_frame_allowed()) – link do materiału,
+ * - ramki z serwisów spoza listy w ustawieniach BIP (wp_bip_frame_allowed()) - link do materiału,
  * - porządki w treściach przeniesionych ze starych systemów: puste akapity, puste linki (WCAG 2.4.4),
- *   kolejność nagłówków (WCAG 1.3.1 – tytuł dokumentu to h1, treść zaczyna się od h2),
- * - [audio] i [video] jako odtwarzacze przeglądarki (bez MediaElement.js – jego suwak głośności nie spełnia WCAG).
+ *   kolejność nagłówków (WCAG 1.3.1 - tytuł dokumentu to h1, treść zaczyna się od h2),
+ * - [audio] i [video] jako odtwarzacze przeglądarki (bez MediaElement.js - jego suwak głośności nie spełnia WCAG).
  *
  * @package WP_BIP
  */
@@ -27,7 +27,7 @@ function wp_bip_embed_kind( string $src ): string {
 }
 
 /**
- * Zaślepka ramki: tytuł, przycisk wczytania (theme.js wstawia ramkę dopiero po kliknięciu) i link do materiału –
+ * Zaślepka ramki: tytuł, przycisk wczytania (theme.js wstawia ramkę dopiero po kliknięciu) i link do materiału -
  * bez JavaScriptu przycisk jest ukryty, a link działa zawsze.
  *
  * @param array $frame src, title, host, width, height.
@@ -66,7 +66,7 @@ function wp_bip_embed_facade( array $frame ): string {
 			<span class="bip-embed__note">
 				<?php
 				/* translators: %s: adres serwera */
-				printf( esc_html__( 'Materiał wczyta się z serwisu %s dopiero po kliknięciu – wcześniej strona nie łączy się z tym serwisem.', 'wp-bip' ), esc_html( $frame['host'] ) );
+				printf( esc_html__( 'Materiał wczyta się z serwisu %s dopiero po kliknięciu - wcześniej strona nie łączy się z tym serwisem.', 'wp-bip' ), esc_html( $frame['host'] ) );
 				?>
 			</span>
 		</span>
@@ -76,10 +76,10 @@ function wp_bip_embed_facade( array $frame ): string {
 }
 
 /*
- * Ramki w treści: z serwisu z listy – zaślepka (w PDF link), spoza listy – link do materiału. Zmiana listy działa
+ * Ramki w treści: z serwisu z listy - zaślepka (w PDF link), spoza listy - link do materiału. Zmiana listy działa
  * od razu na wszystkie dokumenty. Zaślepka składa się z elementów dozwolonych wewnątrz akapitu (span, button, a),
  * więc kilka ramek w jednym akapicie (wpautop łączy sąsiednie wiersze przez <br>) daje poprawny HTML; akapit
- * zawierający samą ramkę jest usuwany, a <br> między ramką i sąsiednią treścią – zbędny przy zaślepce-bloku.
+ * zawierający samą ramkę jest usuwany, a <br> między ramką i sąsiednią treścią - zbędny przy zaślepce-bloku.
  */
 add_filter(
 	'the_content',
@@ -112,7 +112,7 @@ add_filter(
 							: sprintf( __( 'Materiał z serwisu %s', 'wp-bip' ), $host ) );
 				}
 				if ( wp_bip_frame_allowed( $src ) && ! wp_bip_pdf_rendering() ) {
-					// Znacznik zastępczy – <br> obok zaślepki usuwany niżej, zanim trafi tu jej kod.
+					// Znacznik zastępczy - <br> obok zaślepki usuwany niżej, zanim trafi tu jej kod.
 					$parts[] = wp_bip_embed_facade(
 						array(
 							'src'    => $src,
@@ -141,7 +141,7 @@ add_filter(
 );
 
 /*
- * Puste akapity (<p>&nbsp;</p>, <p><br></p>) z treści przeniesionych ze starych systemów – puste miejsce na stronie
+ * Puste akapity (<p>&nbsp;</p>, <p><br></p>) z treści przeniesionych ze starych systemów - puste miejsce na stronie
  * i w PDF.
  */
 add_filter(
@@ -151,7 +151,7 @@ add_filter(
 );
 
 /*
- * Puste linki (bez tekstu i obrazka) – czytnik ekranu ogłasza je jako „link” bez nazwy (WCAG 2.4.4).
+ * Puste linki (bez tekstu i obrazka) - czytnik ekranu ogłasza je jako „link” bez nazwy (WCAG 2.4.4).
  * Kotwice z id/name (cele odnośników wewnątrz dokumentu, np. do paragrafu) zostają.
  */
 add_filter(
@@ -171,7 +171,7 @@ add_filter(
 
 /*
  * Kolejność nagłówków (WCAG 1.3.1): tytuł dokumentu na stronie i w PDF to h1, więc treść zaczyna się od h2.
- * Treść z h1 (np. wklejona z Worda) – wszystkie nagłówki o poziom niżej; treść bez h2, a z h3 (dawne szablony) –
+ * Treść z h1 (np. wklejona z Worda) - wszystkie nagłówki o poziom niżej; treść bez h2, a z h3 (dawne szablony) -
  * o poziom wyżej.
  */
 add_filter(
@@ -191,7 +191,7 @@ add_filter(
 	22
 );
 
-// [audio] i [video] – odtwarzacze przeglądarki (klawiatura i czytniki ekranu działają w nich natywnie).
+// [audio] i [video] - odtwarzacze przeglądarki (klawiatura i czytniki ekranu działają w nich natywnie).
 add_filter( 'wp_audio_shortcode_library', '__return_empty_string' );
 add_filter( 'wp_video_shortcode_library', '__return_empty_string' );
 add_filter( 'wp_audio_shortcode_class', fn () => 'wp-audio-shortcode' );

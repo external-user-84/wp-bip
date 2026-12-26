@@ -21,7 +21,7 @@
 		align-items: center;
 		margin: 0;
 	}
-	// Separator – romb w kolorze odnośników (rysowany CSS, bez znaków spoza czcionek systemowych).
+	// Separator - romb w kolorze odnośników (rysowany CSS, bez znaków spoza czcionek systemowych).
 	.bip-nav__item:not(:last-child)::after {
 		content: "";
 		width: .45rem;

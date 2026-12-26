@@ -12,7 +12,7 @@ theme/
   inc/template-tags.php    ikony, daty, okruszki, paginacja, układ, tabele w treści
   inc/security.php         XML-RPC, REST users, edytor plików, nagłówki, KSES, typy plików, reguły serwera
   inc/bip/*.php            moduły BIP (ustawienia, metryczka, załączniki, rejestr, pdf, redakcja, mapa,
-                           strony wymagane + treści, edytor, konta, dwuetapowa, dziennik, bezpieczenstwo, poczta,
+                           strony wymagane + treści, edytor, konta, dwuetapowa, dziennik, bezpieczenstwo, naprawy, poczta,
                            odwiedziny, pliki, panel)
   template-parts/          entry, document, zalaczniki, metryczka (+ rejestr)
   template-redakcja.php    szablon „Redakcja BIP” (stała nazwa pliku)

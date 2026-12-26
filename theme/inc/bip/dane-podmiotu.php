@@ -1,9 +1,9 @@
 <?php
 /**
  * Dane identyfikacyjne i kontaktowe podmiotu (BIP → Ustawienia, pola obowiązkowe): adres, telefon, e-mail, NIP, REGON,
- * rachunek bankowy, adres do e-Doręczeń i godziny otwarcia (bez ePUAP – korespondencja elektroniczna przechodzi
+ * rachunek bankowy, adres do e-Doręczeń i godziny otwarcia (bez ePUAP - korespondencja elektroniczna przechodzi
  * na e-Doręczenia). Wartości są sprawdzane (sumy kontrolne NIP, REGON i IBAN, formaty) i tworzą sekcję
- * „Informacje o jednostce” w panelu bocznym – wszystkie w jednakowym układzie.
+ * „Informacje o jednostce” w panelu bocznym - wszystkie w jednakowym układzie.
  *
  * Zapis: klucze w opcji wp_bip_ustawienia (podmiot_adres, telefon, email, nip, regon, konto, edoreczenia, godziny).
  * Dawne dane z edytora (opcja bip_contact_data poprzedniego motywu) są jednorazowo przenoszone do tych pól.
@@ -18,14 +18,14 @@ defined( 'ABSPATH' ) || exit;
  */
 function wp_bip_dane_fields(): array {
 	return array(
-		'podmiot_adres' => array( __( 'Adres', 'wp-bip' ), 'adres', __( 'ulica i numer, kod pocztowy i miejscowość – każde w osobnym wierszu; nazwa podmiotu dodaje się sama', 'wp-bip' ), 'textarea' ),
+		'podmiot_adres' => array( __( 'Adres', 'wp-bip' ), 'adres', __( 'ulica i numer, kod pocztowy i miejscowość - każde w osobnym wierszu; nazwa podmiotu dodaje się sama', 'wp-bip' ), 'textarea' ),
 		'telefon'       => array( __( 'Telefon', 'wp-bip' ), 'telefon', __( 'np. 61 123 45 67', 'wp-bip' ), 'text' ),
 		'email'         => array( __( 'E-mail', 'wp-bip' ), 'email', __( 'adres do kontaktu z podmiotem, np. sekretariat@example.pl', 'wp-bip' ), 'text' ),
 		'nip'         => array( __( 'NIP', 'wp-bip' ), 'dokument', __( '10 cyfr, np. 1234563218', 'wp-bip' ), 'text' ),
 		'regon'       => array( __( 'REGON', 'wp-bip' ), 'dokument', __( '9 lub 14 cyfr', 'wp-bip' ), 'text' ),
 		'konto'       => array( __( 'Konto bankowe', 'wp-bip' ), 'konto', __( '26 cyfr numeru rachunku (NRB), spacje są dozwolone', 'wp-bip' ), 'text' ),
 		'edoreczenia' => array( __( 'Adres do e-Doręczeń', 'wp-bip' ), 'koperta', __( 'np. AE:PL-12345-67890-ABCDE-12', 'wp-bip' ), 'text' ),
-		'godziny'     => array( __( 'Godziny otwarcia', 'wp-bip' ), 'zegar', __( 'np. pn. – pt. 7:30–15:30 (każdy dzień w osobnym wierszu, jeśli godziny są różne)', 'wp-bip' ), 'textarea' ),
+		'godziny'     => array( __( 'Godziny otwarcia', 'wp-bip' ), 'zegar', __( 'np. pn. - pt. 7:30-15:30 (każdy dzień w osobnym wierszu, jeśli godziny są różne)', 'wp-bip' ), 'textarea' ),
 	);
 }
 
@@ -105,7 +105,7 @@ function wp_bip_dane_check( string $key, string $raw ): array {
 			return array( $v, is_email( $v ) ? '' : __( 'Adres e-mail jest nieprawidłowy.', 'wp-bip' ) );
 		case 'nip':
 			$v = wp_bip_digits( $raw );
-			return array( $v, wp_bip_valid_nip( $v ) ? '' : __( 'NIP jest nieprawidłowy (sprawdź cyfry – suma kontrolna się nie zgadza).', 'wp-bip' ) );
+			return array( $v, wp_bip_valid_nip( $v ) ? '' : __( 'NIP jest nieprawidłowy (sprawdź cyfry - suma kontrolna się nie zgadza).', 'wp-bip' ) );
 		case 'regon':
 			$v = wp_bip_digits( $raw );
 			return array( $v, wp_bip_valid_regon( $v ) ? '' : __( 'REGON jest nieprawidłowy (9 lub 14 cyfr, suma kontrolna się nie zgadza).', 'wp-bip' ) );
@@ -123,7 +123,7 @@ function wp_bip_dane_check( string $key, string $raw ): array {
 }
 
 /**
- * Sanityzacja pól przy zapisie ustawień: puste lub błędne pole – komunikat i zachowanie poprzedniej wartości.
+ * Sanityzacja pól przy zapisie ustawień: puste lub błędne pole - komunikat i zachowanie poprzedniej wartości.
  *
  * @param array $input    Dane z formularza.
  * @param array $previous Zapisane ustawienia.
@@ -257,7 +257,7 @@ function wp_bip_migrate_contact_data(): bool {
 	}
 	$settings = (array) get_option( WP_BIP_OPTION, array() );
 	$lines    = array_values( array_filter( array_map( 'trim', explode( "\n", html_entity_decode( wp_strip_all_tags( str_ireplace( array( '<br>', '<br/>', '<br />', '</p>' ), "\n", $html ) ), ENT_QUOTES ) ) ) ) );
-	// Dane inspektora ochrony danych (IOD) nie są danymi podmiotu – wszystko od nagłówka IOD pomijamy
+	// Dane inspektora ochrony danych (IOD) nie są danymi podmiotu - wszystko od nagłówka IOD pomijamy
 	// (powinny być na stronie RODO).
 	foreach ( $lines as $i => $line ) {
 		if ( preg_match( '/^(inspektor|iod\b|ochrona danych|dane kontaktowe (do )?(inspektora|iod))/iu', $line ) ) {
@@ -277,7 +277,7 @@ function wp_bip_migrate_contact_data(): bool {
 			$settings['email'] = sanitize_email( html_entity_decode( $m[1] ) );
 		}
 	}
-	// NIP, REGON, konto, e-Doręczenia i godziny otwarcia – tylko gdy wartość przechodzi walidację pola.
+	// NIP, REGON, konto, e-Doręczenia i godziny otwarcia - tylko gdy wartość przechodzi walidację pola.
 	$labeled = array(
 		'nip'         => '/^NIP\b\W*(.+)$/iu',
 		'regon'       => '/^REGON\b\W*(.+)$/iu',
@@ -317,7 +317,7 @@ function wp_bip_migrate_contact_data(): bool {
 				&& ! preg_match( '/(^tel|^fax|^faks|^e-?mail|^mail|@|^NIP\b|^REGON\b|^KRS\b|^godziny|AE:PL-|\d{2}\s?\d{4}\s?\d{4}\s?\d{4}\s?\d{4}\s?\d{4}\s?\d{4})/iu', $line ),
 			ARRAY_FILTER_USE_BOTH
 		);
-		// Początkowe wiersze bez cyfr to nazwa podmiotu (bywa w kilku wierszach) – nazwa jest dodawana automatycznie,
+		// Początkowe wiersze bez cyfr to nazwa podmiotu (bywa w kilku wierszach) - nazwa jest dodawana automatycznie,
 		// więc z adresu ją usuwamy; gdy pole nazwy jest puste, trafia do niego.
 		$name = array();
 		while ( $address && ! preg_match( '/\d/', reset( $address ) ) ) {
@@ -328,7 +328,7 @@ function wp_bip_migrate_contact_data(): bool {
 		}
 		$settings['podmiot_adres'] = implode( "\n", $address );
 	}
-	// Zapis z pominięciem walidacji formularza (dane z poprzedniego motywu) – filtr zdejmowany tylko na czas zapisu.
+	// Zapis z pominięciem walidacji formularza (dane z poprzedniego motywu) - filtr zdejmowany tylko na czas zapisu.
 	global $wp_filter;
 	$hook    = 'sanitize_option_' . WP_BIP_OPTION;
 	$saved   = $wp_filter[ $hook ] ?? null;

@@ -44,7 +44,7 @@ $wp_bip_newest   = $wp_bip_register ? $wp_bip_register[0]['revision']->ID : 0;
 	<div class="bip-docinfo__panel" id="bip-rejestr">
 		<?php if ( $wp_bip_register ) : ?>
 			<table class="bip-rejestr">
-				<caption class="visually-hidden"><?php esc_html_e( 'Rejestr zmian dokumentu – od najnowszej', 'wp-bip' ); ?></caption>
+				<caption class="visually-hidden"><?php esc_html_e( 'Rejestr zmian dokumentu - od najnowszej', 'wp-bip' ); ?></caption>
 				<thead>
 					<tr>
 						<th scope="col"><?php esc_html_e( 'Data zmiany', 'wp-bip' ); ?></th>

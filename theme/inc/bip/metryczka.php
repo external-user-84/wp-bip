@@ -84,7 +84,7 @@ function wp_bip_metryczka_metabox( WP_Post $post ): void {
 	$osoba = (string) get_post_meta( $post->ID, '_bip_osoba_sporzadzajaca', true );
 	$data  = (string) get_post_meta( $post->ID, '_bip_data_wytworzenia', true );
 
-	// Podpowiedzi z dotychczasowych wpisów (WCAG 3.3.7 – bez ponownego przepisywania tych samych danych).
+	// Podpowiedzi z dotychczasowych wpisów (WCAG 3.3.7 - bez ponownego przepisywania tych samych danych).
 	global $wpdb;
 	$hints = $wpdb->get_col( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		$wpdb->prepare(
@@ -189,7 +189,7 @@ function wp_bip_metryczka_posted(): array {
 
 /**
  * Publikacja bez kompletnej metryczki jest wstrzymywana: nowa informacja zostaje szkicem, a w już
- * opublikowanej puste pole nie nadpisuje zapisanej wartości. Zamiast białego ekranu – komunikat w panelu.
+ * opublikowanej puste pole nie nadpisuje zapisanej wartości. Zamiast białego ekranu - komunikat w panelu.
  */
 add_filter(
 	'wp_insert_post_data',
@@ -197,7 +197,7 @@ add_filter(
 		if ( ! in_array( $data['post_type'], wp_bip_post_types(), true ) || ! in_array( $data['post_status'], array( 'publish', 'future' ), true ) ) {
 			return $data;
 		}
-		// Import, cron i wp-cli publikują bez formularza – domyślnie bez sprawdzania (filtr pozwala to zmienić).
+		// Import, cron i wp-cli publikują bez formularza - domyślnie bez sprawdzania (filtr pozwala to zmienić).
 		$required = is_user_logged_in() && ! wp_doing_cron() && ! ( defined( 'WP_IMPORTING' ) && WP_IMPORTING ) && ! ( defined( 'WP_CLI' ) && WP_CLI );
 		if ( ! apply_filters( 'wp_bip_require_metryczka', $required, $data, $postarr ) ) {
 			return $data;
@@ -208,7 +208,7 @@ add_filter(
 			return $data;
 		}
 
-		// Edytor blokowy zapisuje wpis przez REST, a pola metryczki (meta box) – osobnym żądaniem chwilę później.
+		// Edytor blokowy zapisuje wpis przez REST, a pola metryczki (meta box) - osobnym żądaniem chwilę później.
 		// Przy REST bez metryczki w żądaniu sprawdzenie przechodzi więc na zapis meta boksu (niżej, save_post).
 		if ( defined( 'REST_REQUEST' ) && REST_REQUEST && ! wp_bip_metryczka_form_submitted() ) {
 			return $data;
@@ -275,7 +275,7 @@ add_action(
 			return;
 		}
 		delete_transient( 'wp_bip_notice_' . get_current_user_id() );
-		echo '<div class="notice notice-error" role="alert"><p><strong>' . esc_html__( 'Informacja nie została opublikowana – zapisano ją jako szkic.', 'wp-bip' ) . '</strong> ' . esc_html__( 'Uzupełnij w metryczce:', 'wp-bip' ) . '</p><ul class="ul-disc">';
+		echo '<div class="notice notice-error" role="alert"><p><strong>' . esc_html__( 'Informacja nie została opublikowana - zapisano ją jako szkic.', 'wp-bip' ) . '</strong> ' . esc_html__( 'Uzupełnij w metryczce:', 'wp-bip' ) . '</p><ul class="ul-disc">';
 		foreach ( (array) $missing as $label ) {
 			echo '<li>' . esc_html( $label ) . '</li>';
 		}
@@ -347,7 +347,7 @@ add_action(
  */
 function wp_bip_metryczka_rows( WP_Post $post, ?WP_Post $revision = null ): array {
 	$source = $revision ?? $post;
-	// Rewizje sprzed wersjonowania metryczki nie mają własnych pól – wtedy pokazujemy dane dokumentu.
+	// Rewizje sprzed wersjonowania metryczki nie mają własnych pól - wtedy pokazujemy dane dokumentu.
 	$meta = static fn ( string $key ) => (string) get_post_meta( metadata_exists( 'post', $source->ID, $key ) ? $source->ID : $post->ID, $key, true );
 	$empty  = '<span class="bip-empty">' . esc_html__( '(brak danych)', 'wp-bip' ) . '</span>';
 

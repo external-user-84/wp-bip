@@ -2,10 +2,10 @@
 /**
  * Tryb ciemny.
  *
- * Domyślnie strona podąża za ustawieniem systemu i przeglądarki (prefers-color-scheme) – samym CSS-em, więc działa
+ * Domyślnie strona podąża za ustawieniem systemu i przeglądarki (prefers-color-scheme) - samym CSS-em, więc działa
  * także bez JavaScriptu. Przełącznik w pasku górnym zapisuje wybór w localStorage („wp-bip-motyw”); wybór taki sam
  * jak ustawienie systemu usuwa zapis i strona znów podąża za systemem. Skrypt w <head> ustawia <html data-theme>
- * przed narysowaniem strony (bez mignięcia jasnego tła) – pamięć podręczna stron nie przeszkadza, bo wybór jest
+ * przed narysowaniem strony (bez mignięcia jasnego tła) - pamięć podręczna stron nie przeszkadza, bo wybór jest
  * tylko po stronie przeglądarki. Kolory: src/scss/_colors.scss, obsługa przycisku: src/js/theme.js.
  * Wydruk i PDF są zawsze jasne.
  *
@@ -18,10 +18,10 @@ const WP_BIP_THEME_STORAGE = 'wp-bip-motyw';
 
 /**
  * Atrybuty wyłączające skrypt motywu z „optymalizacji” wtyczek pamięci podręcznej: LiteSpeed Cache
- * (data-no-optimize – łączenie i minifikacja, data-no-defer – „Load JS Deferred/Delayed”), Autoptimize (data-noptimize),
+ * (data-no-optimize - łączenie i minifikacja, data-no-defer - „Load JS Deferred/Delayed”), Autoptimize (data-noptimize),
  * Cloudflare Rocket Loader (data-cfasync). Opóźnienie do pierwszego ruchu myszy zostawiało <html class="no-js">:
  * przełącznik trybu był ukryty, a zapamiętany tryb ciemny włączał się z opóźnieniem. Skrypty motywu są małe
- * i już zoptymalizowane – nie ma czego zyskać.
+ * i już zoptymalizowane - nie ma czego zyskać.
  *
  * @return array<string,string>
  */
@@ -35,7 +35,7 @@ function wp_bip_no_optimize_attributes(): array {
 }
 
 /**
- * Treść pierwszego skryptu w <head> – stała, więc CSP dopuszcza ją skrótem SHA-256 (bez 'unsafe-inline').
+ * Treść pierwszego skryptu w <head> - stała, więc CSP dopuszcza ją skrótem SHA-256 (bez 'unsafe-inline').
  */
 function wp_bip_head_script(): string {
 	return "(function(d){d.classList.replace('no-js','js');try{var t=localStorage.getItem('" . esc_js( WP_BIP_THEME_STORAGE ) . "');if(t==='dark'||t==='light')d.setAttribute('data-theme',t)}catch(e){}})(document.documentElement)";
@@ -60,7 +60,7 @@ add_action(
 	0
 );
 
-// Skrypt motywu (theme.js: przełącznik trybu, menu na telefonie, zaślepki ramek) – też bez opóźniania.
+// Skrypt motywu (theme.js: przełącznik trybu, menu na telefonie, zaślepki ramek) - też bez opóźniania.
 add_filter(
 	'wp_script_attributes',
 	function ( array $attributes ): array {
@@ -70,7 +70,7 @@ add_filter(
 
 /**
  * Przełącznik „Tryb jasny [☀ ☾] Tryb ciemny”: jeden przycisk role="switch", nazwa dostępna „Tryb ciemny”
- * (napis po prawej), stan w aria-checked. Napis „Tryb jasny” i pigułka – tylko wizualnie. Na telefonie widać
+ * (napis po prawej), stan w aria-checked. Napis „Tryb jasny” i pigułka - tylko wizualnie. Na telefonie widać
  * samą pigułkę (napisy ukryte wizualnie, nazwa zostaje). Bez JavaScriptu przycisk jest ukryty.
  */
 function wp_bip_theme_switch(): void {

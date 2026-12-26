@@ -1,16 +1,16 @@
 <?php
 /**
- * Codzienna kopia bazy danych – uzupełnienie kopii hostingu (rozporządzenie w sprawie BIP, § 18: kopia co najmniej
+ * Codzienna kopia bazy danych - uzupełnienie kopii hostingu (rozporządzenie w sprawie BIP, § 18: kopia co najmniej
  * raz na dobę). Odrębny nośnik nadal zapewnia hosting; ta kopia pozwala szybko cofnąć np. przypadkowe usunięcie
  * albo zniszczenie treści przez przejęte konto, także gdy hosting odtwarza kopie dopiero na zgłoszenie.
  *
- * - Zrzut SQL (gzip) tabel serwisu (prefiks $wpdb->prefix) w czystym PHP – bez mysqldump i exec(), więc działa też
+ * - Zrzut SQL (gzip) tabel serwisu (prefiks $wpdb->prefix) w czystym PHP - bez mysqldump i exec(), więc działa też
  *   na hostingu z wyłączonymi funkcjami powłoki. Spójny stan (transakcja z migawką InnoDB), wiersze czytane partiami
- *   po kluczu głównym – bez ładowania tabel do pamięci i bez spowolnienia na dużych tabelach.
+ *   po kluczu głównym - bez ładowania tabel do pamięci i bez spowolnienia na dużych tabelach.
  * - Katalog poza WWW: wp_bip_private_dir() + /kopie-bazy (0700). Zostaje WP_BIP_BACKUP_KEEP najnowszych plików
  *   (domyślnie 7, stała w wp-config.php).
  * - WP-Cron codziennie ok. 2:30 czasu serwisu; ustawienie „kopia_bazy” w BIP → Ustawienia. Stan w opcji
- *   wp_bip_kopia – widoczny w diagnostyce (BIP → Bezpieczeństwo, „Kopie zapasowe”), błąd trafia do dziennika.
+ *   wp_bip_kopia - widoczny w diagnostyce (BIP → Bezpieczeństwo, „Kopie zapasowe”), błąd trafia do dziennika.
  *   Ręcznie: wp eval 'print_r( wp_bip_backup_run() );'.
  * - Odtworzenie: wp db import <(gunzip -c plik.sql.gz) albo gunzip -c plik.sql.gz | mysql nazwa_bazy.
  *
@@ -53,9 +53,9 @@ function wp_bip_backup_run(): array {
 	$start = microtime( true );
 	if ( ! function_exists( 'gzopen' ) ) {
 		delete_option( 'wp_bip_kopia_blokada' );
-		return wp_bip_backup_state( array( 'error' => __( 'Serwer nie ma rozszerzenia PHP zlib – kopia bazy nie może zostać spakowana.', 'wp-bip' ) ) );
+		return wp_bip_backup_state( array( 'error' => __( 'Serwer nie ma rozszerzenia PHP zlib - kopia bazy nie może zostać spakowana.', 'wp-bip' ) ) );
 	}
-	// Losowy człon w nazwie – adresu kopii nie da się odgadnąć nawet, gdyby katalog był dostępny z sieci.
+	// Losowy człon w nazwie - adresu kopii nie da się odgadnąć nawet, gdyby katalog był dostępny z sieci.
 	$file  = $dir . '/baza-' . wp_date( 'Ymd-His' ) . '-' . wp_generate_password( 12, false ) . '.sql.gz';
 	$gz    = gzopen( $file . '.tmp', 'wb6' );
 	if ( ! $gz ) {
@@ -64,7 +64,7 @@ function wp_bip_backup_run(): array {
 	}
 
 	$tables = $wpdb->get_col( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $wpdb->prefix ) . '%' ) );
-	// Bez dodawania %-znaczników WordPressa (wpdb::_real_escape) – psułyby treści zawierające „%”.
+	// Bez dodawania %-znaczników WordPressa (wpdb::_real_escape) - psułyby treści zawierające „%”.
 	$quote = fn ( $value ) => null === $value ? 'NULL' : "'" . $wpdb->remove_placeholder_escape( $wpdb->_real_escape( (string) $value ) ) . "'";
 	gzwrite( $gz, '-- Kopia bazy ' . DB_NAME . ' (' . home_url() . '), ' . wp_date( 'Y-m-d H:i:s' ) . "\n-- WP BIP " . WP_BIP_VERSION . "\nSET NAMES " . $wpdb->charset . ";\nSET FOREIGN_KEY_CHECKS=0;\n\n" );
 	$wpdb->query( 'START TRANSACTION WITH CONSISTENT SNAPSHOT' ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
@@ -80,7 +80,7 @@ function wp_bip_backup_run(): array {
 		$last = null;
 		for ( $offset = 0; ; $offset += 1000 ) {
 			if ( '' !== $pk ) {
-				// Partie po kluczu głównym – każda tak samo szybka, bez przewijania wcześniejszych wierszy (LIMIT offset).
+				// Partie po kluczu głównym - każda tak samo szybka, bez przewijania wcześniejszych wierszy (LIMIT offset).
 				$where = null === $last ? '' : " WHERE `{$pk}` > " . $quote( $last );
 				$rows  = $wpdb->get_results( "SELECT * FROM `{$table}`{$where} ORDER BY `{$pk}` LIMIT 1000", ARRAY_A ); // phpcs:ignore WordPress.DB
 			} else {
@@ -157,7 +157,7 @@ add_action(
  */
 function wp_bip_backup_check(): array {
 	$title   = __( 'Kopie zapasowe', 'wp-bip' );
-	$law     = __( 'Rozporządzenie w sprawie BIP (§ 18) wymaga kopii bezpieczeństwa sporządzanych co najmniej raz dziennie i przechowywanych na odrębnym nośniku – to zapewnia hosting; motyw dodatkowo codziennie kopiuje bazę danych na serwerze.', 'wp-bip' );
+	$law     = __( 'Rozporządzenie w sprawie BIP (§ 18) wymaga kopii bezpieczeństwa sporządzanych co najmniej raz dziennie i przechowywanych na odrębnym nośniku - to zapewnia hosting; motyw dodatkowo codziennie kopiuje bazę danych na serwerze.', 'wp-bip' );
 	$hosting = __( 'Potwierdź u hostingu: codzienne kopie plików i bazy, przechowywane poza serwerem serwisu, przez co najmniej 30 dni. Raz na kwartał przetestuj odtworzenie kopii (np. na osobnej domenie testowej).', 'wp-bip' );
 	if ( ! wp_bip_option( 'kopia_bazy' ) ) {
 		return wp_bip_sec_item( 'backups', 10, 'info', $title, __( 'Codzienna kopia bazy wykonywana przez motyw jest wyłączona (BIP → Ustawienia).', 'wp-bip' ) . ' ' . $law, array( $hosting ) );
@@ -190,6 +190,6 @@ function wp_bip_backup_check(): array {
 		wp_bip_backup_dir()
 	);
 	return time() - (int) $state['time'] > 2 * DAY_IN_SECONDS
-		? wp_bip_sec_item( 'backups', 10, 'warning', $title, $text . ' ' . __( 'Kopia jest starsza niż 2 dni – zadania cron nie uruchamiają się (sprawdź pozycję „WP-Cron”).', 'wp-bip' ), array( $hosting ) )
+		? wp_bip_sec_item( 'backups', 10, 'warning', $title, $text . ' ' . __( 'Kopia jest starsza niż 2 dni - zadania cron nie uruchamiają się (sprawdź pozycję „WP-Cron”).', 'wp-bip' ), array( $hosting ) )
 		: wp_bip_sec_item( 'backups', 10, 'ok', $title, $text . ' ' . $law, array( $hosting ) );
 }

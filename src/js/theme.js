@@ -113,7 +113,7 @@
 		sync();
 	}
 
-	// Skróty: cel w zwiniętym panelu – najpierw go rozwijamy, potem przenosimy fokus.
+	// Skróty: cel w zwiniętym panelu - najpierw go rozwijamy, potem przenosimy fokus.
 	doc.querySelectorAll( '.bip-skiplinks a[href^="#"]' ).forEach( ( link ) => {
 		link.addEventListener( 'click', ( event ) => {
 			const target = doc.getElementById( link.getAttribute( 'href' ).slice( 1 ) );
@@ -132,7 +132,7 @@
 		} );
 	} );
 
-	// Metryczka / rejestr zmian – jeden panel otwarty naraz (ponowne kliknięcie zwija).
+	// Metryczka / rejestr zmian - jeden panel otwarty naraz (ponowne kliknięcie zwija).
 	doc.querySelectorAll( '[data-bip-panels]' ).forEach( ( group ) => {
 		const buttons = group.querySelectorAll( '[data-bip-panel-toggle]' );
 		buttons.forEach( ( button ) => {
@@ -186,7 +186,7 @@
 	markScrollable();
 	window.addEventListener( 'resize', markScrollable, { passive: true } );
 
-	// Ramki wczytywane po kliknięciu (inc/bip/tresc.php) – do tego czasu bez połączeń z obcym serwisem.
+	// Ramki wczytywane po kliknięciu (inc/bip/tresc.php) - do tego czasu bez połączeń z obcym serwisem.
 	doc.querySelectorAll( '[data-bip-embed]' ).forEach( ( box ) => {
 		const button = box.querySelector( '.bip-embed__load' );
 		if ( ! button ) {

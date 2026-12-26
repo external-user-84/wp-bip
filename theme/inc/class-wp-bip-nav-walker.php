@@ -77,10 +77,10 @@ class WP_BIP_Nav_Walker extends Walker_Nav_Menu {
 				esc_html( $title )
 			);
 		} elseif ( $is_group ) {
-			// Pozycja bez adresu i bez podmenu (zaślepka) – tekst, nie martwy odnośnik.
+			// Pozycja bez adresu i bez podmenu (zaślepka) - tekst, nie martwy odnośnik.
 			$output .= '<span class="bip-nav__link bip-nav__link--text">' . esc_html( $title ) . '</span>';
 		} else {
-			// Przycisk „Rozwiń” stoi przed linkiem w kodzie i na ekranie – Tab przechodzi po kolei (WCAG 2.4.3).
+			// Przycisk „Rozwiń” stoi przed linkiem w kodzie i na ekranie - Tab przechodzi po kolei (WCAG 2.4.3).
 			if ( $has_children ) {
 				$output .= sprintf(
 					'<button type="button" class="bip-nav__toggle" aria-expanded="%1$s" aria-controls="%2$s">%3$s<span class="visually-hidden">%4$s</span></button>',

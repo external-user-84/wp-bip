@@ -2,7 +2,7 @@
 /**
  * Licznik odwiedzin informacji. Zliczanie po stronie przeglądarki (navigator.sendBeacon do REST API),
  * więc działa także z pamięcią podręczną stron i pomija większość botów. Ta sama karta liczy się raz
- * (sessionStorage), a z jednego adresu ta sama informacja – raz na godzinę (wp_bip_visit_first()).
+ * (sessionStorage), a z jednego adresu ta sama informacja - raz na godzinę (wp_bip_visit_first()).
  * Bez ciasteczek i bez zapisywania adresów IP. Adres licznika w stronie jest podpisany (wp_bip_visit_sig()).
  *
  * @package WP_BIP
@@ -28,7 +28,7 @@ add_action(
 					if ( ! wp_bip_option( 'licznik' ) || ! $post || 'publish' !== $post->post_status || ! in_array( $post->post_type, wp_bip_post_types(), true ) || post_password_required( $post ) ) {
 						return new WP_Error( 'wp_bip_odwiedziny', 'Brak informacji.', array( 'status' => 404 ) );
 					}
-					// Podpis z adresu w stronie (z ostatnich 8 dni – strony bywają tyle w pamięci podręcznej) – licznika
+					// Podpis z adresu w stronie (z ostatnich 8 dni - strony bywają tyle w pamięci podręcznej) - licznika
 					// nie da się wołać „z palca” bez pobrania strony.
 					$sig   = (string) $request->get_param( 'p' );
 					$valid = false;
@@ -46,19 +46,19 @@ add_action(
 );
 
 /**
- * Czy to pierwsze w tej godzinie wejście z tego adresu (IPv6 – pula /64) na tę informację. Powtórzone żądania,
+ * Czy to pierwsze w tej godzinie wejście z tego adresu (IPv6 - pula /64) na tę informację. Powtórzone żądania,
  * np. pętla nabijająca licznik, kończą się odczytem bez zapisu do bazy; po 300 różnych informacjach w godzinę
- * (przeglądanie przez robota) adres przestaje być liczony. Adresu IP nie zapisujemy – klucz to skrót z solą.
+ * (przeglądanie przez robota) adres przestaje być liczony. Adresu IP nie zapisujemy - klucz to skrót z solą.
  */
 function wp_bip_visit_first( int $post_id ): bool {
-	// IPv6 – pula /48 (przydział jednego łącza), żeby jedno łącze nie dawało tysięcy „różnych” odwiedzających.
+	// IPv6 - pula /48 (przydział jednego łącza), żeby jedno łącze nie dawało tysięcy „różnych” odwiedzających.
 	$key  = 'wp_bip_odw_' . substr( wp_hash( wp_bip_client_ip_bucket( 48 ) . '|' . gmdate( 'YmdH' ) ), 0, 24 );
 	$seen = get_transient( $key );
 	$seen = is_array( $seen ) ? $seen : array();
 	if ( in_array( $post_id, $seen, true ) || count( $seen ) >= 300 ) {
 		return false;
 	}
-	// Najwyżej 5000 nowych odwiedzających na godzinę (tyle wierszy w tabeli opcji) – zalew z wielu adresów
+	// Najwyżej 5000 nowych odwiedzających na godzinę (tyle wierszy w tabeli opcji) - zalew z wielu adresów
 	// zatrzymuje liczenie do następnej godziny zamiast zapychać bazę.
 	if ( ! $seen && wp_bip_counter_incr( 'odw_new|' . gmdate( 'YmdH' ), HOUR_IN_SECONDS ) > (int) apply_filters( 'wp_bip_visit_hourly_cap', 5000 ) ) {
 		return false;
@@ -82,7 +82,7 @@ function wp_bip_count_visit( int $post_id ): int {
 }
 
 /**
- * Atrybut dla skryptu motywu – adres licznika bieżącej informacji.
+ * Atrybut dla skryptu motywu - adres licznika bieżącej informacji.
  */
 function wp_bip_visit_attr( WP_Post $post ): string {
 	if ( ! wp_bip_option( 'licznik' ) || is_preview() || wp_bip_current_revision() ) {

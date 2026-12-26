@@ -1,5 +1,5 @@
 /**
- * Generuje theme/inc/icons-data.php – wybrane ikony Bootstrap Icons (MIT) jako treść <symbol> sprite'a SVG.
+ * Generuje theme/inc/icons-data.php - wybrane ikony Bootstrap Icons (MIT) jako treść <symbol> sprite'a SVG.
  * Uruchamiane ręcznie po zmianie listy: node scripts/icons.mjs
  */
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -41,7 +41,7 @@ const ICONS = {
 	ksiezyc: 'moon-stars-fill',
 };
 
-let php = "<?php\n/**\n * Ikony (Bootstrap Icons, licencja MIT) – plik generowany: node scripts/icons.mjs. Nie edytować ręcznie.\n *\n * @package WP_BIP\n */\n\ndefined( 'ABSPATH' ) || exit;\n\nreturn array(\n";
+let php = "<?php\n/**\n * Ikony (Bootstrap Icons, licencja MIT) - plik generowany: node scripts/icons.mjs. Nie edytować ręcznie.\n *\n * @package WP_BIP\n */\n\ndefined( 'ABSPATH' ) || exit;\n\nreturn array(\n";
 for ( const [ name, file ] of Object.entries( ICONS ) ) {
 	const svg = readFileSync( join( ROOT, 'node_modules/bootstrap-icons/icons', `${ file }.svg` ), 'utf8' );
 	const inner = svg.replace( /^[\s\S]*?<svg[^>]*>/, '' ).replace( /<\/svg>\s*$/, '' ).replace( /\s+/g, ' ' ).trim();

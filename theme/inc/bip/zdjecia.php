@@ -1,12 +1,12 @@
 <?php
 /**
  * Zdjęcia wgrywane do BIP:
- * - bez metadanych (RODO): z oryginału znikają EXIF i XMP – współrzędne GPS, model i numer seryjny aparatu
+ * - bez metadanych (RODO): z oryginału znikają EXIF i XMP - współrzędne GPS, model i numer seryjny aparatu
  *   lub telefonu, autor, data, opisy, miniatura. WordPress czyści metadane tylko w mniejszych wersjach zdjęcia,
  *   a oryginał (np. zdjęcie nieruchomości z telefonu urzędnika) zostawia bez zmian.
  *   Bezstratnie: usuwane są całe segmenty pliku, obraz nie jest ponownie kompresowany (skany zachowują jakość).
  *   Obrót z EXIF zostaje (minimalny blok EXIF z samą orientacją). JPEG, PNG i WebP; wyłączenie: filtr wp_bip_strip_metadata.
- * - mniejsze wersje zdjęć JPEG (miniatury, rozmiary w treści) jako WebP – kilkadziesiąt procent mniej danych;
+ * - mniejsze wersje zdjęć JPEG (miniatury, rozmiary w treści) jako WebP - kilkadziesiąt procent mniej danych;
  *   plik załącznika (oryginał albo jego wersja „-scaled”) zostaje w swoim formacie. Wyłączenie: filtr wp_bip_webp_sizes.
  *
  * @package WP_BIP
@@ -54,7 +54,7 @@ function wp_bip_strip_metadata( string $file, string $mime ): bool {
 
 /**
  * JPEG: bez APP1 (EXIF, XMP), APP13 (IPTC) i komentarzy. Zostają APP0 (JFIF), APP2 (profil kolorów ICC),
- * APP14 (Adobe – kolory CMYK) i dane obrazu. Uszkodzony plik – null (bez zmian).
+ * APP14 (Adobe - kolory CMYK) i dane obrazu. Uszkodzony plik - null (bez zmian).
  */
 function wp_bip_strip_jpeg( string $data ): ?string {
 	if ( ! str_starts_with( $data, "\xFF\xD8" ) ) {
@@ -79,11 +79,11 @@ function wp_bip_strip_jpeg( string $data ): ?string {
 		}
 		$pos += $size + 2;
 	}
-	// Bez znacznika początku danych obrazu (SOS) plik jest uszkodzony albo nietypowy – zostaje bez zmian.
+	// Bez znacznika początku danych obrazu (SOS) plik jest uszkodzony albo nietypowy - zostaje bez zmian.
 	if ( $pos + 4 > $len || "\xFF\xDA" !== substr( $data, $pos, 2 ) ) {
 		return null;
 	}
-	// Orientacja zaraz po JFIF (APP0) albo na początku pliku – tam szukają jej przeglądarki i WordPress.
+	// Orientacja zaraz po JFIF (APP0) albo na początku pliku - tam szukają jej przeglądarki i WordPress.
 	$at = $kept && "\xFF\xE0" === substr( $kept[0], 0, 2 ) ? 1 : 0;
 	array_splice( $kept, $at, 0, array( wp_bip_exif_orientation_segment( $orientation ) ) );
 	return "\xFF\xD8" . implode( '', $kept ) . substr( $data, $pos );
@@ -167,7 +167,7 @@ function wp_bip_strip_webp( string $data ): ?string {
 			return null;
 		}
 		if ( 'VP8X' === $type && $size >= 1 ) {
-			$chunk[8] = chr( ord( $chunk[8] ) & ~0x0C ); // Flagi: bit 3 – EXIF, bit 2 – XMP.
+			$chunk[8] = chr( ord( $chunk[8] ) & ~0x0C ); // Flagi: bit 3 - EXIF, bit 2 - XMP.
 		}
 		if ( 'EXIF' !== $type && 'XMP ' !== $type ) {
 			$body .= $chunk;
@@ -179,13 +179,13 @@ function wp_bip_strip_webp( string $data ): ?string {
 
 /*
  * Mniejsze wersje zdjęć JPEG zapisywane jako WebP (WordPress robi to sam po wskazaniu formatu; edytor obrazów
- * musi obsługiwać WebP – inaczej WordPress zostaje przy JPEG).
+ * musi obsługiwać WebP - inaczej WordPress zostaje przy JPEG).
  */
 add_filter(
 	'image_editor_output_format',
 	function ( array $formats, $filename = null ) {
 		// Tylko mniejsze wersje (zapisywane bez nazwy pliku). Z nazwą WordPress pyta o plik załącznika: oryginał,
-		// wersję pomniejszoną do 2560 px („-scaled”) albo obróconą – te zostają w formacie wgranego pliku.
+		// wersję pomniejszoną do 2560 px („-scaled”) albo obróconą - te zostają w formacie wgranego pliku.
 		if ( is_string( $filename ) && '' !== $filename ) {
 			return $formats;
 		}

@@ -4,14 +4,14 @@
  *
  * WordPress pyta o aktualizacje motywów tylko wordpress.org. Nagłówek „Update URI: https://bip.com.pl/”
  * w style.css sprawia, że wordpress.org pomija ten motyw (nikt nie podsunie „aktualizacji” cudzego motywu
- * o tej samej nazwie katalogu), a WordPress woła filtr `update_themes_bip.com.pl` – tu odpowiadamy danymi
+ * o tej samej nazwie katalogu), a WordPress woła filtr `update_themes_bip.com.pl` - tu odpowiadamy danymi
  * z pliku wersji na bip.com.pl. Dalej działa zwykły mechanizm WordPressa: komunikat o nowej wersji,
  * przycisk „Zaktualizuj”, automatyczne aktualizacje.
  *
  * - Zapytania (plik wersji i pobranie paczki) nie zawierają adresu serwisu: własny User-Agent zamiast
  *   domyślnego „WordPress/x; adres strony”.
  * - Paczka musi leżeć w https://bip.com.pl/pobierz/, a przed rozpakowaniem sprawdzamy jej sumę SHA-256
- *   z pliku wersji – uszkodzony albo podmieniony plik nie zostanie zainstalowany.
+ *   z pliku wersji - uszkodzony albo podmieniony plik nie zostanie zainstalowany.
  * - Wyłączenie: define( 'WP_BIP_DISABLE_UPDATE_CHECK', true ); w wp-config.php (wtedy motyw nie łączy się
  *   z bip.com.pl wcale, a o nowych wersjach trzeba dowiadywać się z https://bip.com.pl/zmiany/).
  *
@@ -134,7 +134,7 @@ function wp_bip_update_download( $reply, $package, $upgrader, $hook_extra = arra
 	$updating = get_template() === ( $hook_extra['theme'] ?? '' );
 	if ( ! $is_ours ) {
 		if ( ! $updating ) {
-			return $reply; // Np. instalacja z adresu ZIP – zwykła ścieżka WordPressa.
+			return $reply; // Np. instalacja z adresu ZIP - zwykła ścieżka WordPressa.
 		}
 		delete_site_transient( 'update_themes' );
 		return new WP_Error( 'wp_bip_update_unknown', __( 'Nie można potwierdzić paczki aktualizacji wp-bip. Sprawdź aktualizacje ponownie w Kokpit → Aktualizacje i spróbuj jeszcze raz.', 'wp-bip' ) );
@@ -155,16 +155,16 @@ function wp_bip_update_download( $reply, $package, $upgrader, $hook_extra = arra
 		delete_option( WP_BIP_UPDATE_OPTION );
 		delete_site_transient( 'update_themes' );
 		do_action( 'wp_bip_update_rejected', $package, (string) ( $known['version'] ?? '' ) );
-		return new WP_Error( 'wp_bip_update_checksum', __( 'Pobrana paczka wp-bip ma inną sumę kontrolną niż opublikowana na bip.com.pl – aktualizacja została przerwana. Spróbuj ponownie za kilka minut. Jeśli błąd się powtarza, napisz na kontakt@bip.com.pl.', 'wp-bip' ) );
+		return new WP_Error( 'wp_bip_update_checksum', __( 'Pobrana paczka wp-bip ma inną sumę kontrolną niż opublikowana na bip.com.pl - aktualizacja została przerwana. Spróbuj ponownie za kilka minut. Jeśli błąd się powtarza, napisz na kontakt@bip.com.pl.', 'wp-bip' ) );
 	}
 	return $file;
 }
 add_filter( 'upgrader_pre_download', 'wp_bip_update_download', 10, 4 );
 
 /**
- * Pobranie paczki do pliku tymczasowego – zamiast download_url(), które wysyła User-Agent z adresem serwisu
+ * Pobranie paczki do pliku tymczasowego - zamiast download_url(), które wysyła User-Agent z adresem serwisu
  * i podąża za przekierowaniami. Tu: User-Agent bez adresu, bez przekierowań (nieaktualna paczka na bip.com.pl
- * przekierowuje na stronę /pobierz/ – to znaczy „tej wersji już nie ma”, a nie „podmieniony plik”).
+ * przekierowuje na stronę /pobierz/ - to znaczy „tej wersji już nie ma”, a nie „podmieniony plik”).
  *
  * @param string $package Adres paczki z https://bip.com.pl/pobierz/.
  * @return string|WP_Error Ścieżka pliku tymczasowego albo błąd.
@@ -194,7 +194,7 @@ function wp_bip_update_fetch_package( string $package ) {
 		return $response;
 	}
 	if ( ( $code >= 300 && $code < 400 ) || 404 === $code || 410 === $code ) {
-		return new WP_Error( 'wp_bip_update_gone', __( 'Ta wersja wp-bip nie jest już do pobrania – w międzyczasie ukazała się nowsza. Odśwież stronę Kokpit → Aktualizacje i zaktualizuj ponownie.', 'wp-bip' ) );
+		return new WP_Error( 'wp_bip_update_gone', __( 'Ta wersja wp-bip nie jest już do pobrania - w międzyczasie ukazała się nowsza. Odśwież stronę Kokpit → Aktualizacje i zaktualizuj ponownie.', 'wp-bip' ) );
 	}
 	/* translators: %d: kod odpowiedzi HTTP */
 	return new WP_Error( 'http_' . $code, sprintf( __( 'Serwer bip.com.pl odpowiedział kodem %d.', 'wp-bip' ), $code ) );

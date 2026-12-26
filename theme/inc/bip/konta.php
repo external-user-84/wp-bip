@@ -1,12 +1,12 @@
 <?php
 /**
- * Konta redaktorów: blokowanie zamiast usuwania (zastępuje wtyczkę Block User Account – te same klucze meta,
+ * Konta redaktorów: blokowanie zamiast usuwania (zastępuje wtyczkę Block User Account - te same klucze meta,
  * więc istniejące blokady działają dalej) oraz ochrona przed zgadywaniem haseł.
  *
  * - Konta, które wprowadzały lub zmieniały informacje (są autorami wpisów, rewizji lub plików), nie mogą zostać usunięte:
  *   ich dane są częścią metryczek i rejestru zmian. Takie konto się blokuje.
  * - Blokada: user_status = deactive, opcjonalnie powód (user_status_message) i data wygaśnięcia (block_expiry_date).
- * - Po 5 nieudanych logowaniach z jednego adresu IP na dany login – 15 minut przerwy.
+ * - Po 5 nieudanych logowaniach z jednego adresu IP na dany login - 15 minut przerwy.
  *
  * @package WP_BIP
  */
@@ -212,7 +212,7 @@ add_action(
 		} elseif ( 'odblokowane' === $msg ) {
 			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Konto odblokowane.', 'wp-bip' ) . '</p></div>';
 		}
-		echo '<div class="notice notice-info"><p>' . esc_html__( 'Konta osób, które wprowadzały lub zmieniały informacje w BIP, nie mogą być usunięte (ich dane są w metryczkach i rejestrze zmian). Zamiast usuwać – zablokuj konto.', 'wp-bip' ) . '</p></div>';
+		echo '<div class="notice notice-info"><p>' . esc_html__( 'Konta osób, które wprowadzały lub zmieniały informacje w BIP, nie mogą być usunięte (ich dane są w metryczkach i rejestrze zmian). Zamiast usuwać - zablokuj konto.', 'wp-bip' ) . '</p></div>';
 	}
 );
 
@@ -242,7 +242,7 @@ function wp_bip_user_profile_block( WP_User $user ): void {
 			<th scope="row"><label for="wp-bip-block-expiry"><?php esc_html_e( 'Blokada do', 'wp-bip' ); ?></label></th>
 			<td>
 				<input type="datetime-local" id="wp-bip-block-expiry" name="wp_bip_block_expiry" value="<?php echo esc_attr( $expiry ); ?>" aria-describedby="wp-bip-block-expiry-opis">
-				<p class="description" id="wp-bip-block-expiry-opis"><?php esc_html_e( 'Puste pole – blokada bezterminowa.', 'wp-bip' ); ?></p>
+				<p class="description" id="wp-bip-block-expiry-opis"><?php esc_html_e( 'Puste pole - blokada bezterminowa.', 'wp-bip' ); ?></p>
 			</td>
 		</tr>
 	</table>
@@ -274,13 +274,13 @@ add_action(
  * Ochrona przed zgadywaniem haseł (transienty, bez dodatkowych tabel):
  * - 5 nieudanych prób na 15 minut dla pary IP + login (zgadywanie hasła do jednego konta),
  * - 20 nieudanych prób na 15 minut z jednego IP dla dowolnych loginów (credential stuffing).
- * Blokada dotyczy wyłącznie adresu IP atakującego – nie da się nią odciąć prawowitego użytkownika. Adresy IPv6
- * liczą się pulami /64 (jedno łącze dostaje zwykle całą pulę – inaczej każda próba mogłaby iść z innego adresu).
+ * Blokada dotyczy wyłącznie adresu IP atakującego - nie da się nią odciąć prawowitego użytkownika. Adresy IPv6
+ * liczą się pulami /64 (jedno łącze dostaje zwykle całą pulę - inaczej każda próba mogłaby iść z innego adresu).
  */
 const WP_BIP_LOGIN_LIMIT    = 5;
 const WP_BIP_LOGIN_IP_LIMIT = 20;
 
-// wp_bip_client_ip() i wp_bip_client_ip_bucket() – inc/security.php (zaufani pośrednicy, PROXY_REMOTE_ADDR).
+// wp_bip_client_ip() i wp_bip_client_ip_bucket() - inc/security.php (zaufani pośrednicy, PROXY_REMOTE_ADDR).
 
 function wp_bip_login_key( string $login ): string {
 	return 'wp_bip_login_' . md5( wp_bip_client_ip_bucket() . '|' . strtolower( $login ) );
@@ -311,7 +311,7 @@ add_filter(
 		}
 		return $user;
 	},
-	100, // Po sprawdzeniu hasła przez WordPress (priorytet 20) – inaczej poprawne hasło omijałoby blokadę.
+	100, // Po sprawdzeniu hasła przez WordPress (priorytet 20) - inaczej poprawne hasło omijałoby blokadę.
 	2
 );
 /**
@@ -330,7 +330,7 @@ add_action(
 	'wp_login',
 	function ( string $username, WP_User $user ) {
 		wp_bip_counter_delete( wp_bip_login_key( $username ) );
-		// Data ostatniego logowania – diagnostyka bezpieczeństwa wskazuje nieużywane konta.
+		// Data ostatniego logowania - diagnostyka bezpieczeństwa wskazuje nieużywane konta.
 		update_user_meta( $user->ID, 'wp_bip_last_login', time() );
 	},
 	10,

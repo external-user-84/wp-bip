@@ -1,6 +1,6 @@
 <?php
 /**
- * Pojedyncza informacja (wpis lub strona) – także jej wersja archiwalna (?rev=ID).
+ * Pojedyncza informacja (wpis lub strona) - także jej wersja archiwalna (?rev=ID).
  *
  * @package WP_BIP
  */

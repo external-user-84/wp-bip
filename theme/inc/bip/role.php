@@ -3,7 +3,7 @@
  * Rozdzielenie ról: administrator zarządza serwisem, a treści publikuje redakcja.
  *
  * Gdy opcja jest włączona (BIP → Ustawienia, domyślnie tak), administrator nie publikuje informacji i nie zmienia
- * opublikowanych ani cudzych dokumentów – może co najwyżej przygotować szkic, który publikuje redaktor.
+ * opublikowanych ani cudzych dokumentów - może co najwyżej przygotować szkic, który publikuje redaktor.
  * Dane konta administratora nie trafiają więc do metryczek i rejestru zmian. Blokada działa tylko wtedy,
  * gdy istnieje co najmniej jedno inne konto z prawem publikacji (żeby nie zablokować serwisu).
  *
@@ -61,7 +61,7 @@ add_filter(
 		if ( $busy || ! in_array( 'administrator', (array) $user->roles, true ) || ! wp_bip_option( 'admin_bez_tresci' ) ) {
 			return $allcaps;
 		}
-		$busy = true; // wp_bip_has_publishers() sprawdza uprawnienia innych kont – bez rekurencji.
+		$busy = true; // wp_bip_has_publishers() sprawdza uprawnienia innych kont - bez rekurencji.
 		$restricted = wp_bip_has_publishers();
 		$busy = false;
 		if ( ! $restricted ) {
@@ -98,15 +98,15 @@ add_action(
 			if ( 'dashboard' === $screen->base ) {
 				return;
 			}
-			echo '<div class="notice notice-info"><p>' . esc_html__( 'Administrator nie publikuje informacji w BIP i nie zmienia opublikowanych dokumentów – robi to redakcja (konta z rolą Redaktor). Możesz przygotować szkic; opublikuje go redaktor i to jego dane trafią do metryczki.', 'wp-bip' ) . ' <a href="' . esc_url( admin_url( 'admin.php?page=wp-bip' ) ) . '">' . esc_html__( 'Ustawienia BIP', 'wp-bip' ) . '</a></p></div>';
+			echo '<div class="notice notice-info"><p>' . esc_html__( 'Administrator nie publikuje informacji w BIP i nie zmienia opublikowanych dokumentów - robi to redakcja (konta z rolą Redaktor). Możesz przygotować szkic; opublikuje go redaktor i to jego dane trafią do metryczki.', 'wp-bip' ) . ' <a href="' . esc_url( admin_url( 'admin.php?page=wp-bip' ) ) . '">' . esc_html__( 'Ustawienia BIP', 'wp-bip' ) . '</a></p></div>';
 		} elseif ( wp_bip_option( 'admin_bez_tresci' ) && 'dashboard' === $screen->base ) {
-			echo '<div class="notice notice-warning"><p>' . esc_html__( 'BIP: nie ma aktywnego konta redaktora, więc administrator może publikować. Załóż konto z rolą Redaktor – administrator przestanie wtedy publikować, a jego dane nie będą widoczne w metryczkach.', 'wp-bip' ) . ' <a href="' . esc_url( admin_url( 'user-new.php' ) ) . '">' . esc_html__( 'Dodaj użytkownika', 'wp-bip' ) . '</a></p></div>';
+			echo '<div class="notice notice-warning"><p>' . esc_html__( 'BIP: nie ma aktywnego konta redaktora, więc administrator może publikować. Załóż konto z rolą Redaktor - administrator przestanie wtedy publikować, a jego dane nie będą widoczne w metryczkach.', 'wp-bip' ) . ' <a href="' . esc_url( admin_url( 'user-new.php' ) ) . '">' . esc_html__( 'Dodaj użytkownika', 'wp-bip' ) . '</a></p></div>';
 		}
 	}
 );
 
 /*
- * Autor w kanale RSS i w oEmbed – podmiot zamiast konta.
+ * Autor w kanale RSS i w oEmbed - podmiot zamiast konta.
  */
 add_filter( 'the_author', fn ( $name ) => is_feed() ? wp_bip_podmiot() : $name );
 add_filter(

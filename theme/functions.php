@@ -1,16 +1,16 @@
 <?php
 /**
- * WP BIP – motyw Biuletynu Informacji Publicznej.
+ * WP BIP - motyw Biuletynu Informacji Publicznej.
  *
  * Plik tylko dołącza moduły z katalogu inc/. Funkcje motywu mają prefiks wp_bip_,
- * klucze meta wpisów – _bip_ (zgodność z danymi z poprzedniego motywu).
+ * klucze meta wpisów - _bip_ (zgodność z danymi z poprzedniego motywu).
  *
  * @package WP_BIP
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'WP_BIP_VERSION', '1.3.1' );
+define( 'WP_BIP_VERSION', '1.3.2' );
 define( 'WP_BIP_DIR', get_template_directory() );
 define( 'WP_BIP_URI', get_template_directory_uri() );
 
@@ -36,6 +36,7 @@ foreach ( array(
 	'bip/role',
 	'bip/dziennik',
 	'bip/bezpieczenstwo',
+	'bip/naprawy',
 	'bip/poczta',
 	'bip/odwiedziny',
 	'bip/pliki',

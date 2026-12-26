@@ -1,6 +1,6 @@
 <?php
 /**
- * Zrzut atrybutów class z treści w bazie (wpisy, strony, widżety) – wejście dla PurgeCSS.
+ * Zrzut atrybutów class z treści w bazie (wpisy, strony, widżety) - wejście dla PurgeCSS.
  * Użycie: npm run content-classes (wp eval-file).
  */
 global $wpdb;

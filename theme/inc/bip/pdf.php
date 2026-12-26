@@ -30,7 +30,7 @@ function wp_bip_pdf_dir(): string {
 
 /*
  * Pliki PDF powstają przy pierwszym pobraniu każdego dokumentu i każdej jego wersji archiwalnej, więc katalog rośnie
- * bez końca. Codziennie usuwane są pliki starsze niż 30 dni – potrzebny plik wygeneruje się ponownie przy pobraniu.
+ * bez końca. Codziennie usuwane są pliki starsze niż 30 dni - potrzebny plik wygeneruje się ponownie przy pobraniu.
  */
 add_action(
 	'init',
@@ -88,7 +88,7 @@ add_action(
 				}
 			}
 			try {
-				// Zapis do pliku tymczasowego i zamiana nazwy – nikt nie dostanie pliku w trakcie zapisu.
+				// Zapis do pliku tymczasowego i zamiana nazwy - nikt nie dostanie pliku w trakcie zapisu.
 				$tmp = $file . '.tmp-' . wp_generate_password( 8, false );
 				wp_bip_pdf_render( $post, $revision, $tmp );
 				rename( $tmp, $file );
@@ -190,7 +190,7 @@ function wp_bip_pdf_render( WP_Post $post, ?WP_Post $revision, string $file ): v
 			'mode'              => 'utf-8',
 			'format'            => 'A4',
 			'default_font'      => 'dejavusans',
-			// Bez ligatur (fi, ffi) – skopiowany lub wyszukiwany tekst zawiera zwykłe litery.
+			// Bez ligatur (fi, ffi) - skopiowany lub wyszukiwany tekst zawiera zwykłe litery.
 			'fontdata'          => array(
 				'dejavusans' => array(
 					'R'      => 'DejaVuSans.ttf',
@@ -211,7 +211,7 @@ function wp_bip_pdf_render( WP_Post $post, ?WP_Post $revision, string $file ): v
 			'showImageErrors'   => false,
 			'curlTimeout'       => 5,
 			'autoLangToFont'    => false,
-			// Bez pobierania czegokolwiek przez http(s)/file:// – obrazki z biblioteki mediów są podawane jako ścieżki na dysku.
+			// Bez pobierania czegokolwiek przez http(s)/file:// - obrazki z biblioteki mediów są podawane jako ścieżki na dysku.
 			'whitelistStreamWrappers' => array(),
 		)
 	);
@@ -225,7 +225,7 @@ function wp_bip_pdf_render( WP_Post $post, ?WP_Post $revision, string $file ): v
 			sprintf(
 				/* translators: 1: data, 2: adres */
 				__( 'Plik PDF z dnia %1$s pochodzi ze strony %2$s', 'wp-bip' ),
-				wp_date( 'j F Y', (int) get_post_modified_time( 'U', true, $source ) ), // plik jest w pamięci podręcznej – data zmiany dokumentu
+				wp_date( 'j F Y', (int) get_post_modified_time( 'U', true, $source ) ), // plik jest w pamięci podręcznej - data zmiany dokumentu
 				$url
 			)
 		) . '</td><td style="padding-top:1.5mm;text-align:right;width:22mm">{PAGENO} / {nbpg}</td></tr></table>'
@@ -236,7 +236,7 @@ function wp_bip_pdf_render( WP_Post $post, ?WP_Post $revision, string $file ): v
 }
 
 /**
- * Bez adresów, które mPDF próbowałby pobrać: url() w stylach (tło akapitu, tabeli – możliwe żądania do usług
+ * Bez adresów, które mPDF próbowałby pobrać: url() w stylach (tło akapitu, tabeli - możliwe żądania do usług
  * wewnętrznych serwera, SSRF) i atrybuty background. Wyświetlana treść na stronie się nie zmienia.
  */
 function wp_bip_pdf_strip_remote( string $html ): string {
@@ -266,7 +266,7 @@ function wp_bip_pdf_local_images( string $html ): string {
 					return $m[1] . esc_attr( $real ) . $m[3];
 				}
 			}
-			// Obrazki spoza serwisu nie są pobierane (bez zapytań do obcych serwerów) – zostaje tekst alternatywny.
+			// Obrazki spoza serwisu nie są pobierane (bez zapytań do obcych serwerów) - zostaje tekst alternatywny.
 			return preg_match( '/alt="([^"]*)"/i', $m[0], $alt ) && '' !== $alt[1] ? '<em>[' . $alt[1] . ']</em>' : '';
 		},
 		$html
@@ -274,7 +274,7 @@ function wp_bip_pdf_local_images( string $html ): string {
 }
 
 /*
- * Dokument wycofany z publikacji, zmieniony na chroniony hasłem albo usunięty – jego pliki PDF znikają od razu
+ * Dokument wycofany z publikacji, zmieniony na chroniony hasłem albo usunięty - jego pliki PDF znikają od razu
  * (nie po 30 dniach), bo leżą w katalogu dostępnym z sieci.
  */
 function wp_bip_pdf_purge( int $post_id ): void {

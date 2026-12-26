@@ -1,7 +1,7 @@
 <?php
 /**
- * Redakcja BIP (§ 11 ust. 1 pkt 2–3 rozporządzenia): adres redakcji i osoby redagujące z ustawień BIP.
- * Dane są służbowe i wpisywane świadomie – nie pobieramy adresów e-mail z kont użytkowników.
+ * Redakcja BIP (§ 11 ust. 1 pkt 2-3 rozporządzenia): adres redakcji i osoby redagujące z ustawień BIP.
+ * Dane są służbowe i wpisywane świadomie - nie pobieramy adresów e-mail z kont użytkowników.
  *
  * @package WP_BIP
  */

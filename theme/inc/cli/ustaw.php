@@ -1,10 +1,10 @@
 <?php
 /**
- * WP BIP – polecenie `wp bip ustaw`: zmiana ustawień motywu z wiersza poleceń (BIP → Ustawienia bez przeglądarki).
- *   wp bip ustaw                                   – pokaż bieżące wartości
+ * WP BIP - polecenie `wp bip ustaw`: zmiana ustawień motywu z wiersza poleceń (BIP → Ustawienia bez przeglądarki).
+ *   wp bip ustaw                                   - pokaż bieżące wartości
  *   wp bip ustaw admin_bez_tresci=0 pobieranie=0
- *   wp bip ustaw "ramki+=player.example.pl"        – dopisanie serwisu do listy ramek
- *   wp bip ustaw strona:dostepnosc=123             – wskazanie istniejącej strony jako strony wymaganej
+ *   wp bip ustaw "ramki+=player.example.pl"        - dopisanie serwisu do listy ramek
+ *   wp bip ustaw strona:dostepnosc=123             - wskazanie istniejącej strony jako strony wymaganej
  *     (klucze: redakcja, instrukcja, mapa, nieudostepnione, dostepnosc, rodo; 0 = usuń wskazanie)
  * Przyjmuje wyłącznie klucze z wp_bip_defaults(). Przełączniki: 0/1. Wartość przechodzi przez tę samą sanitizację co
  * formularz w panelu (wp_bip_sanitize_settings), więc nie da się zapisać nieprawidłowych danych.
@@ -30,7 +30,7 @@ defined( 'ABSPATH' ) || exit;
 		$map  = (array) get_option( 'wp_bip_strony', array() );
 		foreach ( $pages as $arg ) {
 			if ( ! preg_match( '/^strona:([a-z]+)=(\d+)$/', $arg, $m ) || ! isset( $defs[ $m[1] ] ) ) {
-				echo "BŁĄD: „{$arg}” – oczekiwane strona:KLUCZ=ID, klucze: ", implode( ', ', array_keys( $defs ) ), "\n"; // phpcs:ignore WordPress.Security.EscapeOutput
+				echo "BŁĄD: „{$arg}” - oczekiwane strona:KLUCZ=ID, klucze: ", implode( ', ', array_keys( $defs ) ), "\n"; // phpcs:ignore WordPress.Security.EscapeOutput
 				exit( 1 );
 			}
 			$id = (int) $m[2];
@@ -45,7 +45,7 @@ defined( 'ABSPATH' ) || exit;
 			}
 			$map[ $m[1] ] = $id;
 			if ( 'publish' !== $page->post_status ) {
-				echo "uwaga: strona #{$id} ma status „{$page->post_status}” – w stopce/nagłówku pojawi się dopiero po publikacji.\n"; // phpcs:ignore WordPress.Security.EscapeOutput
+				echo "uwaga: strona #{$id} ma status „{$page->post_status}” - w stopce/nagłówku pojawi się dopiero po publikacji.\n"; // phpcs:ignore WordPress.Security.EscapeOutput
 			}
 		}
 		update_option( 'wp_bip_strony', $map, false );
@@ -91,14 +91,14 @@ defined( 'ABSPATH' ) || exit;
 		}
 	}
 
-	// Sanitizacja formularza obsługuje przełączniki jako „pole obecne = 1” – zamiana 0 na brak pola.
+	// Sanitizacja formularza obsługuje przełączniki jako „pole obecne = 1” - zamiana 0 na brak pola.
 	$input = $new;
 	foreach ( $defaults as $k => $v ) {
 		if ( is_int( $v ) && in_array( $v, array( 0, 1 ), true ) && 'dziennik_dni' !== $k && empty( $input[ $k ] ) ) {
 			unset( $input[ $k ] );
 		}
 	}
-	require_once ABSPATH . 'wp-admin/includes/template.php'; // add_settings_error() – komunikaty walidacji pól
+	require_once ABSPATH . 'wp-admin/includes/template.php'; // add_settings_error() - komunikaty walidacji pól
 	$clean = wp_bip_sanitize_settings( $input );
 	foreach ( get_settings_errors( 'wp_bip' ) as $error ) {
 		echo 'uwaga: ', wp_strip_all_tags( $error['message'] ), "\n"; // phpcs:ignore WordPress.Security.EscapeOutput

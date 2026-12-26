@@ -5,7 +5,7 @@
  * - „klasyczny” (domyślnie): edytor klasyczny wpisów, stron i widżetów,
  * - „blokowy”: edytor blokowy z zestawem bloków potrzebnych w dokumentach urzędowych.
  *
- * W obu trybach nagłówek H1 jest zarezerwowany dla tytułu dokumentu (poprawna struktura nagłówków – WCAG 1.3.1).
+ * W obu trybach nagłówek H1 jest zarezerwowany dla tytułu dokumentu (poprawna struktura nagłówków - WCAG 1.3.1).
  *
  * @package WP_BIP
  */
@@ -76,7 +76,7 @@ add_filter(
 );
 
 /**
- * Wtyczka Classic Editor przy aktywnym motywie jest zbędna – informacja dla administratora.
+ * Wtyczka Classic Editor przy aktywnym motywie jest zbędna - informacja dla administratora.
  */
 add_action(
 	'admin_notices',

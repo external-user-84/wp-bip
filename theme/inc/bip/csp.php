@@ -4,7 +4,7 @@
  * polityka bezpieczeństwa (np. obrazek z adresu http, skrypt wstrzyknięty do treści, ramka spoza listy). Redakcja
  * widzi to w BIP → Bezpieczeństwo zamiast dowiadywać się od mieszkańców, że czegoś „nie widać”.
  *
- * - Odbiór: REST wp-bip/v1/csp (report-uri i Reporting API), bez IP i bez pełnych adresów – zablokowany adres
+ * - Odbiór: REST wp-bip/v1/csp (report-uri i Reporting API), bez IP i bez pełnych adresów - zablokowany adres
  *   skracany do serwera, strona do ścieżki.
  * - Jedna opcja, najwyżej 100 różnych zgłoszeń (dyrektywa + źródło); to samo zgłoszenie zapisywane najwyżej raz
  *   na godzinę (liczba = w ilu godzinach wystąpiło), starsze niż 30 dni wypadają. Zgłoszenia z dodatków przeglądarki
@@ -81,7 +81,7 @@ function wp_bip_csp_store( array $report ): void {
 		return;
 	}
 	if ( ! isset( $all[ $key ] ) && count( $all ) >= 100 ) {
-		// Pełna lista: nowe zgłoszenie wypiera najstarsze jednorazowe; gdy takich brak – jest pomijane.
+		// Pełna lista: nowe zgłoszenie wypiera najstarsze jednorazowe; gdy takich brak - jest pomijane.
 		$single = array_filter( $all, fn ( $r ) => (int) $r['n'] <= 1 );
 		if ( ! $single ) {
 			return;
@@ -130,9 +130,9 @@ function wp_bip_csp_check(): array {
 		/* translators: 1: liczba, 2: lista */
 		sprintf( __( 'Treści zablokowane w przeglądarkach odwiedzających w ostatnich 30 dniach (różnych zgłoszeń: %1$d): %2$s.', 'wp-bip' ), count( $reports ), implode( '; ', $list ) ),
 		array(
-			__( 'frame-src – ramka z serwisu spoza listy: jeśli serwis jest zaufany, dopisz go w BIP → Ustawienia → „Serwisy, z których można osadzać ramki”.', 'wp-bip' ),
-			__( 'img-src z adresem http:// – obrazek wstawiony z nieszyfrowanego adresu: wgraj go do biblioteki mediów albo użyj adresu https.', 'wp-bip' ),
-			__( 'script-src z obcym serwerem – skrypt, którego motyw nie wstawia: sprawdź wtyczki i treść wskazanej strony (to może być ślad włamania).', 'wp-bip' ),
+			__( 'frame-src - ramka z serwisu spoza listy: jeśli serwis jest zaufany, dopisz go w BIP → Ustawienia → „Serwisy, z których można osadzać ramki”.', 'wp-bip' ),
+			__( 'img-src z adresem http:// - obrazek wstawiony z nieszyfrowanego adresu: wgraj go do biblioteki mediów albo użyj adresu https.', 'wp-bip' ),
+			__( 'script-src z obcym serwerem - skrypt, którego motyw nie wstawia: sprawdź wtyczki i treść wskazanej strony (to może być ślad włamania).', 'wp-bip' ),
 		)
 	);
 }

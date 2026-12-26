@@ -4,7 +4,7 @@
  * wyrazy („w”, „z”, „i”), skróty przed liczbą lub nazwą („art. 8”, „ust. 3”, „pkt 4”, „§ 11”, „ul. Polna”, „nr 12”)
  * i półpauza, a liczba nie odrywała się od jednostki („12 r.”, „150 zł”, „3 ha”, „5 marca”).
  *
- * Działa na gotowym HTML-u strony (motyw, treść, widżety), wyłącznie na tekście – bez znaczników, atrybutów,
+ * Działa na gotowym HTML-u strony (motyw, treść, widżety), wyłącznie na tekście - bez znaczników, atrybutów,
  * skryptów, stylów i kodu. Treść w bazie i rejestr zmian się nie zmieniają; tekst skopiowany ze strony ma w tych
  * miejscach twardą spację (U+00A0).
  *
@@ -27,7 +27,7 @@ function wp_bip_typography_text( string $text ): string {
 			// Liczba + jednostka, skrót lub miesiąc.
 			'/(\d)[ \t]+(r\.|rok|roku|zł|gr|tys\.|mln|mld|km|m|m2|m²|ha|cm|kg|t|godz\.|min|%|stycznia|lutego|marca|kwietnia|maja|czerwca|lipca|sierpnia|września|października|listopada|grudnia)(?=[\s,.;:)!?]|$)/u' => '$1' . $nbsp . '$2',
 			// Półpauza i pauza nie zaczynają wiersza.
-			'/[ \t]+([–—])(?=[ \t])/u' => $nbsp . '$1',
+			'/[ \t]+([-–—])(?=[ \t])/u' => $nbsp . '$1',
 		);
 	}
 	// Dwa przebiegi łapią sąsiednie krótkie słowa („i w domu”, „a z nami”).
@@ -67,7 +67,7 @@ function wp_bip_typography_html( string $html ): string {
 	return implode( '', $parts );
 }
 
-// Cała strona (front) – bufor wyjścia przetwarzany po wygenerowaniu. PDF, kanały, REST i mapy XML kończą się wcześniej.
+// Cała strona (front) - bufor wyjścia przetwarzany po wygenerowaniu. PDF, kanały, REST i mapy XML kończą się wcześniej.
 add_action(
 	'template_redirect',
 	function () {

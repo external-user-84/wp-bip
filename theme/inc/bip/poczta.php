@@ -4,9 +4,9 @@
  * nadawca, wiadomość testowa z zapisem rozmowy z serwerem, błędy wysyłki w dzienniku i w panelu,
  * powiadomienia z diagnostyki bezpieczeństwa (wp_bip_sec_notify() w inc/bip/bezpieczenstwo.php).
  *
- * Wysyła wbudowany w WordPress PHPMailer (hook phpmailer_init) – bez dodatkowych bibliotek.
+ * Wysyła wbudowany w WordPress PHPMailer (hook phpmailer_init) - bez dodatkowych bibliotek.
  * Hasło SMTP jest szyfrowane (wp_bip_seal()). Dane serwera można też podać stałymi w wp-config.php
- * (WP_BIP_SMTP_HOST, _PORT, _SECURE, _USER, _PASS, _FROM, _FROM_NAME) – wtedy pola są tylko do odczytu.
+ * (WP_BIP_SMTP_HOST, _PORT, _SECURE, _USER, _PASS, _FROM, _FROM_NAME) - wtedy pola są tylko do odczytu.
  *
  * Opcje: wp_bip_poczta (ustawienia), wp_bip_poczta_stan (ostatnia udana wysyłka, ostatni błąd, ostatni test).
  *
@@ -193,7 +193,7 @@ add_action(
 					),
 				);
 			}
-			// Koperta (Return-Path) = nadawca – zgodność z SPF i DMARC.
+			// Koperta (Return-Path) = nadawca - zgodność z SPF i DMARC.
 			$phpmailer->Sender = $phpmailer->From;
 		}
 		if ( '' !== $s['odpowiedz'] && ! $phpmailer->getReplyToAddresses() ) {
@@ -276,10 +276,10 @@ function wp_bip_mail_mask_log( array $lines ): string {
  */
 function wp_bip_mail_hint( string $error, string $log = '' ): string {
 	if ( ! wp_bip_mail_smtp() ) {
-		return __( 'Funkcja PHP mail() nie przekazała wiadomości do serwera pocztowego – hosting mógł ją wyłączyć albo ograniczyć. Skonfiguruj wysyłkę przez serwer SMTP.', 'wp-bip' );
+		return __( 'Funkcja PHP mail() nie przekazała wiadomości do serwera pocztowego - hosting mógł ją wyłączyć albo ograniczyć. Skonfiguruj wysyłkę przez serwer SMTP.', 'wp-bip' );
 	}
 	$text = function_exists( 'mb_strtolower' ) ? mb_strtolower( $error . "\n" . $log ) : strtolower( $error . "\n" . $log );
-	// Komunikaty PHPMailera tłumaczy WordPress – porównujemy z oryginałem i tłumaczeniem (domena „default”).
+	// Komunikaty PHPMailera tłumaczy WordPress - porównujemy z oryginałem i tłumaczeniem (domena „default”).
 	$has  = function ( array $needles ) use ( $text ): bool {
 		foreach ( $needles as $needle ) {
 			if ( '' !== trim( $needle ) && str_contains( $text, function_exists( 'mb_strtolower' ) ? mb_strtolower( trim( $needle ) ) : strtolower( trim( $needle ) ) ) ) {
@@ -296,13 +296,13 @@ function wp_bip_mail_hint( string $error, string $log = '' ): string {
 	if ( $has( array( 'could not authenticate', 'authentication failed', 'username and password not accepted', 'invalid credentials', 'server -> client: 535', __( 'SMTP Error: Could not authenticate.' ) ) ) ) {
 		return str_contains( $host, 'gmail' ) || str_contains( $host, 'google' )
 			? __( 'Google odrzucił login lub hasło. Do SMTP Gmaila i Google Workspace potrzebne jest hasło aplikacji (Konto Google → Bezpieczeństwo → Weryfikacja dwuetapowa → Hasła aplikacji), a nie zwykłe hasło do konta.', 'wp-bip' )
-			: __( 'Serwer odrzucił login lub hasło. Sprawdź dane – loginem jest zwykle pełny adres e-mail skrzynki.', 'wp-bip' );
+			: __( 'Serwer odrzucił login lub hasło. Sprawdź dane - loginem jest zwykle pełny adres e-mail skrzynki.', 'wp-bip' );
 	}
 	if ( $has( array( 'certificate verify failed', 'peer certificate', 'ssl operation failed', 'wrong version number', 'crypto enabling', 'ssl routines' ) ) ) {
-		return __( 'Nie udało się zestawić szyfrowanego połączenia. Sprawdź, czy rodzaj szyfrowania pasuje do portu (465 – SSL/TLS, 587 – STARTTLS) i czy nazwa serwera zgadza się z jego certyfikatem (np. nazwa z panelu hostingu zamiast mail.twojadomena.pl).', 'wp-bip' );
+		return __( 'Nie udało się zestawić szyfrowanego połączenia. Sprawdź, czy rodzaj szyfrowania pasuje do portu (465 - SSL/TLS, 587 - STARTTLS) i czy nazwa serwera zgadza się z jego certyfikatem (np. nazwa z panelu hostingu zamiast mail.twojadomena.pl).', 'wp-bip' );
 	}
 	if ( $has( array( 'could not connect', 'connection refused', 'timed out', 'connection failed', 'network is unreachable', 'getaddrinfo', 'php_network', __( 'SMTP Error: Could not connect to SMTP host.' ), __( 'SMTP connect() failed.' ) ) ) ) {
-		return __( 'Nie można połączyć się z serwerem. Sprawdź adres i port. Część hostingów blokuje połączenia wychodzące na porty pocztowe – zapytaj hosting albo spróbuj drugiego portu (465 lub 587).', 'wp-bip' );
+		return __( 'Nie można połączyć się z serwerem. Sprawdź adres i port. Część hostingów blokuje połączenia wychodzące na porty pocztowe - zapytaj hosting albo spróbuj drugiego portu (465 lub 587).', 'wp-bip' );
 	}
 	if ( $has( array( 'sender address rejected', 'not owned', 'sendasdenied', 'not allowed to send', 'relay', '550 5.7', __( 'The following From address failed: ' ) ) ) ) {
 		return __( 'Serwer nie pozwala wysyłać z tego adresu nadawcy. Ustaw adres nadawcy taki sam jak login (skrzynka, na którą się logujesz) albo nadaj skrzynce uprawnienie „Wyślij jako”.', 'wp-bip' );
@@ -318,7 +318,7 @@ function wp_bip_mail_hint( string $error, string $log = '' ): string {
  * ===== Ustawienia =====
  */
 
-// Na „init”, nie „admin_init” – hasło jest szyfrowane także przy zapisie spoza panelu (np. wp-cli).
+// Na „init”, nie „admin_init” - hasło jest szyfrowane także przy zapisie spoza panelu (np. wp-cli).
 add_action(
 	'init',
 	function () {
@@ -368,7 +368,7 @@ function wp_bip_mail_sanitize( $input ): array {
 	if ( '' === $host || preg_match( '/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)*[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$|^\[?[0-9a-f:.]+\]?$/', $host ) ) {
 		$out['host'] = $host;
 	} else {
-		$error( 'host', __( 'Nieprawidłowy adres serwera SMTP – podaj samą nazwę serwera, np. smtp.gmail.com.', 'wp-bip' ) );
+		$error( 'host', __( 'Nieprawidłowy adres serwera SMTP - podaj samą nazwę serwera, np. smtp.gmail.com.', 'wp-bip' ) );
 	}
 
 	foreach ( array( 'logowanie', 'weryfikacja', 'wymus_nadawce', 'powiadomienia', 'powiadomienia_ostrzezenia' ) as $flag ) {
@@ -377,14 +377,14 @@ function wp_bip_mail_sanitize( $input ): array {
 	$out['login']         = trim( sanitize_text_field( (string) ( $input['login'] ?? '' ) ) );
 	$out['nadawca_nazwa'] = trim( str_replace( array( "\r", "\n" ), ' ', sanitize_text_field( (string) ( $input['nadawca_nazwa'] ?? '' ) ) ) );
 
-	// Hasło: nowe pole (nie jest wyświetlane), „usuń” albo bez zmian. Bez sanitize_text_field – hasło może zawierać dowolne znaki.
+	// Hasło: nowe pole (nie jest wyświetlane), „usuń” albo bez zmian. Bez sanitize_text_field - hasło może zawierać dowolne znaki.
 	$new = str_replace( array( "\r", "\n" ), '', (string) ( $input['haslo_nowe'] ?? '' ) );
 	if ( ! empty( $input['haslo_usun'] ) ) {
 		$out['haslo'] = '';
 	} elseif ( '' !== $new ) {
 		$out['haslo'] = wp_bip_seal( $new, 'wp-bip-smtp' );
 	} elseif ( isset( $input['haslo'] ) && is_string( $input['haslo'] ) ) {
-		$out['haslo'] = $input['haslo']; // Drugie wywołanie przy pierwszym zapisie opcji (add_option) – wartość już zaszyfrowana.
+		$out['haslo'] = $input['haslo']; // Drugie wywołanie przy pierwszym zapisie opcji (add_option) - wartość już zaszyfrowana.
 	}
 
 	foreach ( array( 'nadawca', 'odpowiedz', 'powiadomienia_adres' ) as $field ) {
@@ -400,9 +400,9 @@ function wp_bip_mail_sanitize( $input ): array {
 	if ( 'smtp' === $out['metoda'] && ! defined( 'WP_BIP_SMTP_HOST' ) ) {
 		if ( '' === $out['host'] ) {
 			$out['metoda'] = $old['metoda'];
-			$error( 'smtp', __( 'Podaj adres serwera SMTP – do tego czasu wiadomości są wysyłane dotychczasowym sposobem.', 'wp-bip' ) );
+			$error( 'smtp', __( 'Podaj adres serwera SMTP - do tego czasu wiadomości są wysyłane dotychczasowym sposobem.', 'wp-bip' ) );
 		} elseif ( $out['logowanie'] && ( '' === $out['login'] || ( '' === $out['haslo'] && ! defined( 'WP_BIP_SMTP_PASS' ) ) ) ) {
-			$error( 'auth', __( 'Serwer wymaga logowania, a brakuje loginu lub hasła – wiadomości nie zostaną wysłane.', 'wp-bip' ) );
+			$error( 'auth', __( 'Serwer wymaga logowania, a brakuje loginu lub hasła - wiadomości nie zostaną wysłane.', 'wp-bip' ) );
 		}
 	}
 	return $out;
@@ -447,7 +447,7 @@ function wp_bip_mail_handle(): void {
 	$ok   = wp_mail(
 		$to,
 		/* translators: %s: nazwa serwisu */
-		sprintf( __( 'Wiadomość testowa – %s', 'wp-bip' ), wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ) ),
+		sprintf( __( 'Wiadomość testowa - %s', 'wp-bip' ), wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ) ),
 		sprintf(
 			/* translators: 1: adres serwisu, 2: sposób wysyłki, 3: data */
 			__( "To jest wiadomość testowa z Biuletynu Informacji Publicznej %1\$s.\n\nSposób wysyłki: %2\$s.\nData wysłania: %3\$s.\n\nJeśli ją widzisz, wysyłka poczty z serwisu działa. Sprawdź też, czy nie trafiła do folderu ze spamem.", 'wp-bip' ),
@@ -525,7 +525,7 @@ function wp_bip_mail_page(): void {
 		<?php endif; ?>
 
 		<?php if ( $s['haslo_blad'] ) : ?>
-			<div class="notice notice-error" role="alert"><p><?php esc_html_e( 'Zapisanego hasła SMTP nie da się odczytać – prawdopodobnie zmieniły się klucze bezpieczeństwa (sole) w wp-config.php. Wpisz hasło ponownie.', 'wp-bip' ); ?></p></div>
+			<div class="notice notice-error" role="alert"><p><?php esc_html_e( 'Zapisanego hasła SMTP nie da się odczytać - prawdopodobnie zmieniły się klucze bezpieczeństwa (sole) w wp-config.php. Wpisz hasło ponownie.', 'wp-bip' ); ?></p></div>
 		<?php endif; ?>
 
 		<h2><?php esc_html_e( 'Stan wysyłki', 'wp-bip' ); ?></h2>
@@ -550,7 +550,7 @@ function wp_bip_mail_page(): void {
 					<strong><?php esc_html_e( 'Ostatni błąd:', 'wp-bip' ); ?></strong>
 					<?php
 					/* translators: 1: data, 2: temat, 3: błąd */
-					echo esc_html( sprintf( __( '%1$s – „%2$s”: %3$s', 'wp-bip' ), wp_date( 'j F Y, H:i', (int) $state['blad']['time'] ), $state['blad']['temat'], $state['blad']['tresc'] ) );
+					echo esc_html( sprintf( __( '%1$s - „%2$s”: %3$s', 'wp-bip' ), wp_date( 'j F Y, H:i', (int) $state['blad']['time'] ), $state['blad']['temat'], $state['blad']['tresc'] ) );
 					?>
 				</li>
 			<?php endif; ?>
@@ -567,7 +567,7 @@ function wp_bip_mail_page(): void {
 						<fieldset>
 							<legend class="screen-reader-text"><?php esc_html_e( 'Wysyłaj przez', 'wp-bip' ); ?></legend>
 							<p><label><input type="radio" name="<?php echo esc_attr( $name ); ?>[metoda]" value="smtp" <?php checked( $s['metoda'], 'smtp' ); ?> <?php disabled( in_array( 'host', $fixed, true ) && 'smtp' !== $s['metoda'] ); ?>> <strong><?php esc_html_e( 'Serwer SMTP (zalecane)', 'wp-bip' ); ?></strong></label><br>
-							<span class="description"><?php esc_html_e( 'Serwis loguje się do skrzynki pocztowej – jak program pocztowy. Wiadomości docierają pewniej i rzadziej trafiają do spamu.', 'wp-bip' ); ?></span></p>
+							<span class="description"><?php esc_html_e( 'Serwis loguje się do skrzynki pocztowej - jak program pocztowy. Wiadomości docierają pewniej i rzadziej trafiają do spamu.', 'wp-bip' ); ?></span></p>
 							<p><label><input type="radio" name="<?php echo esc_attr( $name ); ?>[metoda]" value="mail" <?php checked( $s['metoda'], 'mail' ); ?> <?php disabled( in_array( 'host', $fixed, true ) ); ?>> <strong><?php esc_html_e( 'Funkcja PHP mail()', 'wp-bip' ); ?></strong></label><br>
 							<span class="description"><?php esc_html_e( 'Wiadomości wysyła serwer WWW hostingu bez logowania do skrzynki. Działa bez konfiguracji, ale hosting może ją ograniczać, a wiadomości częściej trafiają do spamu.', 'wp-bip' ); ?></span></p>
 						</fieldset>
@@ -578,7 +578,7 @@ function wp_bip_mail_page(): void {
 			<h2><?php esc_html_e( 'Serwer SMTP', 'wp-bip' ); ?></h2>
 			<p><?php esc_html_e( 'Dane serwera poczty wychodzącej znajdziesz w panelu hostingu przy koncie e-mail lub w instrukcji dostawcy poczty. Używane, gdy wybrano wysyłkę przez serwer SMTP.', 'wp-bip' ); ?></p>
 			<?php if ( $fixed ) : ?>
-				<p id="bip-poczta-stale" class="description"><?php esc_html_e( 'Część pól ustawiono stałymi w pliku wp-config.php – zmienisz je tylko tam.', 'wp-bip' ); ?></p>
+				<p id="bip-poczta-stale" class="description"><?php esc_html_e( 'Część pól ustawiono stałymi w pliku wp-config.php - zmienisz je tylko tam.', 'wp-bip' ); ?></p>
 			<?php endif; ?>
 			<table class="form-table" role="presentation">
 				<tr>
@@ -640,7 +640,7 @@ function wp_bip_mail_page(): void {
 					<th scope="row"><?php esc_html_e( 'Certyfikat serwera', 'wp-bip' ); ?></th>
 					<td>
 						<label><input type="checkbox" name="<?php echo esc_attr( $name ); ?>[weryfikacja]" value="1" <?php checked( $s['weryfikacja'], 1 ); ?> aria-describedby="bip-smtp-weryfikacja-opis"> <?php esc_html_e( 'Sprawdzaj certyfikat serwera SMTP', 'wp-bip' ); ?></label>
-						<p class="description" id="bip-smtp-weryfikacja-opis"><?php esc_html_e( 'Wyłącz tylko dla serwera z certyfikatem samopodpisanym w sieci wewnętrznej – bez sprawdzania połączenie można przechwycić.', 'wp-bip' ); ?></p>
+						<p class="description" id="bip-smtp-weryfikacja-opis"><?php esc_html_e( 'Wyłącz tylko dla serwera z certyfikatem samopodpisanym w sieci wewnętrznej - bez sprawdzania połączenie można przechwycić.', 'wp-bip' ); ?></p>
 					</td>
 				</tr>
 			</table>
@@ -661,8 +661,8 @@ function wp_bip_mail_page(): void {
 						<?php
 						foreach ( array(
 							array( 'Gmail / Google Workspace', 'smtp.gmail.com', 'tls', 587, __( 'Hasło aplikacji (wymaga weryfikacji dwuetapowej konta Google). Limit ok. 500 wiadomości na dobę (Workspace: 2000).', 'wp-bip' ) ),
-							array( 'Microsoft 365 / Outlook', 'smtp.office365.com', 'tls', 587, __( 'Administrator musi włączyć uwierzytelnione SMTP dla skrzynki. Microsoft wycofuje logowanie hasłem przez SMTP – przy problemach użyj serwera poczty hostingu.', 'wp-bip' ) ),
-							array( __( 'Poczta w hostingu', 'wp-bip' ), 'mail.' . wp_bip_mail_domain(), 'ssl', 465, __( 'Nazwa serwera bywa inna (np. nazwa serwera z panelu hostingu) – sprawdź w panelu przy koncie e-mail. Login: pełny adres skrzynki.', 'wp-bip' ) ),
+							array( 'Microsoft 365 / Outlook', 'smtp.office365.com', 'tls', 587, __( 'Administrator musi włączyć uwierzytelnione SMTP dla skrzynki. Microsoft wycofuje logowanie hasłem przez SMTP - przy problemach użyj serwera poczty hostingu.', 'wp-bip' ) ),
+							array( __( 'Poczta w hostingu', 'wp-bip' ), 'mail.' . wp_bip_mail_domain(), 'ssl', 465, __( 'Nazwa serwera bywa inna (np. nazwa serwera z panelu hostingu) - sprawdź w panelu przy koncie e-mail. Login: pełny adres skrzynki.', 'wp-bip' ) ),
 						) as [ $label, $host, $enc, $port, $note ] ) :
 							?>
 							<tr>
@@ -689,7 +689,7 @@ function wp_bip_mail_page(): void {
 					<th scope="row"><label for="bip-mail-nadawca"><?php esc_html_e( 'Adres nadawcy', 'wp-bip' ); ?></label></th>
 					<td>
 						<input type="email" class="regular-text" id="bip-mail-nadawca" name="<?php echo esc_attr( $name ); ?>[nadawca]" value="<?php echo esc_attr( $s['nadawca'] ); ?>" aria-describedby="bip-mail-nadawca-opis"<?php echo $ro( 'nadawca' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>>
-						<p class="description" id="bip-mail-nadawca-opis"><?php esc_html_e( 'Przy wysyłce przez SMTP zostaw puste albo wpisz adres skrzynki, na którą się logujesz – większość serwerów nie pozwala wysyłać z innego adresu. Domyślnie WordPress wysyła jako wordpress@domena.', 'wp-bip' ); ?></p>
+						<p class="description" id="bip-mail-nadawca-opis"><?php esc_html_e( 'Przy wysyłce przez SMTP zostaw puste albo wpisz adres skrzynki, na którą się logujesz - większość serwerów nie pozwala wysyłać z innego adresu. Domyślnie WordPress wysyła jako wordpress@domena.', 'wp-bip' ); ?></p>
 					</td>
 				</tr>
 				<tr>
@@ -704,7 +704,7 @@ function wp_bip_mail_page(): void {
 					<th scope="row"><label for="bip-mail-odpowiedz"><?php esc_html_e( 'Adres do odpowiedzi', 'wp-bip' ); ?></label></th>
 					<td>
 						<input type="email" class="regular-text" id="bip-mail-odpowiedz" name="<?php echo esc_attr( $name ); ?>[odpowiedz]" value="<?php echo esc_attr( $s['odpowiedz'] ); ?>" aria-describedby="bip-mail-odpowiedz-opis">
-						<p class="description" id="bip-mail-odpowiedz-opis"><?php esc_html_e( 'Opcjonalnie – np. sekretariat, gdy wiadomości wychodzą z adresu technicznego.', 'wp-bip' ); ?></p>
+						<p class="description" id="bip-mail-odpowiedz-opis"><?php esc_html_e( 'Opcjonalnie - np. sekretariat, gdy wiadomości wychodzą z adresu technicznego.', 'wp-bip' ); ?></p>
 					</td>
 				</tr>
 			</table>
@@ -777,7 +777,7 @@ function wp_bip_mail_check(): array {
 	$link  = '<a href="' . esc_url( admin_url( 'admin.php?page=wp-bip-poczta' ) ) . '">' . esc_html__( 'BIP → Ustawienia poczty e-mail', 'wp-bip' ) . '</a>';
 	$test  = __( 'Wyślij wiadomość testową na tym samym ekranie i sprawdź, czy dotarła (także w folderze ze spamem).', 'wp-bip' );
 	if ( $s['haslo_blad'] ) {
-		return wp_bip_sec_item( 'mail', 10, 'critical', $title, __( 'Zapisanego hasła SMTP nie da się odczytać (zmieniły się klucze bezpieczeństwa w wp-config.php) – wiadomości nie są wysyłane.', 'wp-bip' ), array( sprintf( /* translators: %s: link */ __( 'Wpisz hasło ponownie w %s.', 'wp-bip' ), $link ), $test ) );
+		return wp_bip_sec_item( 'mail', 10, 'critical', $title, __( 'Zapisanego hasła SMTP nie da się odczytać (zmieniły się klucze bezpieczeństwa w wp-config.php) - wiadomości nie są wysyłane.', 'wp-bip' ), array( sprintf( /* translators: %s: link */ __( 'Wpisz hasło ponownie w %s.', 'wp-bip' ), $link ), $test ) );
 	}
 	if ( wp_bip_mail_failing() ) {
 		return wp_bip_sec_item(
@@ -796,7 +796,7 @@ function wp_bip_mail_check(): array {
 			10,
 			'warning',
 			$title,
-			__( 'Wiadomości (reset hasła, powiadomienia o aktualizacjach i bezpieczeństwie) wysyła funkcja PHP mail() – bez logowania do skrzynki. Często trafiają do spamu albo nie docierają, a hosting może tę funkcję wyłączyć.', 'wp-bip' ),
+			__( 'Wiadomości (reset hasła, powiadomienia o aktualizacjach i bezpieczeństwie) wysyła funkcja PHP mail() - bez logowania do skrzynki. Często trafiają do spamu albo nie docierają, a hosting może tę funkcję wyłączyć.', 'wp-bip' ),
 			array(
 				__( 'Załóż skrzynkę do wysyłki z serwisu (np. bip@twojadomena.pl) w hostingu lub u dostawcy poczty.', 'wp-bip' ),
 				sprintf( /* translators: %s: link */ __( 'Wpisz dane serwera SMTP w %s i wybierz wysyłkę przez serwer SMTP.', 'wp-bip' ), $link ),
@@ -805,10 +805,10 @@ function wp_bip_mail_check(): array {
 		);
 	}
 	if ( 'none' === $s['szyfrowanie'] && $s['logowanie'] && ! in_array( $s['host'], array( 'localhost', '127.0.0.1', '::1' ), true ) ) {
-		return wp_bip_sec_item( 'mail', 10, 'warning', $title, __( 'Połączenie z serwerem SMTP nie jest szyfrowane – login, hasło i treść wiadomości przechodzą przez sieć jawnym tekstem.', 'wp-bip' ), array( sprintf( /* translators: %s: link */ __( 'Wybierz szyfrowanie SSL/TLS (port 465) lub STARTTLS (port 587) w %s.', 'wp-bip' ), $link ), $test ) );
+		return wp_bip_sec_item( 'mail', 10, 'warning', $title, __( 'Połączenie z serwerem SMTP nie jest szyfrowane - login, hasło i treść wiadomości przechodzą przez sieć jawnym tekstem.', 'wp-bip' ), array( sprintf( /* translators: %s: link */ __( 'Wybierz szyfrowanie SSL/TLS (port 465) lub STARTTLS (port 587) w %s.', 'wp-bip' ), $link ), $test ) );
 	}
 	if ( ! $s['weryfikacja'] ) {
-		return wp_bip_sec_item( 'mail', 10, 'warning', $title, __( 'Certyfikat serwera SMTP nie jest sprawdzany – połączenie (z hasłem do skrzynki) można przechwycić.', 'wp-bip' ), array( sprintf( /* translators: %s: link */ __( 'Włącz sprawdzanie certyfikatu w %s; jeśli test się nie powiedzie, użyj nazwy serwera zgodnej z certyfikatem (np. z panelu hostingu).', 'wp-bip' ), $link ) ) );
+		return wp_bip_sec_item( 'mail', 10, 'warning', $title, __( 'Certyfikat serwera SMTP nie jest sprawdzany - połączenie (z hasłem do skrzynki) można przechwycić.', 'wp-bip' ), array( sprintf( /* translators: %s: link */ __( 'Włącz sprawdzanie certyfikatu w %s; jeśli test się nie powiedzie, użyj nazwy serwera zgodnej z certyfikatem (np. z panelu hostingu).', 'wp-bip' ), $link ) ) );
 	}
 	if ( ! $state['ok'] ) {
 		return wp_bip_sec_item( 'mail', 10, 'info', $title, __( 'Wysyłka przez serwer SMTP jest ustawiona, ale żadna wiadomość nie została jeszcze wysłana.', 'wp-bip' ), array( $test ) );
@@ -855,8 +855,8 @@ function wp_bip_mail_dns_check(): array {
 		/* translators: 1: domena, 2: brakujące rekordy */
 		sprintf( __( 'Domena %1$s, z której wychodzą wiadomości serwisu, nie ma rekordu %2$s. Serwery pocztowe (Gmail, Microsoft) odrzucają lub kierują do spamu wiadomości z takich domen, a ktoś może się pod nią podszywać.', 'wp-bip' ), $domain, implode( __( ' ani ', 'wp-bip' ), $missing ) ),
 		array(
-			__( 'W strefie DNS domeny (panel rejestratora lub hostingu) dodaj brakujące rekordy TXT – albo poproś o to hosting.', 'wp-bip' ),
-			__( 'SPF wymienia serwery, które mogą wysyłać pocztę z domeny: dla poczty w hostingu – zgodnie z instrukcją hostingu, dla Google Workspace <code>include:_spf.google.com</code>, dla Microsoft 365 <code>include:spf.protection.outlook.com</code>.', 'wp-bip' ),
+			__( 'W strefie DNS domeny (panel rejestratora lub hostingu) dodaj brakujące rekordy TXT - albo poproś o to hosting.', 'wp-bip' ),
+			__( 'SPF wymienia serwery, które mogą wysyłać pocztę z domeny: dla poczty w hostingu - zgodnie z instrukcją hostingu, dla Google Workspace <code>include:_spf.google.com</code>, dla Microsoft 365 <code>include:spf.protection.outlook.com</code>.', 'wp-bip' ),
 			__( 'DMARC zacznij od polityki <code>p=none</code> (tylko raporty), po kilku tygodniach zmień na <code>p=quarantine</code>.', 'wp-bip' ),
 		),
 		array(

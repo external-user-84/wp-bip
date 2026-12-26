@@ -1,14 +1,14 @@
 <?php
 /**
  * BIP → Błędy 404 i przekierowania: adresy, pod którymi odwiedzający nie znaleźli treści (najczęściej stare linki
- * po przeniesieniu BIP z innego systemu – z katalogu bip.gov.pl, strony podmiotu, wyszukiwarek), i przekierowania
+ * po przeniesieniu BIP z innego systemu - z katalogu bip.gov.pl, strony podmiotu, wyszukiwarek), i przekierowania
  * 301 ze starych adresów na nowe.
  *
- * - Dziennik w jednej opcji (bez własnej tabeli), najwyżej WP_BIP_404_MAX adresów – przy przepełnieniu wypadają
+ * - Dziennik w jednej opcji (bez własnej tabeli), najwyżej WP_BIP_404_MAX adresów - przy przepełnieniu wypadają
  *   najdawniej widziane. Bez danych osobowych (bez IP i User-Agenta); odsyłacz tylko spoza serwisu.
  * - Pomijane: zalogowani, żądania inne niż GET, typowe skany botów (wp-admin, .php, .env…). Ten sam adres jest
- *   zapisywany najwyżej raz na minutę – zalew żądań pod jeden adres nie obciąża bazy.
- * - Przekierowanie działa tylko wtedy, gdy pod starym adresem nic nie ma (404) – nie zasłoni istniejącej treści.
+ *   zapisywany najwyżej raz na minutę - zalew żądań pod jeden adres nie obciąża bazy.
+ * - Przekierowanie działa tylko wtedy, gdy pod starym adresem nic nie ma (404) - nie zasłoni istniejącej treści.
  *
  * @package WP_BIP
  */
@@ -42,7 +42,7 @@ function wp_bip_404_normalize( string $url ): string {
 	}
 	[ $path, $query ] = array_pad( explode( '?', $url, 2 ), 2, '' );
 	$path = '/' . trim( rawurldecode( $path ), '/' );
-	// Serwis w podkatalogu (np. example.pl/bip/) – adresy bez tego katalogu, tak jak wpisuje je redakcja.
+	// Serwis w podkatalogu (np. example.pl/bip/) - adresy bez tego katalogu, tak jak wpisuje je redakcja.
 	$base = untrailingslashit( (string) wp_parse_url( $home, PHP_URL_PATH ) );
 	if ( '' !== $base && ( $path === $base || str_starts_with( $path, $base . '/' ) ) ) {
 		$path = '/' . ltrim( substr( $path, strlen( $base ) ), '/' );
@@ -51,7 +51,7 @@ function wp_bip_404_normalize( string $url ): string {
 }
 
 /*
- * Przekierowania ze starych adresów – przed zgadywaniem adresów przez WordPressa (redirect_canonical).
+ * Przekierowania ze starych adresów - przed zgadywaniem adresów przez WordPressa (redirect_canonical).
  */
 add_action(
 	'template_redirect',
@@ -74,7 +74,7 @@ add_action(
 );
 
 /*
- * Zapis do dziennika – po wszystkich przekierowaniach WordPressa (wtedy 404 jest ostateczne).
+ * Zapis do dziennika - po wszystkich przekierowaniach WordPressa (wtedy 404 jest ostateczne).
  */
 add_action(
 	'template_redirect',
@@ -85,12 +85,12 @@ add_action(
 		$key   = wp_bip_404_request_key();
 		$path  = (string) strtok( $key, '?' );
 		$query = (string) substr( $key, strlen( $path ) + 1 );
-		// Zapytanie zostaje tylko krótkie (stare systemy BIP: ?id=123, ?option=…&id=…) – losowe długie
+		// Zapytanie zostaje tylko krótkie (stare systemy BIP: ?id=123, ?option=…&id=…) - losowe długie
 		// zapytania nie tworzą nowych wpisów.
 		if ( '' !== $query && ( strlen( $query ) > 60 || substr_count( $query, '&' ) > 2 ) ) {
 			$key = $path;
 		}
-		// Skany botów szukających podatności – nie są starymi linkami serwisu.
+		// Skany botów szukających podatności - nie są starymi linkami serwisu.
 		if ( '/' === $path || preg_match( '#(\.(php\d?|env|ini|sql|bak|old|log|git|ya?ml|aspx?|cgi|jsp)$|/wp-(admin|includes|content/plugins)/|/xmlrpc|/\.well-known/|/cgi-bin/|/vendor/|/\.)#i', $path ) ) {
 			return;
 		}
@@ -109,7 +109,7 @@ add_action(
 		$row['last'] = time();
 		$ref         = esc_url_raw( (string) wp_unslash( $_SERVER['HTTP_REFERER'] ?? '' ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 		if ( '' !== $ref && ! str_starts_with( $ref, home_url() ) ) {
-			$row['ref'] = mb_substr( $ref, 0, 300 ); // Tylko odsyłacze z zewnątrz – te z serwisu widać po adresie.
+			$row['ref'] = mb_substr( $ref, 0, 300 ); // Tylko odsyłacze z zewnątrz - te z serwisu widać po adresie.
 		}
 		if ( $new && count( $log ) >= WP_BIP_404_MAX ) {
 			// Pełny dziennik: miejsce zwalniają tylko pojedyncze wejścia starsze niż 7 dni.
@@ -149,7 +149,7 @@ add_action(
 );
 
 /**
- * Obsługa formularzy ekranu (przekierowanie, usunięcie wpisu, wyczyszczenie dziennika) – wzorzec POST → przekierowanie.
+ * Obsługa formularzy ekranu (przekierowanie, usunięcie wpisu, wyczyszczenie dziennika) - wzorzec POST → przekierowanie.
  */
 function wp_bip_404_handle(): void {
 	if ( 'POST' !== ( $_SERVER['REQUEST_METHOD'] ?? '' ) || empty( $_POST['wp_bip_404_action'] ) ) {
@@ -215,10 +215,10 @@ function wp_bip_404_page(): void {
 	$redirects = (array) get_option( WP_BIP_REDIRECT_OPTION, array() );
 	uasort( $log, fn ( $a, $b ) => $b['n'] <=> $a['n'] ?: $b['last'] <=> $a['last'] );
 	$messages = array(
-		'przekierowano' => array( 'success', __( 'Przekierowanie zapisane – adres zniknął z listy błędów.', 'wp-bip' ) ),
+		'przekierowano' => array( 'success', __( 'Przekierowanie zapisane - adres zniknął z listy błędów.', 'wp-bip' ) ),
 		'usunieto'      => array( 'success', __( 'Usunięto.', 'wp-bip' ) ),
 		'wyczyszczono'  => array( 'success', __( 'Dziennik błędów 404 wyczyszczony.', 'wp-bip' ) ),
-		'blad'          => array( 'error', __( 'Nie zapisano: podaj stary adres (inny niż strona główna) i nowy – adres w serwisie zaczynający się od „/” albo pełny adres http(s).', 'wp-bip' ) ),
+		'blad'          => array( 'error', __( 'Nie zapisano: podaj stary adres (inny niż strona główna) i nowy - adres w serwisie zaczynający się od „/” albo pełny adres http(s).', 'wp-bip' ) ),
 	);
 	$msg = sanitize_key( $_GET['komunikat'] ?? '' ); // phpcs:ignore WordPress.Security.NonceVerification
 	?>
@@ -227,7 +227,7 @@ function wp_bip_404_page(): void {
 		<?php if ( isset( $messages[ $msg ] ) ) : ?>
 			<div class="notice notice-<?php echo esc_attr( $messages[ $msg ][0] ); ?> is-dismissible" role="<?php echo 'error' === $messages[ $msg ][0] ? 'alert' : 'status'; ?>"><p><?php echo esc_html( $messages[ $msg ][1] ); ?></p></div>
 		<?php endif; ?>
-		<p><?php esc_html_e( 'Adresy w serwisie, pod którymi odwiedzający (i wyszukiwarki) nie znaleźli treści – najczęstsze na górze. Po przeniesieniu BIP z innego systemu są to zwykle stare linki z katalogu bip.gov.pl, strony podmiotu albo wyszukiwarek: przekieruj je na właściwy dokument lub dział. Pomijane są wejścia zalogowanych i automatyczne skany botów.', 'wp-bip' ); ?></p>
+		<p><?php esc_html_e( 'Adresy w serwisie, pod którymi odwiedzający (i wyszukiwarki) nie znaleźli treści - najczęstsze na górze. Po przeniesieniu BIP z innego systemu są to zwykle stare linki z katalogu bip.gov.pl, strony podmiotu albo wyszukiwarek: przekieruj je na właściwy dokument lub dział. Pomijane są wejścia zalogowanych i automatyczne skany botów.', 'wp-bip' ); ?></p>
 
 		<h2><?php esc_html_e( 'Adresy bez treści', 'wp-bip' ); ?></h2>
 		<?php if ( ! $log ) : ?>
@@ -251,7 +251,7 @@ function wp_bip_404_page(): void {
 							<th scope="row"><code><?php echo esc_html( (string) $key ); ?></code></th>
 							<td><?php echo esc_html( number_format_i18n( (int) $row['n'] ) ); ?></td>
 							<td><?php echo esc_html( wp_date( 'j.m.Y H:i', (int) $row['last'] ) ); ?></td>
-							<td><?php echo ! empty( $row['ref'] ) ? '<span title="' . esc_attr( $row['ref'] ) . '">' . esc_html( wp_html_excerpt( $row['ref'], 60, '…' ) ) . '</span>' : '–'; // Odsyłacz podaje odwiedzający – tylko tekst, bez linku. ?></td>
+							<td><?php echo ! empty( $row['ref'] ) ? '<span title="' . esc_attr( $row['ref'] ) . '">' . esc_html( wp_html_excerpt( $row['ref'], 60, '…' ) ) . '</span>' : '-'; // Odsyłacz podaje odwiedzający - tylko tekst, bez linku. ?></td>
 							<td>
 								<form method="post" class="wp-bip-404-redirect">
 									<?php wp_nonce_field( 'wp_bip_404' ); ?>
@@ -276,7 +276,7 @@ function wp_bip_404_page(): void {
 		<?php endif; ?>
 
 		<h2><?php esc_html_e( 'Przekierowania', 'wp-bip' ); ?></h2>
-		<p><?php esc_html_e( 'Stały adres (301) – przeglądarki i wyszukiwarki zapamiętują nowy adres. Działa tylko wtedy, gdy pod starym adresem nie ma treści.', 'wp-bip' ); ?></p>
+		<p><?php esc_html_e( 'Stały adres (301) - przeglądarki i wyszukiwarki zapamiętują nowy adres. Działa tylko wtedy, gdy pod starym adresem nie ma treści.', 'wp-bip' ); ?></p>
 		<form method="post" class="wp-bip-404-add">
 			<?php wp_nonce_field( 'wp_bip_404' ); ?>
 			<input type="hidden" name="wp_bip_404_action" value="przekieruj">

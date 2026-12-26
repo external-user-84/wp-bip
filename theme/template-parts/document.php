@@ -14,7 +14,7 @@ $wp_bip_revision = $args['revision'] ?? null;
 $wp_bip_source   = $wp_bip_revision ?? $wp_bip_post;
 $wp_bip_is_bip   = in_array( $wp_bip_post->post_type, wp_bip_post_types(), true ) && ! is_page_template( array( 'template-mapa.php' ) );
 $wp_bip_url      = $wp_bip_revision ? add_query_arg( 'rev', $wp_bip_revision->ID, get_permalink() ) : get_permalink();
-// Dokument chroniony hasłem: do podania hasła tylko formularz – bez załączników, metryczki, rejestru i wersji archiwalnych.
+// Dokument chroniony hasłem: do podania hasła tylko formularz - bez załączników, metryczki, rejestru i wersji archiwalnych.
 $wp_bip_locked   = post_password_required( $wp_bip_post );
 if ( $wp_bip_locked ) {
 	$wp_bip_revision = null;
@@ -31,7 +31,7 @@ if ( $wp_bip_locked ) {
 			<div class="bip-doc__actions">
 				<button type="button" class="btn btn-warning" data-bip-print><?php echo wp_bip_icon( 'printer' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <?php esc_html_e( 'Drukuj', 'wp-bip' ); ?></button>
 				<?php if ( wp_bip_pdf_enabled() ) : ?>
-					<a class="btn btn-success" href="<?php echo esc_url( add_query_arg( 'bip', 'pdf', $wp_bip_url ) ); ?>" rel="nofollow"<?php echo wp_bip_option( 'pobieranie' ) ? ' download' : ''; ?>><?php echo wp_bip_icon( 'pdf' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <?php esc_html_e( 'PDF', 'wp-bip' ); ?><span class="visually-hidden"> – <?php esc_html_e( 'pobierz dokument w formacie PDF', 'wp-bip' ); ?></span></a>
+					<a class="btn btn-success" href="<?php echo esc_url( add_query_arg( 'bip', 'pdf', $wp_bip_url ) ); ?>" rel="nofollow"<?php echo wp_bip_option( 'pobieranie' ) ? ' download' : ''; ?>><?php echo wp_bip_icon( 'pdf' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <?php esc_html_e( 'PDF', 'wp-bip' ); ?><span class="visually-hidden"> - <?php esc_html_e( 'pobierz dokument w formacie PDF', 'wp-bip' ); ?></span></a>
 				<?php endif; ?>
 				<?php if ( $wp_bip_revision ) : ?>
 					<a class="btn btn-primary" href="<?php the_permalink(); ?>"><?php echo wp_bip_icon( 'wstecz' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <?php esc_html_e( 'Aktualna wersja', 'wp-bip' ); ?></a>
@@ -83,7 +83,7 @@ if ( $wp_bip_locked ) {
 		printf(
 			/* translators: 1: data, 2: adres */
 			esc_html__( 'Wydruk z dnia %1$s pochodzi ze strony %2$s', 'wp-bip' ),
-			// W PDF (zapisywanym w pamięci podręcznej) – data ostatniej zmiany dokumentu zamiast daty wygenerowania pliku.
+			// W PDF (zapisywanym w pamięci podręcznej) - data ostatniej zmiany dokumentu zamiast daty wygenerowania pliku.
 			esc_html( wp_bip_pdf_rendering() ? wp_date( 'j F Y', (int) get_post_modified_time( 'U', true, $wp_bip_source ) ) : wp_date( 'j F Y' ) ),
 			esc_html( $wp_bip_url )
 		);

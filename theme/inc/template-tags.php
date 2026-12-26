@@ -8,7 +8,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Ikona SVG (dekoracyjna – ukryta przed czytnikami ekranu; znaczenie zawsze niesie tekst obok).
+ * Ikona SVG (dekoracyjna - ukryta przed czytnikami ekranu; znaczenie zawsze niesie tekst obok).
  */
 function wp_bip_icon( string $name, string $class = '' ): string {
 	static $icons = null;
@@ -280,7 +280,7 @@ function wp_bip_menu( string $location, array $args = array() ): bool {
 }
 
 /**
- * Nazwa podmiotu prowadzącego BIP (ustawienia BIP, a gdy puste – opis witryny).
+ * Nazwa podmiotu prowadzącego BIP (ustawienia BIP, a gdy puste - opis witryny).
  */
 function wp_bip_podmiot(): string {
 	$name = (string) wp_bip_option( 'podmiot_nazwa' );
@@ -314,7 +314,7 @@ function wp_bip_layout_end(): void {
 }
 
 /**
- * Tabele w treści w kontenerze przewijanym w poziomie (na wąskich ekranach strona się nie rozjeżdża – WCAG 1.4.10).
+ * Tabele w treści w kontenerze przewijanym w poziomie (na wąskich ekranach strona się nie rozjeżdża - WCAG 1.4.10).
  */
 add_filter(
 	'the_content',

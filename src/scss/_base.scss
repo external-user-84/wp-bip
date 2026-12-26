@@ -6,7 +6,7 @@ body {
 	flex-direction: column;
 	min-height: 100vh;
 
-	// Godło w tle: wersja jasna na ciemne tło (bgmain-ciemne.webp – negatyw, słabsze krycie).
+	// Godło w tle: wersja jasna na ciemne tło (bgmain-ciemne.webp - negatyw, słabsze krycie).
 	@include wp-bip-dark {
 		background-image: url("../img/bgmain-ciemne.webp");
 	}
@@ -16,7 +16,7 @@ a {
 	text-underline-offset: .15em;
 }
 
-// Widoczny fokus na każdym elemencie (WCAG 2.4.7, 2.4.13 – grubość 3 px, kontrast z tłem).
+// Widoczny fokus na każdym elemencie (WCAG 2.4.7, 2.4.13 - grubość 3 px, kontrast z tłem).
 :focus-visible {
 	outline: 3px solid $bip-focus;
 	outline-offset: 2px;

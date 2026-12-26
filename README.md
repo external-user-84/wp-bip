@@ -72,7 +72,7 @@ wystarczy zwykły hosting z WordPressem.
 **Bezpieczeństwo i prywatność**
 
 - weryfikacja dwuetapowa, limit prób logowania, blokowanie kont zamiast usuwania,
-- diagnostyka z około 50 sprawdzeniami WordPressa i hostingu, z instrukcją naprawy,
+- diagnostyka z około 50 sprawdzeniami WordPressa i hostingu, z instrukcją i przyciskami naprawy,
 - codzienna kopia bazy poza katalogiem publicznym,
 - filmy i mapy wczytywane dopiero po kliknięciu, zdjęcia bez ukrytych danych o miejscu i aparacie.
 
@@ -96,7 +96,7 @@ Całość krok po kroku: [Instalacja](https://bip.com.pl/docs/instalacja/instala
 
 > [!IMPORTANT]
 > Przycisk **Code → Download ZIP** na GitHubie daje same źródła, bez zbudowanych stylów i bibliotek PDF. Takiego pliku
-> nie wgrywaj do WordPressa.
+> nie wgrywaj do WordPressa. Gotową paczkę znajdziesz też w [Releases](https://github.com/external-user-84/wp-bip/releases) (plik `wp-bip-….zip`).
 
 **Wymagania:** WordPress 6.4+, PHP 8.1+ ([szczegóły](https://bip.com.pl/docs/instalacja/wymagania/)).
 

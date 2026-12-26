@@ -189,7 +189,7 @@
 	padding: 0;
 	list-style: none;
 }
-// Selektor z .bip-nav__item – mocniejszy niż wcięcie pozycji menu bocznego (_sidebar.scss, padding-left: 2rem).
+// Selektor z .bip-nav__item - mocniejszy niż wcięcie pozycji menu bocznego (_sidebar.scss, padding-left: 2rem).
 .bip-mainnav .bip-nav__item > .bip-nav__link {
 	display: inline-flex;
 	align-items: center;
@@ -259,7 +259,7 @@
 	.js .bip-header__nav:not(.is-open) {
 		display: none;
 	}
-	// Menu główne przenosi skrypt do panelu „Menu” – w pasku górnym zostaje sam przełącznik.
+	// Menu główne przenosi skrypt do panelu „Menu” - w pasku górnym zostaje sam przełącznik.
 	.js .bip-topbar .bip-mainnav {
 		display: none;
 	}

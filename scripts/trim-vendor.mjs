@@ -32,8 +32,8 @@ if ( existsSync( FONTS ) ) {
 	}
 } )( VENDOR, 0 );
 
-// Kody QR (weryfikacja dwuetapowa) mieszczą się w wersji 10 – dane większych wersji (ok. 7 MB) są zbędne.
-// Adres otpauth:// jest do tego przycinany (WP_BIP_QR_BYTES w inc/bip/dwuetapowa.php) – zmieniać razem.
+// Kody QR (weryfikacja dwuetapowa) mieszczą się w wersji 10 - dane większych wersji (ok. 7 MB) są zbędne.
+// Adres otpauth:// jest do tego przycinany (WP_BIP_QR_BYTES w inc/bip/dwuetapowa.php) - zmieniać razem.
 const QR_DATA = join( VENDOR, 'mpdf', 'qrcode', 'data' );
 if ( existsSync( QR_DATA ) ) {
 	for ( const file of readdirSync( QR_DATA ) ) {
@@ -56,7 +56,7 @@ for ( const rel of [
 	rmSync( join( VENDOR, ...rel ), { recursive: true, force: true } );
 }
 
-// Bez metadanych composera (ujawniają wersje bibliotek) i bez dostępu do vendor/ przez WWW – biblioteki są ładowane z dysku.
+// Bez metadanych composera (ujawniają wersje bibliotek) i bez dostępu do vendor/ przez WWW - biblioteki są ładowane z dysku.
 rmSync( join( VENDOR, 'composer', 'installed.json' ), { force: true } );
 writeFileSync( join( VENDOR, '.htaccess' ), 'Require all denied\n' );
 

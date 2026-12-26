@@ -1,6 +1,6 @@
 <?php
 /**
- * Ikony (Bootstrap Icons, licencja MIT) – plik generowany: node scripts/icons.mjs. Nie edytować ręcznie.
+ * Ikony (Bootstrap Icons, licencja MIT) - plik generowany: node scripts/icons.mjs. Nie edytować ręcznie.
  *
  * @package WP_BIP
  */

@@ -1,8 +1,8 @@
 {
   "name": "wp-bip",
-  "version": "1.3.1",
+  "version": "1.3.2",
   "private": true,
-  "description": "Motyw WordPress „WP BIP” – Biuletyn Informacji Publicznej (Bootstrap 5.3, bez motywu nadrzędnego)",
+  "description": "Motyw WordPress „WP BIP” - Biuletyn Informacji Publicznej (Bootstrap 5.3, bez motywu nadrzędnego)",
   "type": "module",
   "scripts": {
     "build": "node build.mjs",

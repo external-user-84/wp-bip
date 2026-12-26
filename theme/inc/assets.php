@@ -77,7 +77,7 @@ add_action(
 );
 
 /**
- * Ikony witryny (znak BIP) – na stronie, w panelu i na stronie logowania.
+ * Ikony witryny (znak BIP) - na stronie, w panelu i na stronie logowania.
  */
 add_action(
 	'wp_head',
@@ -109,7 +109,7 @@ add_action(
 );
 
 /**
- * Skrypt panelu – ładowany tylko tam, gdzie jest potrzebny (edycja wpisu/strony, ustawienia BIP).
+ * Skrypt panelu - ładowany tylko tam, gdzie jest potrzebny (edycja wpisu/strony, ustawienia BIP).
  */
 function wp_bip_enqueue_admin_script(): void {
 	[ $js, $js_ver ] = wp_bip_asset( 'admin.js' );

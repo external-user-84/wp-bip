@@ -1,7 +1,7 @@
 <?php
 /**
  * Załączniki informacji (lista plików pod treścią). Zapis: meta _bip_post_attachments (JSON, format zgodny
- * z poprzednim motywem), wersjonowane natywnie razem z rewizją – wersja archiwalna pokazuje swoje załączniki.
+ * z poprzednim motywem), wersjonowane natywnie razem z rewizją - wersja archiwalna pokazuje swoje załączniki.
  * Sama zmiana kolejności nie tworzy nowej wersji w rejestrze zmian.
  *
  * @package WP_BIP
@@ -72,14 +72,14 @@ function wp_bip_attachment_missing( int $id, string $url ): bool {
 }
 
 /**
- * Załączniki do wyświetlenia (bez plików, których już nie ma – bez martwych odnośników).
+ * Załączniki do wyświetlenia (bez plików, których już nie ma - bez martwych odnośników).
  */
 function wp_bip_attachments_public( int $post_id ): array {
 	return array_values( array_filter( wp_bip_attachments( $post_id ), fn ( $a ) => ! $a['missing'] ) );
 }
 
 /**
- * Nazwa pliku do atrybutu „download” (BIP → Ustawienia → pobieranie załączników) albo '' – opcja wyłączona
+ * Nazwa pliku do atrybutu „download” (BIP → Ustawienia → pobieranie załączników) albo '' - opcja wyłączona
  * lub plik spoza katalogu plików serwisu (atrybut działa tylko dla adresów z tej samej domeny).
  * Nazwa załącznika z rozszerzeniem pliku, bez znaków niedozwolonych w nazwach plików.
  */
@@ -172,7 +172,7 @@ function wp_bip_attachment_row( array $item ): void {
 }
 
 /**
- * Załączniki z formularza – lista gotowa do zapisu (z typem i rozmiarem pliku).
+ * Załączniki z formularza - lista gotowa do zapisu (z typem i rozmiarem pliku).
  */
 function wp_bip_attachments_posted(): array {
 	// phpcs:disable WordPress.Security.NonceVerification -- sprawdzane przez wywołującego.

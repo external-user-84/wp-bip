@@ -1,7 +1,7 @@
 // Wydruk: sam dokument z metryczką i stopką „Wydruk z dnia … pochodzi ze strony …”.
 
 @media print {
-	// Margines jest częścią dokumentu (padding powtarzany na każdej stronie), a nie ustawieniem okna druku –
+	// Margines jest częścią dokumentu (padding powtarzany na każdej stronie), a nie ustawieniem okna druku -
 	// dzięki temu wydruk ma 15 mm marginesu także przy marginesach „Brak” / „Minimalne” (np. drukarka PDF).
 	@page {
 		size: A4 portrait;

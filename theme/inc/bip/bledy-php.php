@@ -2,7 +2,7 @@
 /**
  * Krytyczne błędy PHP (te, po których WordPress pokazuje „Na stronie wystąpił błąd krytyczny”) zapisywane do pliku
  * poza katalogiem publicznym: wp_bip_private_dir() + /bledy-php.log (dziennik serwera bywa niedostępny albo
- * rotowany co noc). Bez danych odwiedzających – data, metoda, adres strony, komunikat, plik i wiersz.
+ * rotowany co noc). Bez danych odwiedzających - data, metoda, adres strony, komunikat, plik i wiersz.
  * Plik większy niż 1 MB jest przenoszony do bledy-php.log.1. Ostatnie błędy widać w BIP → Bezpieczeństwo.
  *
  * @package WP_BIP
@@ -32,7 +32,7 @@ add_filter(
 			gmdate( 'Y-m-d H:i:s' ) . ' UTC',
 			preg_replace( '/[^A-Z]/', '', strtoupper( (string) ( $_SERVER['REQUEST_METHOD'] ?? 'CLI' ) ) ), // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 			mb_substr( preg_replace( '/[\x00-\x1F\x7F]/', '', (string) ( $_SERVER['REQUEST_URI'] ?? '' ) ), 0, 300 ), // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
-			// Komunikat PHP zwykle zawiera już plik i wiersz – dopisywane tylko wtedy, gdy ich brak.
+			// Komunikat PHP zwykle zawiera już plik i wiersz - dopisywane tylko wtedy, gdy ich brak.
 			str_contains( $text, $where ) ? $text : $text . ' (' . $where . ')'
 		);
 		@error_log( $line, 3, $file ); // phpcs:ignore WordPress.PHP.NoSilencedErrors, WordPress.PHP.DevelopmentFunctions
@@ -49,7 +49,7 @@ function wp_bip_php_errors_check(): array {
 	$title = __( 'Błędy krytyczne PHP', 'wp-bip' );
 	$file  = wp_bip_php_error_log();
 	if ( '' === $file ) {
-		return wp_bip_sec_item( 'php_errors', 9, 'info', $title, __( 'Zapis błędów krytycznych wyłączony – brak katalogu poza katalogiem publicznym serwisu (zob. „Kopie zapasowe”).', 'wp-bip' ) );
+		return wp_bip_sec_item( 'php_errors', 9, 'info', $title, __( 'Zapis błędów krytycznych wyłączony - brak katalogu poza katalogiem publicznym serwisu (zob. „Kopie zapasowe”).', 'wp-bip' ) );
 	}
 	$recent = array();
 	$text   = is_readable( $file ) ? (string) file_get_contents( $file ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions
@@ -79,7 +79,7 @@ function wp_bip_php_errors_check(): array {
 		),
 		array(
 			/* translators: %s: ścieżka pliku */
-			sprintf( __( 'Pełna lista: %s. Błąd w pliku wtyczki – zaktualizuj lub wyłącz wtyczkę; błąd w motywie – zgłoś go dostawcy motywu.', 'wp-bip' ), $file ),
+			sprintf( __( 'Pełna lista: %s. Błąd w pliku wtyczki - zaktualizuj lub wyłącz wtyczkę; błąd w motywie - zgłoś go dostawcy motywu.', 'wp-bip' ), $file ),
 		)
 	);
 }

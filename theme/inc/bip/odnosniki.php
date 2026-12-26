@@ -1,8 +1,8 @@
 <?php
 /**
- * Stałe menu BIP – budowane przez motyw, bez menu WordPressa:
+ * Stałe menu BIP - budowane przez motyw, bez menu WordPressa:
  *
- * - nagłówek: strona główna BIP (bip.gov.pl), strona podmiotu (adres z ustawień BIP) i mapa strony –
+ * - nagłówek: strona główna BIP (bip.gov.pl), strona podmiotu (adres z ustawień BIP) i mapa strony -
  *   odnośniki wymagane przez § 10 rozporządzenia w sprawie BIP,
  * - stopka: opublikowane strony wymagane (redakcja, instrukcja, informacje nieudostępnione, deklaracja
  *   dostępności, ochrona danych osobowych). Szkic trafia do stopki dopiero po opublikowaniu przez redaktora.

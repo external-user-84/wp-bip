@@ -3,13 +3,13 @@
  * Diagnostyka bezpieczeństwa (BIP → Bezpieczeństwo): sprawdzenie serwisu i hostingu pod kątem 10 najczęstszych
  * wektorów ataku na WordPress (raporty Wordfence i Patchstack), z zaleceniami naprawy dla administratora.
  *
- * - Sprawdzenia lokalne (ustawienia, konta, pliki) – przy każdym otwarciu ekranu.
+ * - Sprawdzenia lokalne (ustawienia, konta, pliki) - przy każdym otwarciu ekranu.
  * - Sprawdzenia „z zewnątrz” (serwer łączy się sam ze sobą: nagłówki, HTTPS, pliki dostępne przez WWW,
- *   uruchamianie PHP w uploads, listowanie katalogów) – raz na dobę (wp-cron) i po „Sprawdź ponownie”.
- *   Wynik: opcja wp_bip_security_scan. Liczba problemów krytycznych – plakietka przy menu BIP.
+ *   uruchamianie PHP w uploads, listowanie katalogów) - raz na dobę (wp-cron) i po „Sprawdź ponownie”.
+ *   Wynik: opcja wp_bip_security_scan. Liczba problemów krytycznych - plakietka przy menu BIP.
  *
  * Statusy: critical (czerwony), warning (pomarańczowy), ok (zielony), info (do sprawdzenia ręcznie),
- * unknown (nie dało się sprawdzić – np. serwer nie łączy się sam ze sobą).
+ * unknown (nie dało się sprawdzić - np. serwer nie łączy się sam ze sobą).
  *
  * @package WP_BIP
  */
@@ -23,16 +23,16 @@ const WP_BIP_SCAN_OPTION = 'wp_bip_security_scan';
  */
 function wp_bip_sec_vectors(): array {
 	return array(
-		1  => array( __( 'Podatne i nieaktualne oprogramowanie', 'wp-bip' ), __( 'Ponad 90% podatności WordPressa to wtyczki i motywy. Atakujący automatycznie wyszukują serwisy ze znanymi lukami – liczą się aktualizacje WordPressa, PHP i bazy danych oraz jak najmniej dodatkowego kodu.', 'wp-bip' ) ),
+		1  => array( __( 'Podatne i nieaktualne oprogramowanie', 'wp-bip' ), __( 'Ponad 90% podatności WordPressa to wtyczki i motywy. Atakujący automatycznie wyszukują serwisy ze znanymi lukami - liczą się aktualizacje WordPressa, PHP i bazy danych oraz jak najmniej dodatkowego kodu.', 'wp-bip' ) ),
 		2  => array( __( 'Zgadywanie haseł i przejmowanie kont', 'wp-bip' ), __( 'Miliardy prób logowania kwartalnie: zgadywanie haseł (brute force) i hasła z wycieków innych serwisów (credential stuffing).', 'wp-bip' ) ),
-		3  => array( __( 'XML-RPC', 'wp-bip' ), __( 'Stary interfejs zdalnej publikacji – pozwala sprawdzać setki haseł w jednym żądaniu i używać serwisu do ataków na inne strony (pingback).', 'wp-bip' ) ),
-		4  => array( __( 'Enumeracja kont użytkowników', 'wp-bip' ), __( 'Poznanie loginów to połowa drogi do przejęcia konta – WordPress domyślnie ujawnia je w kilku miejscach.', 'wp-bip' ) ),
+		3  => array( __( 'XML-RPC', 'wp-bip' ), __( 'Stary interfejs zdalnej publikacji - pozwala sprawdzać setki haseł w jednym żądaniu i używać serwisu do ataków na inne strony (pingback).', 'wp-bip' ) ),
+		4  => array( __( 'Enumeracja kont użytkowników', 'wp-bip' ), __( 'Poznanie loginów to połowa drogi do przejęcia konta - WordPress domyślnie ujawnia je w kilku miejscach.', 'wp-bip' ) ),
 		5  => array( __( 'Cross-Site Scripting (XSS)', 'wp-bip' ), __( 'Najczęściej zgłaszany typ podatności: wstrzyknięty skrypt działa w przeglądarce odwiedzającego lub administratora i może przejąć jego sesję.', 'wp-bip' ) ),
 		6  => array( __( 'SQL injection i dostęp do bazy danych', 'wp-bip' ), __( 'Wstrzyknięcie zapytania do bazy pozwala odczytać lub zmienić dane. Skutki ograniczają uprawnienia użytkownika bazy i brak wyświetlania błędów.', 'wp-bip' ) ),
 		7  => array( __( 'Brak kontroli uprawnień', 'wp-bip' ), __( 'Konta z nadmiarowymi uprawnieniami, otwarta rejestracja i nieużywane konta to gotowa droga do zmiany informacji publicznych.', 'wp-bip' ) ),
 		8  => array( __( 'CSRF i clickjacking', 'wp-bip' ), __( 'Podstępne nakłonienie zalogowanego redaktora do wykonania akcji (np. przez stronę osadzającą panel w ramce).', 'wp-bip' ) ),
 		9  => array( __( 'Wgranie i uruchomienie złośliwego pliku', 'wp-bip' ), __( 'Plik PHP wgrany do katalogu plików albo zmieniony z panelu daje atakującemu pełną kontrolę nad serwerem.', 'wp-bip' ) ),
-		10 => array( __( 'Konfiguracja serwera i ujawnianie informacji', 'wp-bip' ), __( 'Szyfrowanie połączeń, nagłówki bezpieczeństwa, pliki wrażliwe dostępne z internetu, listowanie katalogów, kopie zapasowe – to zależy głównie od hostingu.', 'wp-bip' ) ),
+		10 => array( __( 'Konfiguracja serwera i ujawnianie informacji', 'wp-bip' ), __( 'Szyfrowanie połączeń, nagłówki bezpieczeństwa, pliki wrażliwe dostępne z internetu, listowanie katalogów, kopie zapasowe - to zależy głównie od hostingu.', 'wp-bip' ) ),
 	);
 }
 
@@ -121,7 +121,7 @@ function wp_bip_sec_local_checks(): array {
 		}
 		if ( ! $offer ) {
 			/* translators: %s: wersja */
-			$out[] = wp_bip_sec_item( 'core', 1, 'ok', __( 'Aktualność WordPressa', 'wp-bip' ), sprintf( __( 'WordPress %s – najnowsza wersja.', 'wp-bip' ), $wp_version ) );
+			$out[] = wp_bip_sec_item( 'core', 1, 'ok', __( 'Aktualność WordPressa', 'wp-bip' ), sprintf( __( 'WordPress %s - najnowsza wersja.', 'wp-bip' ), $wp_version ) );
 		} else {
 			$same_branch = implode( '.', array_slice( explode( '.', $wp_version ), 0, 2 ) ) === implode( '.', array_slice( explode( '.', (string) $offer->current ), 0, 2 ) );
 			$out[]       = wp_bip_sec_item(
@@ -147,8 +147,8 @@ function wp_bip_sec_local_checks(): array {
 			1,
 			'warning',
 			__( 'Automatyczne aktualizacje bezpieczeństwa', 'wp-bip' ),
-			__( 'Automatyczne aktualizacje WordPressa są wyłączone w wp-config.php – poprawki bezpieczeństwa trzeba instalować ręcznie, a luki bywają wykorzystywane w ciągu godzin od ogłoszenia.', 'wp-bip' ),
-			array( __( 'Usuń z <code>wp-config.php</code> stałe <code>AUTOMATIC_UPDATER_DISABLED</code>, <code>DISALLOW_FILE_MODS</code> albo <code>WP_AUTO_UPDATE_CORE</code> ustawione na <code>false</code> – albo wyznacz osobę, która codziennie sprawdza aktualizacje.', 'wp-bip' ) ),
+			__( 'Automatyczne aktualizacje WordPressa są wyłączone w wp-config.php - poprawki bezpieczeństwa trzeba instalować ręcznie, a luki bywają wykorzystywane w ciągu godzin od ogłoszenia.', 'wp-bip' ),
+			array( __( 'Usuń z <code>wp-config.php</code> stałe <code>AUTOMATIC_UPDATER_DISABLED</code>, <code>DISALLOW_FILE_MODS</code> albo <code>WP_AUTO_UPDATE_CORE</code> ustawione na <code>false</code> - albo wyznacz osobę, która codziennie sprawdza aktualizacje.', 'wp-bip' ) ),
 			array( 'wp-config' => "define( 'WP_AUTO_UPDATE_CORE', 'minor' );" )
 		)
 		: wp_bip_sec_item( 'core_auto', 1, 'ok', __( 'Automatyczne aktualizacje bezpieczeństwa', 'wp-bip' ), __( 'Wydania poprawkowe WordPressa instalują się automatycznie.', 'wp-bip' ) );
@@ -200,10 +200,10 @@ function wp_bip_sec_local_checks(): array {
 			'info',
 			__( 'Aktywne wtyczki', 'wp-bip' ),
 			/* translators: %s: lista wtyczek */
-			sprintf( __( 'Aktywne: %s. Każda wtyczka to dodatkowy kod narażony na podatności – motyw WP BIP ma wbudowane funkcje wymagane w BIP.', 'wp-bip' ), wp_bip_sec_list( $active_names ) ),
+			sprintf( __( 'Aktywne: %s. Każda wtyczka to dodatkowy kod narażony na podatności - motyw WP BIP ma wbudowane funkcje wymagane w BIP.', 'wp-bip' ), wp_bip_sec_list( $active_names ) ),
 			array( __( 'Przejrzyj listę i zostaw tylko wtyczki niezbędne, aktualizowane przez autora, z dobrą opinią.', 'wp-bip' ) )
 		)
-		: wp_bip_sec_item( 'plugins_active', 1, 'ok', __( 'Aktywne wtyczki', 'wp-bip' ), __( 'Brak wtyczek – funkcje BIP zapewnia motyw.', 'wp-bip' ) );
+		: wp_bip_sec_item( 'plugins_active', 1, 'ok', __( 'Aktywne wtyczki', 'wp-bip' ), __( 'Brak wtyczek - funkcje BIP zapewnia motyw.', 'wp-bip' ) );
 	$extra = array_merge( wp_list_pluck( get_mu_plugins(), 'Name' ), array_keys( get_dropins() ) );
 	if ( $extra ) {
 		$out[] = wp_bip_sec_item(
@@ -226,7 +226,7 @@ function wp_bip_sec_local_checks(): array {
 			continue;
 		}
 		if ( '' === $spare && str_starts_with( $slug, 'twenty' ) ) {
-			$spare = $slug; // Jeden motyw domyślny jako awaryjny – zalecenie WordPressa.
+			$spare = $slug; // Jeden motyw domyślny jako awaryjny - zalecenie WordPressa.
 			continue;
 		}
 		$unused[] = $theme->get( 'Name' );
@@ -256,7 +256,7 @@ function wp_bip_sec_local_checks(): array {
 				1,
 				'info',
 				__( 'Sprawdzanie nowych wersji wp-bip', 'wp-bip' ),
-				__( 'Wyłączone stałą WP_BIP_DISABLE_UPDATE_CHECK – motyw nie łączy się z bip.com.pl, więc WordPress nie pokaże komunikatu o nowej wersji.', 'wp-bip' ),
+				__( 'Wyłączone stałą WP_BIP_DISABLE_UPDATE_CHECK - motyw nie łączy się z bip.com.pl, więc WordPress nie pokaże komunikatu o nowej wersji.', 'wp-bip' ),
 				array( __( 'Sprawdzaj nowe wersje samodzielnie w rejestrze zmian na <a href="https://bip.com.pl/zmiany/">bip.com.pl/zmiany</a> albo w kanale Atom <code>https://bip.com.pl/zmiany.xml</code>.', 'wp-bip' ) )
 			);
 		} elseif ( ! is_array( $known ) || (int) ( $known['checked'] ?? 0 ) < time() - 3 * DAY_IN_SECONDS ) {
@@ -267,7 +267,7 @@ function wp_bip_sec_local_checks(): array {
 				__( 'Sprawdzanie nowych wersji wp-bip', 'wp-bip' ),
 				__( 'Od co najmniej 3 dni nie udało się sprawdzić, czy jest nowa wersja motywu (serwer nie połączył się z bip.com.pl).', 'wp-bip' ),
 				array(
-					__( 'Kliknij „Sprawdź ponownie” na górze tego ekranu – sprawdzi też aktualizacje.', 'wp-bip' ),
+					__( 'Kliknij „Sprawdź ponownie” na górze tego ekranu - sprawdzi też aktualizacje.', 'wp-bip' ),
 					__( 'Jeśli to nie pomoże, poproś hosting o umożliwienie połączeń wychodzących HTTPS do <code>bip.com.pl</code>. Do tego czasu sprawdzaj nowe wersje na <a href="https://bip.com.pl/zmiany/">bip.com.pl/zmiany</a>.', 'wp-bip' ),
 				)
 			);
@@ -303,15 +303,15 @@ function wp_bip_sec_local_checks(): array {
 		__( 'Wersja PHP', 'wp-bip' ),
 		'ok' === $status
 			/* translators: %s: wersja */
-			? sprintf( __( 'PHP %s – wersja ze wsparciem bezpieczeństwa.', 'wp-bip' ), PHP_VERSION )
+			? sprintf( __( 'PHP %s - wersja ze wsparciem bezpieczeństwa.', 'wp-bip' ), PHP_VERSION )
 			: ( 'critical' === $status
 				/* translators: 1: wersja, 2: data */
-				? sprintf( __( 'PHP %1$s nie otrzymuje poprawek bezpieczeństwa od %2$s.', 'wp-bip' ), PHP_VERSION, $eol ? wp_date( 'j F Y', $eol ) : '–' )
+				? sprintf( __( 'PHP %1$s nie otrzymuje poprawek bezpieczeństwa od %2$s.', 'wp-bip' ), PHP_VERSION, $eol ? wp_date( 'j F Y', $eol ) : '-' )
 				/* translators: 1: wersja, 2: data */
 				: sprintf( __( 'Wsparcie bezpieczeństwa PHP %1$s kończy się %2$s.', 'wp-bip' ), PHP_VERSION, wp_date( 'j F Y', $eol ) ) ),
 		array(
 			__( 'Zmień wersję PHP w panelu hostingu (np. „Wybór wersji PHP” w DirectAdmin/cPanel) na 8.3 lub nowszą albo poproś o to hosting.', 'wp-bip' ),
-			__( 'Najpierw sprawdź serwis na kopii albo poza godzinami pracy – motyw WP BIP działa z PHP 8.1 i nowszymi.', 'wp-bip' ),
+			__( 'Najpierw sprawdź serwis na kopii albo poza godzinami pracy - motyw WP BIP działa z PHP 8.1 i nowszymi.', 'wp-bip' ),
 		)
 	);
 
@@ -319,20 +319,20 @@ function wp_bip_sec_local_checks(): array {
 	if ( preg_match( '/(\d+)\.(\d+)/', $db_info, $m ) ) {
 		$is_maria = stripos( $db_info, 'mariadb' ) !== false;
 		$db_ver   = $m[1] . '.' . $m[2];
-		// MySQL 8.0 – koniec wsparcia 04.2026; MariaDB 10.6 – 07.2026 (wspierane LTS: MySQL 8.4, MariaDB 10.11, 11.4).
+		// MySQL 8.0 - koniec wsparcia 04.2026; MariaDB 10.6 - 07.2026 (wspierane LTS: MySQL 8.4, MariaDB 10.11, 11.4).
 		$old   = $is_maria ? version_compare( $db_ver, '10.11', '<' ) : version_compare( $db_ver, '8.4', '<' );
 		$label = ( $is_maria ? 'MariaDB ' : 'MySQL ' ) . $db_ver;
 		$out[] = $old
 			/* translators: %s: wersja bazy */
-			? wp_bip_sec_item( 'db_version', 1, 'warning', __( 'Wersja serwera bazy danych', 'wp-bip' ), sprintf( __( '%s – wersja bez wsparcia producenta.', 'wp-bip' ), $label ), array( __( 'Poproś hosting o serwer bazy w wersji ze wsparciem (MySQL 8.4 LTS, MariaDB 10.11 lub 11.4 LTS).', 'wp-bip' ) ) )
+			? wp_bip_sec_item( 'db_version', 1, 'warning', __( 'Wersja serwera bazy danych', 'wp-bip' ), sprintf( __( '%s - wersja bez wsparcia producenta.', 'wp-bip' ), $label ), array( __( 'Poproś hosting o serwer bazy w wersji ze wsparciem (MySQL 8.4 LTS, MariaDB 10.11 lub 11.4 LTS).', 'wp-bip' ) ) )
 			/* translators: %s: wersja bazy */
-			: wp_bip_sec_item( 'db_version', 1, 'ok', __( 'Wersja serwera bazy danych', 'wp-bip' ), sprintf( __( '%s – wersja ze wsparciem.', 'wp-bip' ), $label ) );
+			: wp_bip_sec_item( 'db_version', 1, 'ok', __( 'Wersja serwera bazy danych', 'wp-bip' ), sprintf( __( '%s - wersja ze wsparciem.', 'wp-bip' ), $label ) );
 	}
 
 	// --- 2. Hasła i konta ---
 	$out[] = wp_bip_option( 'limit_logowania' )
 		? wp_bip_sec_item( 'login_limit', 2, 'ok', __( 'Limit nieudanych logowań', 'wp-bip' ), __( 'Włączony: 5 prób na login i 20 prób z jednego adresu IP w ciągu 15 minut, także dla kodów weryfikacji dwuetapowej.', 'wp-bip' ) )
-		: wp_bip_sec_item( 'login_limit', 2, 'critical', __( 'Limit nieudanych logowań', 'wp-bip' ), __( 'Wyłączony – hasła można zgadywać bez ograniczeń.', 'wp-bip' ), array( __( 'Włącz „Ograniczenie prób logowania” w <strong>BIP → Ustawienia</strong>.', 'wp-bip' ) ) );
+		: wp_bip_sec_item( 'login_limit', 2, 'critical', __( 'Limit nieudanych logowań', 'wp-bip' ), __( 'Wyłączony - hasła można zgadywać bez ograniczeń.', 'wp-bip' ), array( __( 'Włącz „Ograniczenie prób logowania” w <strong>BIP → Ustawienia</strong>.', 'wp-bip' ) ) );
 
 	$users        = get_users( array( 'fields' => 'all' ) );
 	$admins_no    = array();
@@ -396,14 +396,14 @@ function wp_bip_sec_local_checks(): array {
 			sprintf( __( 'Brakujące, krótkie albo domyślne: %s. Słabe klucze pozwalają podrobić ciasteczko logowania.', 'wp-bip' ), implode( ', ', $salt_bad ) ),
 			array(
 				__( 'Wygeneruj nowy zestaw na <a href="https://api.wordpress.org/secret-key/1.1/salt/">api.wordpress.org/secret-key/1.1/salt/</a> i zastąp nim odpowiednie wiersze w <code>wp-config.php</code>.', 'wp-bip' ),
-				__( 'Wszyscy zostaną wylogowani, a weryfikację dwuetapową trzeba będzie włączyć ponownie (jej klucze są szyfrowane solami) – do logowania posłużą kody zapasowe.', 'wp-bip' ),
+				__( 'Wszyscy zostaną wylogowani, a weryfikację dwuetapową trzeba będzie włączyć ponownie (jej klucze są szyfrowane solami) - do logowania posłużą kody zapasowe.', 'wp-bip' ),
 			)
 		)
 		: wp_bip_sec_item( 'salts', 2, 'ok', __( 'Klucze i sole w wp-config.php', 'wp-bip' ), __( 'Wszystkie 8 kluczy ustawione, unikalne.', 'wp-bip' ) );
 
 	$out[] = wp_is_application_passwords_available()
-		? wp_bip_sec_item( 'app_passwords', 2, 'warning', __( 'Hasła aplikacji', 'wp-bip' ), __( 'Włączone (prawdopodobnie przez wtyczkę) – to logowanie do REST API z pominięciem weryfikacji dwuetapowej.', 'wp-bip' ), array( __( 'Wyłącz wtyczkę, która je włącza, albo usuń utworzone hasła aplikacji w profilach użytkowników.', 'wp-bip' ) ) )
-		: wp_bip_sec_item( 'app_passwords', 2, 'ok', __( 'Hasła aplikacji', 'wp-bip' ), __( 'Wyłączone – jedyną drogą logowania jest formularz z limitem prób i weryfikacją dwuetapową.', 'wp-bip' ) );
+		? wp_bip_sec_item( 'app_passwords', 2, 'warning', __( 'Hasła aplikacji', 'wp-bip' ), __( 'Włączone (prawdopodobnie przez wtyczkę) - to logowanie do REST API z pominięciem weryfikacji dwuetapowej.', 'wp-bip' ), array( __( 'Wyłącz wtyczkę, która je włącza, albo usuń utworzone hasła aplikacji w profilach użytkowników.', 'wp-bip' ) ) )
+		: wp_bip_sec_item( 'app_passwords', 2, 'ok', __( 'Hasła aplikacji', 'wp-bip' ), __( 'Wyłączone - jedyną drogą logowania jest formularz z limitem prób i weryfikacją dwuetapową.', 'wp-bip' ) );
 
 	// Adres IP odwiedzających: serwis za serwerem pośredniczącym (CDN, Cloudflare, proxy hostingu) albo serwer,
 	// który przepisuje do REMOTE_ADDR nagłówek podany przez klienta (motyw używa wtedy PROXY_REMOTE_ADDR).
@@ -428,7 +428,7 @@ function wp_bip_sec_local_checks(): array {
 			'warning',
 			__( 'Adres IP odwiedzających (serwer pośredniczący)', 'wp-bip' ),
 			__( 'Serwis działa za serwerem pośredniczącym (CDN lub proxy hostingu). Bez listy zaufanych pośredników limit logowań liczy próby wszystkich osób łącznie, licznik odwiedzin zaniża wyniki, a dziennik zdarzeń zapisuje adres proxy.', 'wp-bip' ),
-			array( __( 'Wpisz adresy serwerów pośredniczących w stałej <code>WP_BIP_TRUSTED_PROXIES</code> w pliku wp-config.php – motyw będzie wtedy brał adres klienta z nagłówka CF-Connecting-IP / X-Forwarded-For tylko od tych serwerów.', 'wp-bip' ) ),
+			array( __( 'Wpisz adresy serwerów pośredniczących w stałej <code>WP_BIP_TRUSTED_PROXIES</code> w pliku wp-config.php - motyw będzie wtedy brał adres klienta z nagłówka CF-Connecting-IP / X-Forwarded-For tylko od tych serwerów.', 'wp-bip' ) ),
 			array( 'wp-config' => $wpconfig )
 		);
 	}
@@ -443,7 +443,7 @@ function wp_bip_sec_local_checks(): array {
 			'warning',
 			__( 'Reguły bezpieczeństwa katalogu plików', 'wp-bip' ),
 			'error_500' === $rules_state
-				? __( 'Serwer nie przyjął reguł motywu w wp-content/uploads/.htaccess (błąd 500 – ograniczone AllowOverride), więc zostały wycofane, żeby pliki dalej się otwierały.', 'wp-bip' )
+				? __( 'Serwer nie przyjął reguł motywu w wp-content/uploads/.htaccess (błąd 500 - ograniczone AllowOverride), więc zostały wycofane, żeby pliki dalej się otwierały.', 'wp-bip' )
 				: __( 'Nie udało się zapisać pliku wp-content/uploads/.htaccess (brak prawa zapisu).', 'wp-bip' ),
 			array( __( 'Poproś hosting o dodanie poniższych reguł do konfiguracji serwera albo o zezwolenie na nie w .htaccess (AllowOverride Options AuthConfig FileInfo).', 'wp-bip' ) ),
 			array( 'htaccess' => "# wp-content/uploads/.htaccess\n<FilesMatch \"\\.(?i:php[0-9]?|phtml|phar|pht|phps)$\">\n\tRequire all denied\n</FilesMatch>\nOptions -ExecCGI -Indexes\nHeader set X-Content-Type-Options nosniff" )
@@ -453,7 +453,7 @@ function wp_bip_sec_local_checks(): array {
 	// --- 3. XML-RPC (część lokalna) ---
 	$probe = get_posts( array( 'numberposts' => 1, 'fields' => 'ids', 'post_type' => 'any' ) );
 	$out[]  = ! apply_filters( 'xmlrpc_enabled', true ) && ( ! $probe || ! pings_open( $probe[0] ) )
-		? wp_bip_sec_item( 'pingback', 3, 'ok', __( 'Pingbacki i trackbacki', 'wp-bip' ), __( 'Wyłączone – serwis nie może posłużyć do ataków na inne strony.', 'wp-bip' ) )
+		? wp_bip_sec_item( 'pingback', 3, 'ok', __( 'Pingbacki i trackbacki', 'wp-bip' ), __( 'Wyłączone - serwis nie może posłużyć do ataków na inne strony.', 'wp-bip' ) )
 		: wp_bip_sec_item( 'pingback', 3, 'warning', __( 'Pingbacki i trackbacki', 'wp-bip' ), __( 'Włączone przez wtyczkę lub kod spoza motywu.', 'wp-bip' ), array( __( 'Wyłącz wtyczkę, która włącza XML-RPC lub pingbacki.', 'wp-bip' ) ) );
 
 	// --- 4. Enumeracja (część lokalna) ---
@@ -475,12 +475,12 @@ function wp_bip_sec_local_checks(): array {
 			sprintf( __( 'Te konta mogą wstawiać do treści dowolne skrypty (uprawnienie unfiltered_html): %s. Przejęte konto posłuży do ataku na odwiedzających.', 'wp-bip' ), wp_bip_sec_list( wp_list_pluck( $unfiltered, 'user_login' ) ) ),
 			array( __( 'Usuń kod lub wtyczkę, która włącza filtr <code>wp_bip_allow_unfiltered_html</code> albo nadaje uprawnienie <code>unfiltered_html</code>.', 'wp-bip' ) )
 		)
-		: wp_bip_sec_item( 'unfiltered_html', 5, 'ok', __( 'Wstawianie surowego HTML i JavaScriptu', 'wp-bip' ), __( 'Treść każdego konta przechodzi przez filtr WordPressa (KSES) – skrypty i zdarzenia „on…” są usuwane.', 'wp-bip' ) );
+		: wp_bip_sec_item( 'unfiltered_html', 5, 'ok', __( 'Wstawianie surowego HTML i JavaScriptu', 'wp-bip' ), __( 'Treść każdego konta przechodzi przez filtr WordPressa (KSES) - skrypty i zdarzenia „on…” są usuwane.', 'wp-bip' ) );
 
 	// --- 6. Baza danych ---
 	$debug_display = defined( 'WP_DEBUG' ) && WP_DEBUG && ( ! defined( 'WP_DEBUG_DISPLAY' ) || WP_DEBUG_DISPLAY );
 	$out[]         = $debug_display
-		? wp_bip_sec_item( 'db_errors', 6, 'critical', __( 'Wyświetlanie błędów bazy danych', 'wp-bip' ), __( 'WP_DEBUG z wyświetlaniem błędów: treść zapytań SQL i ścieżki plików są widoczne na stronie – to ułatwia SQL injection.', 'wp-bip' ), array( __( 'Wyłącz tryb debugowania w <code>wp-config.php</code>.', 'wp-bip' ) ), array( 'wp-config' => "define( 'WP_DEBUG', false );\ndefine( 'WP_DEBUG_DISPLAY', false );" ) )
+		? wp_bip_sec_item( 'db_errors', 6, 'critical', __( 'Wyświetlanie błędów bazy danych', 'wp-bip' ), __( 'WP_DEBUG z wyświetlaniem błędów: treść zapytań SQL i ścieżki plików są widoczne na stronie - to ułatwia SQL injection.', 'wp-bip' ), array( __( 'Wyłącz tryb debugowania w <code>wp-config.php</code>.', 'wp-bip' ) ), array( 'wp-config' => "define( 'WP_DEBUG', false );\ndefine( 'WP_DEBUG_DISPLAY', false );" ) )
 		: wp_bip_sec_item( 'db_errors', 6, 'ok', __( 'Wyświetlanie błędów bazy danych', 'wp-bip' ), __( 'Błędy bazy nie są pokazywane odwiedzającym.', 'wp-bip' ) );
 
 	$suppress = $wpdb->suppress_errors( true );
@@ -518,7 +518,7 @@ function wp_bip_sec_local_checks(): array {
 			array( __( 'W <strong>Ustawienia → Ogólne</strong> odznacz „Każdy może się zarejestrować” i ustaw domyślną rolę „Subskrybent”.', 'wp-bip' ) )
 		);
 	} else {
-		$out[] = wp_bip_sec_item( 'registration', 7, 'ok', __( 'Rejestracja kont', 'wp-bip' ), __( 'Wyłączona – konta zakłada tylko administrator.', 'wp-bip' ) );
+		$out[] = wp_bip_sec_item( 'registration', 7, 'ok', __( 'Rejestracja kont', 'wp-bip' ), __( 'Wyłączona - konta zakłada tylko administrator.', 'wp-bip' ) );
 	}
 
 	$dangerous = array( 'manage_options', 'edit_users', 'create_users', 'delete_users', 'promote_users', 'install_plugins', 'activate_plugins', 'edit_plugins', 'update_core', 'switch_themes', 'edit_themes', 'unfiltered_upload' );
@@ -540,7 +540,7 @@ function wp_bip_sec_local_checks(): array {
 
 	$out[] = count( $admins ) > 3
 		/* translators: 1: liczba, 2: loginy */
-		? wp_bip_sec_item( 'admins', 7, 'warning', __( 'Liczba administratorów', 'wp-bip' ), sprintf( __( 'Aktywnych administratorów: %1$d (%2$s). Każde takie konto to pełny dostęp do serwisu.', 'wp-bip' ), count( $admins ), wp_bip_sec_list( $admins ) ), array( __( 'Zostaw 1–2 administratorów; osobom publikującym treści nadaj rolę Redaktor.', 'wp-bip' ) ) )
+		? wp_bip_sec_item( 'admins', 7, 'warning', __( 'Liczba administratorów', 'wp-bip' ), sprintf( __( 'Aktywnych administratorów: %1$d (%2$s). Każde takie konto to pełny dostęp do serwisu.', 'wp-bip' ), count( $admins ), wp_bip_sec_list( $admins ) ), array( __( 'Zostaw 1-2 administratorów; osobom publikującym treści nadaj rolę Redaktor.', 'wp-bip' ) ) )
 		/* translators: %d: liczba */
 		: wp_bip_sec_item( 'admins', 7, 'ok', __( 'Liczba administratorów', 'wp-bip' ), sprintf( _n( '%d aktywny administrator.', 'Aktywnych administratorów: %d.', count( $admins ), 'wp-bip' ), count( $admins ) ) );
 
@@ -561,7 +561,7 @@ function wp_bip_sec_local_checks(): array {
 	}
 	$out[] = $idle
 		/* translators: %s: loginy */
-		? wp_bip_sec_item( 'idle', 7, 'warning', __( 'Nieużywane konta', 'wp-bip' ), sprintf( __( 'Konta bez logowania od ponad 6 miesięcy: %s. Hasła nieużywanych kont rzadko są zmieniane, a ich przejęcie długo pozostaje niezauważone.', 'wp-bip' ), wp_bip_sec_list( $idle ) ), array( __( 'Zablokuj te konta w <strong>Użytkownicy</strong> (akcja „Zablokuj”) – dane w metryczkach pozostaną, a logowanie będzie niemożliwe.', 'wp-bip' ) ) )
+		? wp_bip_sec_item( 'idle', 7, 'warning', __( 'Nieużywane konta', 'wp-bip' ), sprintf( __( 'Konta bez logowania od ponad 6 miesięcy: %s. Hasła nieużywanych kont rzadko są zmieniane, a ich przejęcie długo pozostaje niezauważone.', 'wp-bip' ), wp_bip_sec_list( $idle ) ), array( __( 'Zablokuj te konta w <strong>Użytkownicy</strong> (akcja „Zablokuj”) - dane w metryczkach pozostaną, a logowanie będzie niemożliwe.', 'wp-bip' ) ) )
 		: wp_bip_sec_item( 'idle', 7, 'ok', __( 'Nieużywane konta', 'wp-bip' ), __( 'Każde aktywne konto było używane w ostatnich 6 miesiącach.', 'wp-bip' ) );
 
 	// --- 8. CSRF (część lokalna) ---
@@ -573,7 +573,7 @@ function wp_bip_sec_local_checks(): array {
 	$out[]   = $risky
 		/* translators: %s: rozszerzenia */
 		? wp_bip_sec_item( 'mimes', 9, 'critical', __( 'Typy plików do wgrania', 'wp-bip' ), sprintf( __( 'Dozwolone są pliki, które mogą zawierać skrypty: %s.', 'wp-bip' ), implode( ', ', $risky ) ), array( __( 'Usuń kod lub wtyczkę, która dodaje te typy (filtry <code>upload_mimes</code> / <code>wp_bip_upload_mimes</code>). Dokumenty publikuj jako PDF, ODT, DOCX.', 'wp-bip' ) ) )
-		: wp_bip_sec_item( 'mimes', 9, 'ok', __( 'Typy plików do wgrania', 'wp-bip' ), __( 'Tylko dokumenty, arkusze, archiwa, obrazy, audio/wideo i dane przestrzenne – bez HTML, JS, SVG, XML i PHP.', 'wp-bip' ) );
+		: wp_bip_sec_item( 'mimes', 9, 'ok', __( 'Typy plików do wgrania', 'wp-bip' ), __( 'Tylko dokumenty, arkusze, archiwa, obrazy, audio/wideo i dane przestrzenne - bez HTML, JS, SVG, XML i PHP.', 'wp-bip' ) );
 
 	$editor_on = false;
 	foreach ( $active_users as $user ) {
@@ -583,29 +583,23 @@ function wp_bip_sec_local_checks(): array {
 		}
 	}
 	$out[] = $editor_on
-		? wp_bip_sec_item( 'file_edit', 9, 'warning', __( 'Edycja plików z panelu', 'wp-bip' ), __( 'Edytor plików motywów i wtyczek jest dostępny – przejęte konto administratora od razu wgra złośliwy kod.', 'wp-bip' ), array( __( 'Dodaj stałą do <code>wp-config.php</code>.', 'wp-bip' ) ), array( 'wp-config' => "define( 'DISALLOW_FILE_EDIT', true );" ) )
+		? wp_bip_sec_item( 'file_edit', 9, 'warning', __( 'Edycja plików z panelu', 'wp-bip' ), __( 'Edytor plików motywów i wtyczek jest dostępny - przejęte konto administratora od razu wgra złośliwy kod.', 'wp-bip' ), array( __( 'Dodaj stałą do <code>wp-config.php</code>.', 'wp-bip' ) ), array( 'wp-config' => "define( 'DISALLOW_FILE_EDIT', true );" ) )
 		: wp_bip_sec_item( 'file_edit', 9, 'ok', __( 'Edycja plików z panelu', 'wp-bip' ), __( 'Edytor plików motywów i wtyczek jest wyłączony.', 'wp-bip' ) );
 
-	$writable = array();
-	$paths    = array_merge( array( ABSPATH, ABSPATH . 'wp-config.php', ABSPATH . '.htaccess', ABSPATH . 'index.php', WP_CONTENT_DIR, WP_CONTENT_DIR . '/themes', WP_CONTENT_DIR . '/plugins', ABSPATH . 'wp-admin', ABSPATH . WPINC ), glob( WP_BIP_DIR . '/*.php' ) ?: array(), glob( WP_BIP_DIR . '/inc/*.php' ) ?: array(), glob( WP_BIP_DIR . '/inc/bip/*.php' ) ?: array() );
-	foreach ( $paths as $path ) {
-		if ( file_exists( $path ) && ( fileperms( $path ) & 0002 ) ) {
-			$writable[] = str_replace( ABSPATH, '', $path ) ?: '/';
-		}
-	}
+	$writable = array_map( fn ( $path ) => str_replace( ABSPATH, '', $path ) ?: '/', wp_bip_sec_writable_paths() );
 	$out[] = $writable
 		/* translators: %s: ścieżki */
 		? wp_bip_sec_item( 'perms', 9, 'critical', __( 'Pliki zapisywalne dla wszystkich', 'wp-bip' ), sprintf( __( 'Uprawnienia 777/666 (zapis dla każdego konta na serwerze): %s. Na hostingu współdzielonym inny klient serwera może podmienić kod.', 'wp-bip' ), wp_bip_sec_list( $writable ) ), array( __( 'Ustaw uprawnienia: katalogi 755, pliki 644 (menedżer plików hostingu lub FTP → „Uprawnienia”).', 'wp-bip' ) ), array( 'shell' => 'find ' . untrailingslashit( ABSPATH ) . " -type d -exec chmod 755 {} +\nfind " . untrailingslashit( ABSPATH ) . ' -type f -exec chmod 644 {} +' ) )
 		: wp_bip_sec_item( 'perms', 9, 'ok', __( 'Pliki zapisywalne dla wszystkich', 'wp-bip' ), __( 'Pliki WordPressa i motywu nie są zapisywalne dla innych kont serwera.', 'wp-bip' ) );
 
-	$config = file_exists( ABSPATH . 'wp-config.php' ) ? ABSPATH . 'wp-config.php' : ( file_exists( dirname( ABSPATH ) . '/wp-config.php' ) ? dirname( ABSPATH ) . '/wp-config.php' : '' );
+	$config = wp_bip_sec_config_path();
 	if ( $config ) {
 		$mode  = fileperms( $config ) & 0777;
 		$out[] = $mode & 0004
 			/* translators: %s: uprawnienia ósemkowo */
-			? wp_bip_sec_item( 'config_perms', 9, 'warning', __( 'Uprawnienia pliku wp-config.php', 'wp-bip' ), sprintf( __( 'Uprawnienia %s – plik z hasłem do bazy może odczytać każde konto na serwerze.', 'wp-bip' ), decoct( $mode ) ), array( __( 'Ustaw 600 (albo 640, jeśli serwer WWW działa jako inny użytkownik niż właściciel plików – po zmianie sprawdź, czy strona działa).', 'wp-bip' ) ), array( 'shell' => 'chmod 600 ' . $config ) )
+			? wp_bip_sec_item( 'config_perms', 9, 'warning', __( 'Uprawnienia pliku wp-config.php', 'wp-bip' ), sprintf( __( 'Uprawnienia %s - plik z hasłem do bazy może odczytać każde konto na serwerze.', 'wp-bip' ), decoct( $mode ) ), array( __( 'Ustaw 600 (albo 640, jeśli serwer WWW działa jako inny użytkownik niż właściciel plików - po zmianie sprawdź, czy strona działa).', 'wp-bip' ) ), array( 'shell' => 'chmod 600 ' . $config ) )
 			/* translators: %s: uprawnienia ósemkowo */
-			: wp_bip_sec_item( 'config_perms', 9, 'ok', __( 'Uprawnienia pliku wp-config.php', 'wp-bip' ), sprintf( __( 'Uprawnienia %s – plik czyta tylko właściciel (i ewentualnie jego grupa).', 'wp-bip' ), decoct( $mode ) ) );
+			: wp_bip_sec_item( 'config_perms', 9, 'ok', __( 'Uprawnienia pliku wp-config.php', 'wp-bip' ), sprintf( __( 'Uprawnienia %s - plik czyta tylko właściciel (i ewentualnie jego grupa).', 'wp-bip' ), decoct( $mode ) ) );
 	}
 
 	// --- 10. Konfiguracja ---
@@ -619,7 +613,7 @@ function wp_bip_sec_local_checks(): array {
 			__( 'Adres serwisu z HTTPS', 'wp-bip' ),
 			__( 'Serwis działa bez szyfrowania: hasła redaktorów i ciasteczka sesji płyną otwartym tekstem, a treść informacji można podmienić w drodze do odbiorcy.', 'wp-bip' ),
 			array(
-				__( 'Włącz w panelu hostingu bezpłatny certyfikat (Let’s Encrypt / AutoSSL). Hosting bez obsługi HTTPS nie nadaje się dla BIP – zmień go.', 'wp-bip' ),
+				__( 'Włącz w panelu hostingu bezpłatny certyfikat (Let’s Encrypt / AutoSSL). Hosting bez obsługi HTTPS nie nadaje się dla BIP - zmień go.', 'wp-bip' ),
 				__( 'W <strong>Ustawienia → Ogólne</strong> zmień oba adresy na https://, a potem włącz przekierowanie z http://.', 'wp-bip' ),
 			),
 			array( 'wp-config' => "define( 'FORCE_SSL_ADMIN', true );" )
@@ -627,25 +621,25 @@ function wp_bip_sec_local_checks(): array {
 
 	$display = filter_var( ini_get( 'display_errors' ), FILTER_VALIDATE_BOOLEAN ) || 'stdout' === strtolower( (string) ini_get( 'display_errors' ) );
 	if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-		$out[] = wp_bip_sec_item( 'debug', 10, $debug_display ? 'critical' : 'warning', __( 'Tryb debugowania', 'wp-bip' ), __( 'WP_DEBUG jest włączony – przeznaczony do pracy nad serwisem, nie do działającego BIP.', 'wp-bip' ), array( __( 'Ustaw <code>WP_DEBUG</code> na <code>false</code> w <code>wp-config.php</code>.', 'wp-bip' ) ), array( 'wp-config' => "define( 'WP_DEBUG', false );" ) );
+		$out[] = wp_bip_sec_item( 'debug', 10, $debug_display ? 'critical' : 'warning', __( 'Tryb debugowania', 'wp-bip' ), __( 'WP_DEBUG jest włączony - przeznaczony do pracy nad serwisem, nie do działającego BIP.', 'wp-bip' ), array( __( 'Ustaw <code>WP_DEBUG</code> na <code>false</code> w <code>wp-config.php</code>.', 'wp-bip' ) ), array( 'wp-config' => "define( 'WP_DEBUG', false );" ) );
 	} elseif ( $display ) {
-		$out[] = wp_bip_sec_item( 'debug', 10, 'warning', __( 'Wyświetlanie błędów PHP', 'wp-bip' ), __( 'Serwer ma włączone display_errors – przy błędzie krytycznym odwiedzający zobaczy ścieżki plików na serwerze.', 'wp-bip' ), array( __( 'Wyłącz display_errors w ustawieniach PHP w panelu hostingu albo w pliku <code>.user.ini</code> w katalogu strony.', 'wp-bip' ) ), array( 'php' => 'display_errors = Off' ) );
+		$out[] = wp_bip_sec_item( 'debug', 10, 'warning', __( 'Wyświetlanie błędów PHP', 'wp-bip' ), __( 'Serwer ma włączone display_errors - przy błędzie krytycznym odwiedzający zobaczy ścieżki plików na serwerze.', 'wp-bip' ), array( __( 'Wyłącz display_errors w ustawieniach PHP w panelu hostingu albo w pliku <code>.user.ini</code> w katalogu strony.', 'wp-bip' ) ), array( 'php' => 'display_errors = Off' ) );
 	} else {
-		$out[] = wp_bip_sec_item( 'debug', 10, 'ok', __( 'Tryb debugowania i błędy PHP', 'wp-bip' ), __( 'Wyłączone – błędy nie są pokazywane odwiedzającym.', 'wp-bip' ) );
+		$out[] = wp_bip_sec_item( 'debug', 10, 'ok', __( 'Tryb debugowania i błędy PHP', 'wp-bip' ), __( 'Wyłączone - błędy nie są pokazywane odwiedzającym.', 'wp-bip' ) );
 	}
 
 	if ( filter_var( ini_get( 'allow_url_include' ), FILTER_VALIDATE_BOOLEAN ) ) {
-		$out[] = wp_bip_sec_item( 'php_url_include', 10, 'critical', __( 'PHP: allow_url_include', 'wp-bip' ), __( 'PHP może dołączać kod z innych serwerów – typowa droga zdalnego wykonania kodu.', 'wp-bip' ), array( __( 'Wyłącz w ustawieniach PHP hostingu.', 'wp-bip' ) ), array( 'php' => 'allow_url_include = Off' ) );
+		$out[] = wp_bip_sec_item( 'php_url_include', 10, 'critical', __( 'PHP: allow_url_include', 'wp-bip' ), __( 'PHP może dołączać kod z innych serwerów - typowa droga zdalnego wykonania kodu.', 'wp-bip' ), array( __( 'Wyłącz w ustawieniach PHP hostingu.', 'wp-bip' ) ), array( 'php' => 'allow_url_include = Off' ) );
 	}
 
 	$out[] = defined( 'DISABLE_WP_CRON' ) && DISABLE_WP_CRON
-		? wp_bip_sec_item( 'cron', 10, 'ok', __( 'Zadania cykliczne (wp-cron)', 'wp-bip' ), __( 'wp-cron uruchamiany przez cron systemowy – sprawdź, czy zadanie w panelu hostingu działa (dziennik zdarzeń jest czyszczony codziennie).', 'wp-bip' ) )
+		? wp_bip_sec_item( 'cron', 10, 'ok', __( 'Zadania cykliczne (wp-cron)', 'wp-bip' ), __( 'wp-cron uruchamiany przez cron systemowy - sprawdź, czy zadanie w panelu hostingu działa (dziennik zdarzeń jest czyszczony codziennie).', 'wp-bip' ) )
 		: wp_bip_sec_item(
 			'cron',
 			10,
 			'info',
 			__( 'Zadania cykliczne (wp-cron)', 'wp-bip' ),
-			__( 'wp-cron.php uruchamia się przy wizytach i jest dostępny publicznie – masowe wywołania obciążają serwer, a przy małym ruchu zadania (np. aktualizacje, czyszczenie dziennika) się opóźniają.', 'wp-bip' ),
+			__( 'wp-cron.php uruchamia się przy wizytach i jest dostępny publicznie - masowe wywołania obciążają serwer, a przy małym ruchu zadania (np. aktualizacje, czyszczenie dziennika) się opóźniają.', 'wp-bip' ),
 			array( __( 'Dodaj stałą do <code>wp-config.php</code> i zadanie cron w panelu hostingu (co 5 minut).', 'wp-bip' ) ),
 			array(
 				'wp-config' => "define( 'DISABLE_WP_CRON', true );",
@@ -656,13 +650,13 @@ function wp_bip_sec_local_checks(): array {
 	// Kopie zapasowe (inc/bip/kopie.php).
 	$out[] = wp_bip_backup_check();
 
-	// Okres przechowywania dziennika zdarzeń – KRI § 20 ust. 4 (co najmniej 2 lata).
+	// Okres przechowywania dziennika zdarzeń - KRI § 20 ust. 4 (co najmniej 2 lata).
 	$log_days = (int) wp_bip_option( 'dziennik_dni' );
 	$out[]    = $log_days < 730
 		/* translators: %d: liczba dni */
 		? wp_bip_sec_item( 'log_retention', 10, 'warning', __( 'Okres przechowywania dziennika zdarzeń', 'wp-bip' ), sprintf( __( 'Dziennik zdarzeń jest przechowywany przez %d dni. Krajowe Ramy Interoperacyjności (§ 20 ust. 4 rozporządzenia) wymagają przechowywania dzienników systemów co najmniej 2 lata.', 'wp-bip' ), $log_days ), array( __( 'W <strong>BIP → Ustawienia</strong> ustaw „Przechowywanie dziennika zdarzeń” na co najmniej 730 dni.', 'wp-bip' ) ) )
 		/* translators: %d: liczba dni */
-		: wp_bip_sec_item( 'log_retention', 10, 'ok', __( 'Okres przechowywania dziennika zdarzeń', 'wp-bip' ), sprintf( __( 'Dziennik zdarzeń jest przechowywany przez %d dni – zgodnie z wymaganiem KRI (co najmniej 2 lata).', 'wp-bip' ), $log_days ) );
+		: wp_bip_sec_item( 'log_retention', 10, 'ok', __( 'Okres przechowywania dziennika zdarzeń', 'wp-bip' ), sprintf( __( 'Dziennik zdarzeń jest przechowywany przez %d dni - zgodnie z wymaganiem KRI (co najmniej 2 lata).', 'wp-bip' ), $log_days ) );
 
 	// Treści zablokowane przez CSP w przeglądarkach odwiedzających (inc/bip/csp.php).
 	$out[] = wp_bip_csp_check();
@@ -674,6 +668,44 @@ function wp_bip_sec_local_checks(): array {
 	$out[] = wp_bip_mail_check();
 
 	return $out;
+}
+
+/**
+ * Pliki i katalogi, do których może pisać każde konto na serwerze (uprawnienia 777/666).
+ *
+ * @return string[] Pełne ścieżki.
+ */
+function wp_bip_sec_writable_paths(): array {
+	$paths = array_merge( array( ABSPATH, ABSPATH . 'wp-config.php', ABSPATH . '.htaccess', ABSPATH . 'index.php', WP_CONTENT_DIR, WP_CONTENT_DIR . '/themes', WP_CONTENT_DIR . '/plugins', ABSPATH . 'wp-admin', ABSPATH . WPINC ), glob( WP_BIP_DIR . '/*.php' ) ?: array(), glob( WP_BIP_DIR . '/inc/*.php' ) ?: array(), glob( WP_BIP_DIR . '/inc/bip/*.php' ) ?: array() );
+	return array_values( array_filter( $paths, fn ( $path ) => file_exists( $path ) && ( fileperms( $path ) & 0002 ) ) );
+}
+
+function wp_bip_sec_config_path(): string {
+	return file_exists( ABSPATH . 'wp-config.php' ) ? ABSPATH . 'wp-config.php' : ( file_exists( dirname( ABSPATH ) . '/wp-config.php' ) ? dirname( ABSPATH ) . '/wp-config.php' : '' );
+}
+
+/**
+ * Pliki wrażliwe w katalogu serwisu: kopie wp-config, zrzuty bazy, archiwa, dzienniki błędów, phpinfo, repozytoria.
+ *
+ * @return string[] Ścieżki względem ABSPATH.
+ */
+function wp_bip_sec_sensitive_files(): array {
+	$names = array( 'wp-config.php.bak', 'wp-config.php.old', 'wp-config.php.orig', 'wp-config.php.save', 'wp-config.php~', 'wp-config.php.swp', '.wp-config.php.swp', 'wp-config.bak', 'wp-config.old', 'wp-config.txt', 'wp-config.php.txt', 'wp-config.php.dist', 'wp-config-backup.php', '.env', '.htpasswd', 'error_log', 'php_errorlog', 'debug.log', 'wp-admin/error_log', 'wp-content/debug.log', 'installer.php', 'searchreplacedb2.php', '.git/HEAD', '.svn/entries' );
+	$found = array_values( array_filter( $names, fn ( $n ) => is_file( ABSPATH . $n ) ) );
+	foreach ( array( '*.sql', '*.sql.gz', '*.sql.zip', '*.zip', '*.tar', '*.tar.gz', '*.tgz', '*.gz', '*.7z', '*.rar', '*.bak', '*.dump', 'adminer*.php' ) as $pattern ) {
+		foreach ( glob( ABSPATH . $pattern ) ?: array() as $path ) {
+			$found[] = wp_basename( $path );
+		}
+	}
+	foreach ( array( 'phpinfo.php', 'info.php', 'pi.php', 'test.php', 'php.php', 'i.php' ) as $name ) {
+		if ( is_file( ABSPATH . $name ) && str_contains( (string) file_get_contents( ABSPATH . $name, false, null, 0, 4096 ), 'phpinfo' ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions
+			$found[] = $name;
+		}
+	}
+	if ( defined( 'WP_DEBUG_LOG' ) && is_string( WP_DEBUG_LOG ) && str_starts_with( WP_DEBUG_LOG, ABSPATH ) && is_file( WP_DEBUG_LOG ) ) {
+		$found[] = substr( WP_DEBUG_LOG, strlen( ABSPATH ) );
+	}
+	return array_values( array_unique( $found ) );
 }
 
 /*
@@ -720,7 +752,7 @@ function wp_bip_sec_remote_checks(): array {
 			__( 'Sprawdzenia z zewnątrz', 'wp-bip' ),
 			/* translators: %s: błąd */
 			sprintf( __( 'Serwer nie połączył się sam ze sobą (%s), więc nie sprawdzono: nagłówków bezpieczeństwa, HTTPS, XML-RPC, enumeracji kont, uruchamiania PHP w uploads, listowania katalogów i plików wrażliwych.', 'wp-bip' ), $reason ),
-			array( __( 'Poproś hosting o umożliwienie połączeń serwera z własną domeną (tzw. loopback – potrzebują go też wp-cron i Kokpit → Zdrowie witryny), a potem kliknij „Sprawdź ponownie”.', 'wp-bip' ) )
+			array( __( 'Poproś hosting o umożliwienie połączeń serwera z własną domeną (tzw. loopback - potrzebują go też wp-cron i Kokpit → Zdrowie witryny), a potem kliknij „Sprawdź ponownie”.', 'wp-bip' ) )
 		);
 		return $out;
 	}
@@ -747,7 +779,7 @@ function wp_bip_sec_remote_checks(): array {
 			3,
 			'critical',
 			__( 'Interfejs XML-RPC', 'wp-bip' ),
-			__( 'xmlrpc.php odpowiada i udostępnia metody logowania (system.multicall) – w jednym żądaniu można sprawdzić setki haseł z pominięciem limitu prób.', 'wp-bip' ),
+			__( 'xmlrpc.php odpowiada i udostępnia metody logowania (system.multicall) - w jednym żądaniu można sprawdzić setki haseł z pominięciem limitu prób.', 'wp-bip' ),
 			array( __( 'Wyłącz wtyczkę, która włącza XML-RPC (np. do publikacji z aplikacji mobilnej), albo zablokuj plik na serwerze.', 'wp-bip' ) ),
 			array(
 				'htaccess' => "<Files xmlrpc.php>\n\tRequire all denied\n</Files>",
@@ -768,7 +800,7 @@ function wp_bip_sec_remote_checks(): array {
 		|| ( 200 === wp_remote_retrieve_response_code( $enum ) && '' !== $nicename && str_contains( wp_remote_retrieve_body( $enum ), '/author/' . $nicename ) )
 	);
 	$out[]     = $leak
-		? wp_bip_sec_item( 'author_enum', 4, 'warning', __( 'Archiwa autorów (?author=)', 'wp-bip' ), __( 'Adres /?author=1 ujawnia login konta.', 'wp-bip' ), array( __( 'Motyw WP BIP wyłącza archiwa autorów – sprawdź, czy wtyczka (np. SEO) ich nie przywraca.', 'wp-bip' ) ) )
+		? wp_bip_sec_item( 'author_enum', 4, 'warning', __( 'Archiwa autorów (?author=)', 'wp-bip' ), __( 'Adres /?author=1 ujawnia login konta.', 'wp-bip' ), array( __( 'Motyw WP BIP wyłącza archiwa autorów - sprawdź, czy wtyczka (np. SEO) ich nie przywraca.', 'wp-bip' ) ) )
 		: wp_bip_sec_item( 'author_enum', 4, 'ok', __( 'Archiwa autorów (?author=)', 'wp-bip' ), __( 'Adres /?author=… nie ujawnia loginów.', 'wp-bip' ) );
 
 	$rest  = wp_bip_sec_get( rest_url( 'wp/v2/users' ) );
@@ -780,8 +812,8 @@ function wp_bip_sec_remote_checks(): array {
 	// --- 5. XSS: nagłówki ---
 	$csp   = $header( 'content-security-policy' );
 	$out[] = '' !== $csp
-		? wp_bip_sec_item( 'csp', 5, 'ok', __( 'Content-Security-Policy', 'wp-bip' ), __( 'Strona ogranicza źródła skryptów, stylów i ramek (CSP) – wstrzyknięty kod nie pobierze niczego z obcych serwerów.', 'wp-bip' ) )
-		: wp_bip_sec_item( 'csp', 5, 'warning', __( 'Content-Security-Policy', 'wp-bip' ), __( 'Brak nagłówka CSP na stronie głównej (motyw go wysyła – mógł go usunąć serwer pośredniczący, cache lub wtyczka).', 'wp-bip' ), array( __( 'Sprawdź konfigurację CDN/cache (czy przekazuje nagłówki z WordPressa) i filtr <code>wp_bip_csp</code>.', 'wp-bip' ) ) );
+		? wp_bip_sec_item( 'csp', 5, 'ok', __( 'Content-Security-Policy', 'wp-bip' ), __( 'Strona ogranicza źródła skryptów, stylów i ramek (CSP) - wstrzyknięty kod nie pobierze niczego z obcych serwerów.', 'wp-bip' ) )
+		: wp_bip_sec_item( 'csp', 5, 'warning', __( 'Content-Security-Policy', 'wp-bip' ), __( 'Brak nagłówka CSP na stronie głównej (motyw go wysyła - mógł go usunąć serwer pośredniczący, cache lub wtyczka).', 'wp-bip' ), array( __( 'Sprawdź konfigurację CDN/cache (czy przekazuje nagłówki z WordPressa) i filtr <code>wp_bip_csp</code>.', 'wp-bip' ) ) );
 	$out[] = 'nosniff' === strtolower( $header( 'x-content-type-options' ) )
 		? wp_bip_sec_item( 'nosniff', 5, 'ok', __( 'X-Content-Type-Options', 'wp-bip' ), __( 'Przeglądarka nie zgaduje typu pliku (plik tekstowy nie zostanie uruchomiony jako skrypt).', 'wp-bip' ) )
 		: wp_bip_sec_item( 'nosniff', 5, 'warning', __( 'X-Content-Type-Options', 'wp-bip' ), __( 'Brak nagłówka „nosniff”.', 'wp-bip' ), array( __( 'Dodaj nagłówek w konfiguracji serwera.', 'wp-bip' ) ), array( 'htaccess' => 'Header always set X-Content-Type-Options "nosniff"', 'nginx' => 'add_header X-Content-Type-Options "nosniff" always;' ) );
@@ -790,12 +822,12 @@ function wp_bip_sec_remote_checks(): array {
 	$framing = '' !== $header( 'x-frame-options' ) || str_contains( $csp, 'frame-ancestors' );
 	$out[]   = $framing
 		? wp_bip_sec_item( 'framing', 8, 'ok', __( 'Ochrona przed osadzaniem w ramce', 'wp-bip' ), __( 'Obca strona nie może osadzić serwisu w ramce (X-Frame-Options / frame-ancestors).', 'wp-bip' ) )
-		: wp_bip_sec_item( 'framing', 8, 'warning', __( 'Ochrona przed osadzaniem w ramce', 'wp-bip' ), __( 'Brak nagłówka X-Frame-Options i frame-ancestors – obca strona może osadzić serwis w niewidocznej ramce.', 'wp-bip' ), array( __( 'Dodaj nagłówek w konfiguracji serwera.', 'wp-bip' ) ), array( 'htaccess' => 'Header always set X-Frame-Options "SAMEORIGIN"', 'nginx' => 'add_header X-Frame-Options "SAMEORIGIN" always;' ) );
+		: wp_bip_sec_item( 'framing', 8, 'warning', __( 'Ochrona przed osadzaniem w ramce', 'wp-bip' ), __( 'Brak nagłówka X-Frame-Options i frame-ancestors - obca strona może osadzić serwis w niewidocznej ramce.', 'wp-bip' ), array( __( 'Dodaj nagłówek w konfiguracji serwera.', 'wp-bip' ) ), array( 'htaccess' => 'Header always set X-Frame-Options "SAMEORIGIN"', 'nginx' => 'add_header X-Frame-Options "SAMEORIGIN" always;' ) );
 
 	// --- 9. PHP w katalogu plików ---
 	$uploads = wp_get_upload_dir();
 	if ( ! wp_is_writable( $uploads['basedir'] ) ) {
-		$out[] = wp_bip_sec_item( 'php_uploads', 9, 'unknown', __( 'Uruchamianie PHP w katalogu plików', 'wp-bip' ), __( 'Katalog uploads nie jest zapisywalny – nie dało się utworzyć pliku testowego (wgrywanie plików też nie zadziała).', 'wp-bip' ), array( __( 'Ustaw uprawnienia katalogu <code>wp-content/uploads</code> na 755.', 'wp-bip' ) ) );
+		$out[] = wp_bip_sec_item( 'php_uploads', 9, 'unknown', __( 'Uruchamianie PHP w katalogu plików', 'wp-bip' ), __( 'Katalog uploads nie jest zapisywalny - nie dało się utworzyć pliku testowego (wgrywanie plików też nie zadziała).', 'wp-bip' ), array( __( 'Ustaw uprawnienia katalogu <code>wp-content/uploads</code> na 755.', 'wp-bip' ) ) );
 	} else {
 		$executed = array();
 		$marker   = wp_generate_password( 16, false );
@@ -820,8 +852,8 @@ function wp_bip_sec_remote_checks(): array {
 				/* translators: %s: rozszerzenia */
 				sprintf( __( 'Serwer uruchomił testowy plik %s z katalogu uploads. Plik PHP przemycony przez podatność (np. we wtyczce) dałby atakującemu pełną kontrolę nad serwisem.', 'wp-bip' ), implode( ', ', $executed ) ),
 				'nginx' === $server
-					? array( __( 'nginx nie czyta plików .htaccess – dodaj regułę do konfiguracji serwera (panel hostingu lub prośba do administratora serwera).', 'wp-bip' ) )
-					: array( __( 'Motyw zapisuje regułę w <code>wp-content/uploads/.htaccess</code> – sprawdź, czy plik istnieje i czy serwer pozwala na .htaccess (AllowOverride). Jeśli nie – poproś hosting o blokadę PHP w uploads.', 'wp-bip' ) ),
+					? array( __( 'nginx nie czyta plików .htaccess - dodaj regułę do konfiguracji serwera (panel hostingu lub prośba do administratora serwera).', 'wp-bip' ) )
+					: array( __( 'Motyw zapisuje regułę w <code>wp-content/uploads/.htaccess</code> - sprawdź, czy plik istnieje i czy serwer pozwala na .htaccess (AllowOverride). Jeśli nie - poproś hosting o blokadę PHP w uploads.', 'wp-bip' ) ),
 				array(
 					'htaccess' => "# wp-content/uploads/.htaccess\n<FilesMatch \"\\.(?i:php[0-9]?|phtml|phar|pht|phps)$\">\n\tRequire all denied\n</FilesMatch>",
 					'nginx'    => "location ~* ^/wp-content/uploads/.*\\.(php[0-9]?|phtml|phar|pht|phps)$ {\n\tdeny all;\n}",
@@ -837,7 +869,7 @@ function wp_bip_sec_remote_checks(): array {
 		$plain = wp_bip_sec_get( 'http://' . $host . '/' );
 		$loc   = is_wp_error( $plain ) ? '' : (string) wp_remote_retrieve_header( $plain, 'location' );
 		if ( is_wp_error( $plain ) ) {
-			$out[] = wp_bip_sec_item( 'redirect', 10, 'info', __( 'Przekierowanie z http:// na https://', 'wp-bip' ), __( 'Serwer nie odpowiada na porcie 80 (http://) – osoba, która wpisze adres bez https, może nie trafić do serwisu.', 'wp-bip' ), array( __( 'Poproś hosting o przekierowanie 301 z http:// na https://.', 'wp-bip' ) ) );
+			$out[] = wp_bip_sec_item( 'redirect', 10, 'info', __( 'Przekierowanie z http:// na https://', 'wp-bip' ), __( 'Serwer nie odpowiada na porcie 80 (http://) - osoba, która wpisze adres bez https, może nie trafić do serwisu.', 'wp-bip' ), array( __( 'Poproś hosting o przekierowanie 301 z http:// na https://.', 'wp-bip' ) ) );
 		} else {
 			$out[] = in_array( wp_remote_retrieve_response_code( $plain ), array( 301, 302, 307, 308 ), true ) && str_starts_with( $loc, 'https://' )
 				? wp_bip_sec_item( 'redirect', 10, 'ok', __( 'Przekierowanie z http:// na https://', 'wp-bip' ), __( 'Wejście przez http:// jest przekierowywane na https://.', 'wp-bip' ) )
@@ -846,7 +878,7 @@ function wp_bip_sec_remote_checks(): array {
 					10,
 					'critical',
 					__( 'Przekierowanie z http:// na https://', 'wp-bip' ),
-					__( 'Serwis odpowiada też bez szyfrowania (http://) – odnośniki bez https otwierają niezabezpieczoną wersję.', 'wp-bip' ),
+					__( 'Serwis odpowiada też bez szyfrowania (http://) - odnośniki bez https otwierają niezabezpieczoną wersję.', 'wp-bip' ),
 					array( __( 'Włącz w panelu hostingu „Wymuś HTTPS” albo dodaj regułę na początku pliku .htaccess.', 'wp-bip' ) ),
 					array(
 						'htaccess' => "RewriteEngine On\nRewriteCond %{HTTPS} off\nRewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]",
@@ -882,13 +914,13 @@ function wp_bip_sec_remote_checks(): array {
 			$out[] = wp_bip_sec_item( 'cert', 10, 'unknown', __( 'Certyfikat TLS', 'wp-bip' ), __( 'Nie udało się pobrać certyfikatu (brak rozszerzenia OpenSSL lub połączenia na porcie 443).', 'wp-bip' ) );
 		} elseif ( ! $trusted || $days < 0 ) {
 			/* translators: %s: komunikat błędu */
-			$out[] = wp_bip_sec_item( 'cert', 10, 'critical', __( 'Certyfikat TLS', 'wp-bip' ), $days < 0 ? __( 'Certyfikat wygasł – przeglądarki wyświetlają ostrzeżenie zamiast serwisu.', 'wp-bip' ) : sprintf( __( 'Certyfikat nie przechodzi weryfikacji (niezaufany wystawca, inna domena lub niepełny łańcuch): %s', 'wp-bip' ), $errstr ), $fix_cert );
+			$out[] = wp_bip_sec_item( 'cert', 10, 'critical', __( 'Certyfikat TLS', 'wp-bip' ), $days < 0 ? __( 'Certyfikat wygasł - przeglądarki wyświetlają ostrzeżenie zamiast serwisu.', 'wp-bip' ) : sprintf( __( 'Certyfikat nie przechodzi weryfikacji (niezaufany wystawca, inna domena lub niepełny łańcuch): %s', 'wp-bip' ), $errstr ), $fix_cert );
 		} else {
 			$issuer = (string) ( $cert['issuer']['O'] ?? $cert['issuer']['CN'] ?? '' );
 			/* translators: 1: data, 2: liczba dni, 3: wystawca */
 			$text  = sprintf( __( 'Ważny do %1$s (%2$d dni), wystawca: %3$s.', 'wp-bip' ), wp_date( 'j F Y', $valid_to ), $days, $issuer );
 			$out[] = $days < 14
-				? wp_bip_sec_item( 'cert', 10, 'warning', __( 'Certyfikat TLS', 'wp-bip' ), $text . ' ' . __( 'Certyfikaty Let’s Encrypt odnawiają się zwykle 30 dni przed końcem – automatyczne odnawianie może nie działać.', 'wp-bip' ), $fix_cert )
+				? wp_bip_sec_item( 'cert', 10, 'warning', __( 'Certyfikat TLS', 'wp-bip' ), $text . ' ' . __( 'Certyfikaty Let’s Encrypt odnawiają się zwykle 30 dni przed końcem - automatyczne odnawianie może nie działać.', 'wp-bip' ), $fix_cert )
 				: wp_bip_sec_item( 'cert', 10, 'ok', __( 'Certyfikat TLS', 'wp-bip' ), $text );
 		}
 
@@ -925,13 +957,13 @@ function wp_bip_sec_remote_checks(): array {
 		$max   = preg_match( '/max-age=(\d+)/i', $hsts, $mm ) ? (int) $mm[1] : 0;
 		$out[] = $max >= 15552000
 			? wp_bip_sec_item( 'hsts', 10, 'ok', __( 'HSTS (wymuszenie HTTPS w przeglądarce)', 'wp-bip' ), __( 'Przeglądarka po pierwszej wizycie łączy się wyłącznie przez HTTPS.', 'wp-bip' ) )
-			: wp_bip_sec_item( 'hsts', 10, 'warning', __( 'HSTS (wymuszenie HTTPS w przeglądarce)', 'wp-bip' ), '' === $hsts ? __( 'Brak nagłówka Strict-Transport-Security (motyw go wysyła – mógł go usunąć serwer pośredniczący lub cache).', 'wp-bip' ) : __( 'Nagłówek HSTS z czasem krótszym niż 6 miesięcy.', 'wp-bip' ), array( __( 'Dodaj nagłówek w konfiguracji serwera albo CDN.', 'wp-bip' ) ), array( 'htaccess' => 'Header always set Strict-Transport-Security "max-age=31536000"', 'nginx' => 'add_header Strict-Transport-Security "max-age=31536000" always;' ) );
+			: wp_bip_sec_item( 'hsts', 10, 'warning', __( 'HSTS (wymuszenie HTTPS w przeglądarce)', 'wp-bip' ), '' === $hsts ? __( 'Brak nagłówka Strict-Transport-Security (motyw go wysyła - mógł go usunąć serwer pośredniczący lub cache).', 'wp-bip' ) : __( 'Nagłówek HSTS z czasem krótszym niż 6 miesięcy.', 'wp-bip' ), array( __( 'Dodaj nagłówek w konfiguracji serwera albo CDN.', 'wp-bip' ) ), array( 'htaccess' => 'Header always set Strict-Transport-Security "max-age=31536000"', 'nginx' => 'add_header Strict-Transport-Security "max-age=31536000" always;' ) );
 	}
 
 	$missing = array_filter( array( 'Referrer-Policy', 'Permissions-Policy' ), fn ( $h ) => '' === $header( strtolower( $h ) ) );
 	$out[]   = $missing
 		/* translators: %s: nagłówki */
-		? wp_bip_sec_item( 'headers', 10, 'warning', __( 'Pozostałe nagłówki bezpieczeństwa', 'wp-bip' ), sprintf( __( 'Brak: %s.', 'wp-bip' ), implode( ', ', $missing ) ), array( __( 'Motyw wysyła te nagłówki – sprawdź, czy nie usuwa ich serwer pośredniczący lub cache.', 'wp-bip' ) ) )
+		? wp_bip_sec_item( 'headers', 10, 'warning', __( 'Pozostałe nagłówki bezpieczeństwa', 'wp-bip' ), sprintf( __( 'Brak: %s.', 'wp-bip' ), implode( ', ', $missing ) ), array( __( 'Motyw wysyła te nagłówki - sprawdź, czy nie usuwa ich serwer pośredniczący lub cache.', 'wp-bip' ) ) )
 		: wp_bip_sec_item( 'headers', 10, 'ok', __( 'Pozostałe nagłówki bezpieczeństwa', 'wp-bip' ), __( 'Referrer-Policy i Permissions-Policy obecne.', 'wp-bip' ) );
 
 	$signature = trim( $header( 'server' ) . ' ' . $header( 'x-powered-by' ) );
@@ -942,7 +974,7 @@ function wp_bip_sec_remote_checks(): array {
 			'warning',
 			__( 'Wersja oprogramowania serwera w nagłówkach', 'wp-bip' ),
 			/* translators: %s: nagłówki */
-			sprintf( __( 'Serwer podaje wersje oprogramowania: %s – ułatwia to dobranie gotowego exploita.', 'wp-bip' ), $signature ),
+			sprintf( __( 'Serwer podaje wersje oprogramowania: %s - ułatwia to dobranie gotowego exploita.', 'wp-bip' ), $signature ),
 			array( __( 'Wyłącz podawanie wersji (PHP: expose_php; serwer WWW: ServerTokens / server_tokens; LiteSpeed: WebAdmin → Server → General → „Server Signature: Hide Version”) albo poproś o to hosting.', 'wp-bip' ) ),
 			array(
 				'php'    => 'expose_php = Off',
@@ -966,7 +998,7 @@ function wp_bip_sec_remote_checks(): array {
 			in_array( 'wp-content/uploads/', $listed, true ) ? 'critical' : 'warning',
 			__( 'Listowanie katalogów', 'wp-bip' ),
 			/* translators: %s: katalogi */
-			sprintf( __( 'Serwer pokazuje zawartość katalogów: %s. W uploads widać wtedy wszystkie pliki – także załączniki dokumentów jeszcze nieopublikowanych.', 'wp-bip' ), implode( ', ', $listed ) ),
+			sprintf( __( 'Serwer pokazuje zawartość katalogów: %s. W uploads widać wtedy wszystkie pliki - także załączniki dokumentów jeszcze nieopublikowanych.', 'wp-bip' ), implode( ', ', $listed ) ),
 			array( __( 'Wyłącz listowanie katalogów w panelu hostingu albo dopisz regułę na początku głównego pliku .htaccess.', 'wp-bip' ) ),
 			array(
 				'htaccess' => 'Options -Indexes',
@@ -976,22 +1008,7 @@ function wp_bip_sec_remote_checks(): array {
 		: wp_bip_sec_item( 'listing', 10, 'ok', __( 'Listowanie katalogów', 'wp-bip' ), __( 'Serwer nie pokazuje zawartości katalogów bez pliku index.', 'wp-bip' ) );
 
 	// Pliki wrażliwe w katalogu serwisu.
-	$names = array( 'wp-config.php.bak', 'wp-config.php.old', 'wp-config.php.orig', 'wp-config.php.save', 'wp-config.php~', 'wp-config.php.swp', '.wp-config.php.swp', 'wp-config.bak', 'wp-config.old', 'wp-config.txt', 'wp-config.php.txt', 'wp-config.php.dist', 'wp-config-backup.php', '.env', '.htpasswd', 'error_log', 'php_errorlog', 'debug.log', 'wp-admin/error_log', 'wp-content/debug.log', 'installer.php', 'searchreplacedb2.php', '.git/HEAD', '.svn/entries' );
-	$found = array_values( array_filter( $names, fn ( $n ) => is_file( ABSPATH . $n ) ) );
-	foreach ( array( '*.sql', '*.sql.gz', '*.sql.zip', '*.zip', '*.tar', '*.tar.gz', '*.tgz', '*.gz', '*.7z', '*.rar', '*.bak', '*.dump', 'adminer*.php' ) as $pattern ) {
-		foreach ( glob( ABSPATH . $pattern ) ?: array() as $path ) {
-			$found[] = wp_basename( $path );
-		}
-	}
-	foreach ( array( 'phpinfo.php', 'info.php', 'pi.php', 'test.php', 'php.php', 'i.php' ) as $name ) {
-		if ( is_file( ABSPATH . $name ) && str_contains( (string) file_get_contents( ABSPATH . $name, false, null, 0, 4096 ), 'phpinfo' ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions
-			$found[] = $name;
-		}
-	}
-	if ( defined( 'WP_DEBUG_LOG' ) && is_string( WP_DEBUG_LOG ) && str_starts_with( WP_DEBUG_LOG, ABSPATH ) && is_file( WP_DEBUG_LOG ) ) {
-		$found[] = substr( WP_DEBUG_LOG, strlen( ABSPATH ) );
-	}
-	$found  = array_unique( $found );
+	$found  = wp_bip_sec_sensitive_files();
 	$public = array();
 	foreach ( $found as $name ) {
 		$test = wp_bip_sec_get( site_url( '/' . $name ), array( 'method' => 'HEAD' ) );
@@ -1007,12 +1024,12 @@ function wp_bip_sec_remote_checks(): array {
 			__( 'Pliki wrażliwe w katalogu serwisu', 'wp-bip' ),
 			$public
 				/* translators: %s: pliki */
-				? sprintf( __( 'Pliki dostępne z internetu: %s. Kopie wp-config, zrzuty bazy, dzienniki błędów i repozytoria zawierają hasła lub dane – są wyszukiwane automatycznie.', 'wp-bip' ), wp_bip_sec_list( $public ) )
+				? sprintf( __( 'Pliki dostępne z internetu: %s. Kopie wp-config, zrzuty bazy, dzienniki błędów i repozytoria zawierają hasła lub dane - są wyszukiwane automatycznie.', 'wp-bip' ), wp_bip_sec_list( $public ) )
 				/* translators: %s: pliki */
 				: sprintf( __( 'W katalogu serwisu leżą pliki, którym nie miejsce na serwerze WWW: %s (obecnie niedostępne z internetu, ale zmiana konfiguracji może je odsłonić).', 'wp-bip' ), wp_bip_sec_list( $found ) ),
 			array(
 				__( 'Usuń te pliki menedżerem plików hostingu lub przez FTP. Kopie zapasowe trzymaj poza katalogiem strony (najlepiej poza serwerem).', 'wp-bip' ),
-				__( 'Jeśli plik zawierał hasła (wp-config, .env, zrzut bazy) i był dostępny – zmień hasło do bazy danych i klucze w wp-config.php.', 'wp-bip' ),
+				__( 'Jeśli plik zawierał hasła (wp-config, .env, zrzut bazy) i był dostępny - zmień hasło do bazy danych i klucze w wp-config.php.', 'wp-bip' ),
 			)
 		);
 	} else {
@@ -1045,8 +1062,8 @@ function wp_bip_sec_remote_checks(): array {
 			/* translators: %s: pliki */
 			sprintf( __( 'Dostępne z internetu: %s.', 'wp-bip' ), implode( ', ', $exposed ) ),
 			'nginx' === $server
-				? array( __( 'nginx nie czyta reguł z .htaccess, które zapisuje motyw – dodaj blokadę do konfiguracji serwera.', 'wp-bip' ) )
-				: array( __( 'Otwórz <strong>Ustawienia → Bezpośrednie odnośniki</strong> i kliknij „Zapisz zmiany” – WordPress zapisze reguły motywu do .htaccess. Jeśli plik .htaccess nie jest zapisywalny, dopisz regułę ręcznie.', 'wp-bip' ) ),
+				? array( __( 'nginx nie czyta reguł z .htaccess, które zapisuje motyw - dodaj blokadę do konfiguracji serwera.', 'wp-bip' ) )
+				: array( __( 'Otwórz <strong>Ustawienia → Bezpośrednie odnośniki</strong> i kliknij „Zapisz zmiany” - WordPress zapisze reguły motywu do .htaccess. Jeśli plik .htaccess nie jest zapisywalny, dopisz regułę ręcznie.', 'wp-bip' ) ),
 			array(
 				'htaccess' => 'RewriteRule ^(readme\.html|license\.txt|wp-config-sample\.php)$ - [F,L]',
 				'nginx'    => "location ~* ^/(readme\\.html|license\\.txt|wp-config-sample\\.php)$ {\n\tdeny all;\n}\nlocation ~* /wp-content/themes/[^/]+/vendor/ {\n\tdeny all;\n}",
@@ -1066,18 +1083,26 @@ function wp_bip_sec_run_scan(): array {
 	if ( function_exists( 'wp_version_check' ) ) {
 		$known = get_option( 'wp_bip_aktualizacja' );
 		if ( function_exists( 'wp_bip_update_enabled' ) && wp_bip_update_enabled() && (int) ( $known['checked'] ?? 0 ) < time() - DAY_IN_SECONDS ) {
-			delete_site_transient( 'update_themes' ); // Ostatnie sprawdzenie na bip.com.pl się nie udało – nie czekaj 12 godzin.
+			delete_site_transient( 'update_themes' ); // Ostatnie sprawdzenie na bip.com.pl się nie udało - nie czekaj 12 godzin.
 		}
 		wp_version_check();
 		wp_update_plugins();
 		wp_update_themes();
 	}
+	$scan = wp_bip_sec_rescan();
+	wp_bip_sec_results();
+	return $scan;
+}
+
+/**
+ * Same sprawdzenia z zewnątrz, bez pytania o aktualizacje (także po naprawie, inc/bip/naprawy.php).
+ */
+function wp_bip_sec_rescan(): array {
 	$scan = array(
 		'time'   => time(),
 		'checks' => wp_bip_sec_remote_checks(),
 	);
 	update_option( WP_BIP_SCAN_OPTION, $scan, false );
-	wp_bip_sec_results();
 	return $scan;
 }
 
@@ -1108,7 +1133,7 @@ function wp_bip_sec_results(): array {
 }
 
 /*
- * Codzienne sprawdzenie (wp-cron) – plakietka w menu pokazuje aktualny stan także bez otwierania ekranu.
+ * Codzienne sprawdzenie (wp-cron) - plakietka w menu pokazuje aktualny stan także bez otwierania ekranu.
  */
 add_action(
 	'init',
@@ -1159,7 +1184,7 @@ function wp_bip_sec_notify(): void {
 	$site   = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
 	$body   = sprintf(
 		/* translators: 1: adres serwisu, 2: lista problemów, 3: liczba krytycznych, 4: liczba ostrzeżeń, 5: adres ekranu */
-		__( "Diagnostyka bezpieczeństwa serwisu %1\$s wykryła nowe problemy:\n\n%2\$s\n\nŁącznie w serwisie: krytyczne – %3\$d, ostrzeżenia – %4\$d.\nInstrukcje naprawy: %5\$s\n\n--\nWiadomość wysłana automatycznie (najwyżej raz na dobę, tylko o nowych problemach). Powiadomienia zmienisz w: BIP → Ustawienia poczty e-mail.", 'wp-bip' ),
+		__( "Diagnostyka bezpieczeństwa serwisu %1\$s wykryła nowe problemy:\n\n%2\$s\n\nŁącznie w serwisie: krytyczne - %3\$d, ostrzeżenia - %4\$d.\nInstrukcje naprawy: %5\$s\n\n--\nWiadomość wysłana automatycznie (najwyżej raz na dobę, tylko o nowych problemach). Powiadomienia zmienisz w: BIP → Ustawienia poczty e-mail.", 'wp-bip' ),
 		home_url( '/' ),
 		implode( "\n\n", $lines ),
 		(int) ( $counts['critical'] ?? 0 ),
@@ -1201,6 +1226,7 @@ add_action(
 );
 
 function wp_bip_sec_handle(): void {
+	wp_bip_fix_handle();
 	if ( 'POST' === ( $_SERVER['REQUEST_METHOD'] ?? '' ) && isset( $_POST['wp_bip_sec_scan'] ) ) {
 		check_admin_referer( 'wp_bip_sec_scan' );
 		wp_bip_sec_run_scan();
@@ -1243,11 +1269,11 @@ function wp_bip_sec_fix_html( array $check ): string {
 	);
 	$server = wp_bip_sec_server();
 	foreach ( $check['snippets'] as $type => $code ) {
-		// Przykłady dla innych serwerów WWW niż wykryty są pomijane (gdy serwer nierozpoznany – pokazujemy wszystkie).
+		// Przykłady dla innych serwerów WWW niż wykryty są pomijane (gdy serwer nierozpoznany - pokazujemy wszystkie).
 		if ( '' !== $server && ( ( 'nginx' === $type && 'nginx' !== $server ) || ( in_array( $type, array( 'htaccess', 'apache' ), true ) && 'nginx' === $server ) || ( 'apache' === $type && 'litespeed' === $server ) ) ) {
 			continue;
 		}
-		$html .= '<p class="wp-bip-sec-snippet-label">' . esc_html( $labels[ $type ] ?? $type ) . '</p><pre class="wp-bip-sec-snippet"><code>' . esc_html( $code ) . '</code></pre>';
+		$html .= '<p class="wp-bip-sec-snippet-label">' . esc_html( $labels[ $type ] ?? $type ) . '</p><pre class="wp-bip-sec-snippet" tabindex="0"><code>' . esc_html( $code ) . '</code></pre>';
 	}
 	return $html;
 }
@@ -1272,7 +1298,8 @@ function wp_bip_sec_page(): void {
 		<?php if ( isset( $_GET['sprawdzono'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification ?>
 			<div class="notice notice-success is-dismissible" role="status"><p><?php esc_html_e( 'Sprawdzenie zakończone.', 'wp-bip' ); ?></p></div>
 		<?php endif; ?>
-		<p class="wp-bip-sec-intro"><?php esc_html_e( 'Diagnostyka sprawdza serwis i serwer (hosting) pod kątem 10 najczęstszych wektorów ataku na WordPress według raportów Wordfence i Patchstack. Czerwone pozycje wymagają pilnej naprawy, pomarańczowe – naprawy w najbliższym czasie. Do każdego problemu podano, co zrobić; część zmian wykonuje się w panelu hostingu albo prosi o nie hosting.', 'wp-bip' ); ?></p>
+		<?php wp_bip_fix_notice(); ?>
+		<p class="wp-bip-sec-intro"><?php esc_html_e( 'Diagnostyka sprawdza serwis i serwer (hosting) pod kątem 10 najczęstszych wektorów ataku na WordPress według raportów Wordfence i Patchstack. Czerwone pozycje wymagają pilnej naprawy, pomarańczowe - naprawy w najbliższym czasie. Część problemów naprawi przycisk przy ich opisie. Do pozostałych jest instrukcja - niektóre zmiany robi się w panelu hostingu albo prosi o nie hosting.', 'wp-bip' ); ?></p>
 
 		<ul class="wp-bip-sec-summary">
 			<?php foreach ( $statuses as $key => [ $label, $icon ] ) : ?>
@@ -1304,17 +1331,21 @@ function wp_bip_sec_page(): void {
 		<?php if ( $issues ) : ?>
 			<section class="wp-bip-sec-todo" aria-labelledby="wp-bip-sec-todo-h">
 				<h2 id="wp-bip-sec-todo-h"><?php esc_html_e( 'Do naprawy', 'wp-bip' ); ?></h2>
+				<?php wp_bip_fix_all_form( $issues ); ?>
 				<ol>
 					<?php foreach ( $issues as $check ) : ?>
 						<li>
 							<span class="wp-bip-sec-badge wp-bip-sec-badge--<?php echo esc_attr( $check['status'] ); ?>"><?php echo esc_html( $statuses[ $check['status'] ][0] ); ?></span>
 							<a href="#wp-bip-sec-<?php echo esc_attr( $check['id'] ); ?>"><?php echo esc_html( $check['title'] ); ?></a>
+							<?php if ( wp_bip_fix_for( $check ) ) : ?>
+								<span class="wp-bip-sec-fixable"><?php esc_html_e( '- jest przycisk naprawy', 'wp-bip' ); ?></span>
+							<?php endif; ?>
 						</li>
 					<?php endforeach; ?>
 				</ol>
 			</section>
 		<?php else : ?>
-			<p class="wp-bip-sec-allgood"><span class="dashicons dashicons-yes-alt" aria-hidden="true"></span> <?php esc_html_e( 'Nie wykryto problemów. Diagnostyka automatyczna nie zastępuje okresowego audytu bezpieczeństwa – sprawdź też pozycje „Do sprawdzenia”.', 'wp-bip' ); ?></p>
+			<p class="wp-bip-sec-allgood"><span class="dashicons dashicons-yes-alt" aria-hidden="true"></span> <?php esc_html_e( 'Nie wykryto problemów. Diagnostyka automatyczna nie zastępuje okresowego audytu bezpieczeństwa - sprawdź też pozycje „Do sprawdzenia”.', 'wp-bip' ); ?></p>
 		<?php endif; ?>
 
 		<?php foreach ( wp_bip_sec_vectors() as $num => [ $title, $desc ] ) : ?>
@@ -1340,9 +1371,10 @@ function wp_bip_sec_page(): void {
 								<?php echo esc_html( $check['title'] ); ?>
 							</h3>
 							<p><?php echo esc_html( $check['details'] ); ?></p>
+							<?php wp_bip_fix_button( $check ); ?>
 							<?php if ( $check['fix'] || $check['snippets'] ) : ?>
-								<details class="wp-bip-sec-fix" <?php echo 'ok' !== $check['status'] ? 'open' : ''; ?>>
-									<summary><?php echo 'ok' === $check['status'] ? esc_html__( 'Wskazówki', 'wp-bip' ) : esc_html__( 'Jak naprawić', 'wp-bip' ); ?></summary>
+								<details class="wp-bip-sec-fix" <?php echo 'ok' !== $check['status'] && ! wp_bip_fix_for( $check ) ? 'open' : ''; ?>>
+									<summary><?php echo 'ok' === $check['status'] ? esc_html__( 'Wskazówki', 'wp-bip' ) : ( wp_bip_fix_for( $check ) ? esc_html__( 'Jak naprawić ręcznie', 'wp-bip' ) : esc_html__( 'Jak naprawić', 'wp-bip' ) ); ?></summary>
 									<?php echo wp_bip_sec_fix_html( $check ); // phpcs:ignore WordPress.Security.EscapeOutput -- wp_kses / esc_html w funkcji. ?>
 								</details>
 							<?php endif; ?>
@@ -1370,6 +1402,6 @@ add_action(
 			return;
 		}
 		/* translators: %d: liczba */
-		echo '<div class="notice notice-error"><p><strong>' . esc_html( sprintf( _n( 'Diagnostyka bezpieczeństwa BIP: %d problem krytyczny.', 'Diagnostyka bezpieczeństwa BIP: problemy krytyczne – %d.', (int) $summary['critical'], 'wp-bip' ), (int) $summary['critical'] ) ) . '</strong> <a href="' . esc_url( admin_url( 'admin.php?page=wp-bip-bezpieczenstwo' ) ) . '">' . esc_html__( 'Zobacz, co naprawić', 'wp-bip' ) . '</a></p></div>';
+		echo '<div class="notice notice-error"><p><strong>' . esc_html( sprintf( _n( 'Diagnostyka bezpieczeństwa BIP: %d problem krytyczny.', 'Diagnostyka bezpieczeństwa BIP: problemy krytyczne - %d.', (int) $summary['critical'], 'wp-bip' ), (int) $summary['critical'] ) ) . '</strong> <a href="' . esc_url( admin_url( 'admin.php?page=wp-bip-bezpieczenstwo' ) ) . '">' . esc_html__( 'Zobacz, co naprawić', 'wp-bip' ) . '</a></p></div>';
 	}
 );

@@ -79,7 +79,7 @@ add_action(
 	}
 );
 
-// Skrypt panelu (lista osób redagujących) – ładowany na ekranie ustawień BIP.
+// Skrypt panelu (lista osób redagujących) - ładowany na ekranie ustawień BIP.
 add_action(
 	'admin_enqueue_scripts',
 	function ( string $hook ) {
@@ -106,7 +106,7 @@ add_action(
 
 /**
  * Lista serwerów (po jednym w wierszu): sam adres serwera, małymi literami, bez powtórzeń. Wklejony pełny adres
- * (https://www.youtube.com/embed/…) jest skracany do serwera; „*.” na początku jest zbędne – poddomeny liczą się zawsze.
+ * (https://www.youtube.com/embed/…) jest skracany do serwera; „*.” na początku jest zbędne - poddomeny liczą się zawsze.
  */
 function wp_bip_sanitize_hosts( string $input ): string {
 	$hosts = array();
@@ -142,7 +142,7 @@ function wp_bip_sanitize_settings( $input ): array {
 	$out['admin_bez_tresci'] = empty( $input['admin_bez_tresci'] ) ? 0 : 1;
 	$out['kopia_bazy']       = empty( $input['kopia_bazy'] ) ? 0 : 1;
 	$out['typografia']       = empty( $input['typografia'] ) ? 0 : 1;
-	// Zapis bez tego pola (np. z kodu) nie może wyłączyć ramek – zostaje dotychczasowa lista.
+	// Zapis bez tego pola (np. z kodu) nie może wyłączyć ramek - zostaje dotychczasowa lista.
 	$out['ramki']            = isset( $input['ramki'] ) ? wp_bip_sanitize_hosts( (string) $input['ramki'] ) : (string) wp_bip_option( 'ramki' );
 
 	$out['redaktorzy'] = array();
@@ -163,7 +163,7 @@ function wp_bip_sanitize_settings( $input ): array {
 
 /**
  * Pierwsze uruchomienie: przeniesienie danych z poprzedniego motywu (nazwa podmiotu z opisu witryny,
- * redaktorzy z kont o roli „Redaktor” – te same dane, które poprzedni szablon pokazywał publicznie).
+ * redaktorzy z kont o roli „Redaktor” - te same dane, które poprzedni szablon pokazywał publicznie).
  */
 add_action(
 	'admin_init',
@@ -228,7 +228,7 @@ function wp_bip_settings_page(): void {
 					<th scope="row"><label for="bip-podmiot-www"><?php esc_html_e( 'Strona internetowa podmiotu', 'wp-bip' ); ?></label></th>
 					<td>
 						<input type="url" class="regular-text" id="bip-podmiot-www" name="<?php echo esc_attr( $name ); ?>[podmiot_www]" value="<?php echo esc_attr( $s['podmiot_www'] ); ?>" placeholder="https://">
-						<p class="description"><?php esc_html_e( 'Rozporządzenie w sprawie BIP (§ 10) wymaga odnośnika do strony głównej serwisu podmiotu – motyw pokazuje go w menu w nagłówku.', 'wp-bip' ); ?></p>
+						<p class="description"><?php esc_html_e( 'Rozporządzenie w sprawie BIP (§ 10) wymaga odnośnika do strony głównej serwisu podmiotu - motyw pokazuje go w menu w nagłówku.', 'wp-bip' ); ?></p>
 					</td>
 				</tr>
 				<tr>
@@ -254,7 +254,7 @@ function wp_bip_settings_page(): void {
 			</table>
 
 			<h2><?php esc_html_e( 'Redakcja BIP', 'wp-bip' ); ?></h2>
-			<p><?php esc_html_e( 'Dane wymagane przez § 11 ust. 1 pkt 2–3 rozporządzenia: adres redakcji oraz imię i nazwisko, telefon, faks i adres e-mail co najmniej jednej osoby redagującej. Wyświetla je strona z szablonem „Redakcja BIP”.', 'wp-bip' ); ?></p>
+			<p><?php esc_html_e( 'Dane wymagane przez § 11 ust. 1 pkt 2-3 rozporządzenia: adres redakcji oraz imię i nazwisko, telefon, faks i adres e-mail co najmniej jednej osoby redagującej. Wyświetla je strona z szablonem „Redakcja BIP”.', 'wp-bip' ); ?></p>
 			<table class="form-table" role="presentation">
 				<tr>
 					<th scope="row"><label for="bip-redakcja-adres"><?php esc_html_e( 'Adres redakcji', 'wp-bip' ); ?></label></th>
@@ -317,14 +317,14 @@ function wp_bip_settings_page(): void {
 							<label><input type="checkbox" name="<?php echo esc_attr( $name ); ?>[pdf]" value="1" <?php checked( $s['pdf'], 1 ); ?>> <?php esc_html_e( 'Przycisk „PDF” (dokument generowany na serwerze)', 'wp-bip' ); ?></label><br>
 							<label><input type="checkbox" name="<?php echo esc_attr( $name ); ?>[pobieranie]" value="1" <?php checked( $s['pobieranie'], 1 ); ?> aria-describedby="bip-pobieranie-opis"> <?php esc_html_e( 'Załączniki i PDF dokumentu zawsze pobierane na dysk (zamiast otwierania w przeglądarce)', 'wp-bip' ); ?></label><br>
 							<label><input type="checkbox" name="<?php echo esc_attr( $name ); ?>[limit_logowania]" value="1" <?php checked( $s['limit_logowania'], 1 ); ?>> <?php esc_html_e( 'Limit nieudanych logowań (5 prób na login i 20 z jednego adresu IP w ciągu 15 minut)', 'wp-bip' ); ?></label><br>
-							<label><input type="checkbox" name="<?php echo esc_attr( $name ); ?>[admin_bez_tresci]" value="1" <?php checked( $s['admin_bez_tresci'], 1 ); ?>> <?php esc_html_e( 'Administrator nie publikuje i nie zmienia opublikowanych informacji – robi to redakcja (dane konta administratora nie trafiają do metryczek). Działa, gdy istnieje aktywne konto redaktora.', 'wp-bip' ); ?></label><br>
+							<label><input type="checkbox" name="<?php echo esc_attr( $name ); ?>[admin_bez_tresci]" value="1" <?php checked( $s['admin_bez_tresci'], 1 ); ?>> <?php esc_html_e( 'Administrator nie publikuje i nie zmienia opublikowanych informacji - robi to redakcja (dane konta administratora nie trafiają do metryczek). Działa, gdy istnieje aktywne konto redaktora.', 'wp-bip' ); ?></label><br>
 							<label><input type="checkbox" name="<?php echo esc_attr( $name ); ?>[kopia_bazy]" value="1" <?php checked( $s['kopia_bazy'], 1 ); ?>> <?php /* translators: %d: liczba kopii */ echo esc_html( sprintf( __( 'Codzienna kopia bazy danych w katalogu poza serwisem (%d ostatnich; stan w BIP → Bezpieczeństwo)', 'wp-bip' ), wp_bip_backup_keep() ) ); ?></label><br>
 							<label><input type="checkbox" name="<?php echo esc_attr( $name ); ?>[typografia]" value="1" <?php checked( $s['typografia'], 1 ); ?>> <?php esc_html_e( 'Polska typografia: jednoliterowe wyrazy i skróty (np. „w”, „z”, „ul.”, „nr”) nie zostają na końcu wiersza', 'wp-bip' ); ?></label>
 						</fieldset>
 						<div class="description" id="bip-pobieranie-opis">
-							<p><?php esc_html_e( 'Pobieranie załączników: linki na liście załączników mają atrybut „download” (plik zapisuje się pod nazwą załącznika), a serwer wysyła dokumenty, arkusze, archiwa i pliki audio/wideo z katalogu plików z nagłówkiem „Content-Disposition: attachment” – także przy wejściu z bezpośredniego adresu pliku. Przycisk „PDF” przy dokumencie również pobiera plik. Obrazy wstawione w treść wyświetlają się normalnie.', 'wp-bip' ); ?></p>
+							<p><?php esc_html_e( 'Pobieranie załączników: linki na liście załączników mają atrybut „download” (plik zapisuje się pod nazwą załącznika), a serwer wysyła dokumenty, arkusze, archiwa i pliki audio/wideo z katalogu plików z nagłówkiem „Content-Disposition: attachment” - także przy wejściu z bezpośredniego adresu pliku. Przycisk „PDF” przy dokumencie również pobiera plik. Obrazy wstawione w treść wyświetlają się normalnie.', 'wp-bip' ); ?></p>
 							<?php if ( function_exists( 'wp_bip_sec_server' ) && 'nginx' === wp_bip_sec_server() ) : ?>
-								<p><?php esc_html_e( 'Serwer nginx nie czyta plików .htaccess – nagłówek dla bezpośrednich adresów plików trzeba dodać w konfiguracji serwera:', 'wp-bip' ); ?></p>
+								<p><?php esc_html_e( 'Serwer nginx nie czyta plików .htaccess - nagłówek dla bezpośrednich adresów plików trzeba dodać w konfiguracji serwera:', 'wp-bip' ); ?></p>
 								<pre class="wp-bip-sec-snippet"><code>location ~* ^/wp-content/uploads/.*\.(pdf|docx?|odt|odp|ods|rtf|txt|csv|xlsx?|pptx?|zip|7z|mp3|mp4|m4v|shp|shx|dbf|gml|gpkg)$ {
 	add_header Content-Disposition attachment;
 }</code></pre>
@@ -336,14 +336,14 @@ function wp_bip_settings_page(): void {
 					<th scope="row"><label for="bip-dziennik-dni"><?php esc_html_e( 'Przechowywanie dziennika zdarzeń', 'wp-bip' ); ?></label></th>
 					<td>
 						<input type="number" min="30" max="3650" class="small-text" id="bip-dziennik-dni" name="<?php echo esc_attr( $name ); ?>[dziennik_dni]" value="<?php echo esc_attr( (string) $s['dziennik_dni'] ); ?>" aria-describedby="bip-dziennik-dni-opis"> <?php esc_html_e( 'dni', 'wp-bip' ); ?>
-						<p class="description" id="bip-dziennik-dni-opis"><?php esc_html_e( 'Starsze wpisy dziennika są usuwane automatycznie. Krajowe Ramy Interoperacyjności (§ 20 ust. 4) wymagają przechowywania dzienników co najmniej 2 lata – zalecane 730 dni lub więcej.', 'wp-bip' ); ?></p>
+						<p class="description" id="bip-dziennik-dni-opis"><?php esc_html_e( 'Starsze wpisy dziennika są usuwane automatycznie. Krajowe Ramy Interoperacyjności (§ 20 ust. 4) wymagają przechowywania dzienników co najmniej 2 lata - zalecane 730 dni lub więcej.', 'wp-bip' ); ?></p>
 					</td>
 				</tr>
 				<tr>
 					<th scope="row"><label for="bip-ramki"><?php esc_html_e( 'Serwisy, z których można osadzać ramki', 'wp-bip' ); ?></label></th>
 					<td>
 						<textarea class="regular-text code" rows="7" id="bip-ramki" name="<?php echo esc_attr( $name ); ?>[ramki]" aria-describedby="bip-ramki-opis" spellcheck="false"><?php echo esc_textarea( (string) $s['ramki'] ); ?></textarea>
-						<p class="description" id="bip-ramki-opis"><?php esc_html_e( 'Adresy serwerów po jednym w wierszu (np. transmisje obrad, filmy, mapy); poddomeny są dozwolone automatycznie. Ramka z innego serwisu jest w treści zastępowana linkiem do materiału – przejęte konto redakcji nie osadzi w BIP np. fałszywego formularza logowania. Puste pole – bez ramek.', 'wp-bip' ); ?></p>
+						<p class="description" id="bip-ramki-opis"><?php esc_html_e( 'Adresy serwerów po jednym w wierszu (np. transmisje obrad, filmy, mapy); poddomeny są dozwolone automatycznie. Ramka z innego serwisu jest w treści zastępowana linkiem do materiału - przejęte konto redakcji nie osadzi w BIP np. fałszywego formularza logowania. Puste pole - bez ramek.', 'wp-bip' ); ?></p>
 					</td>
 				</tr>
 			</table>

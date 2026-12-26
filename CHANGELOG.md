@@ -2,6 +2,15 @@
 
 Te same informacje, z możliwością subskrypcji: [bip.com.pl/zmiany](https://bip.com.pl/zmiany/).
 
+## 1.3.2 (2026-12-26)
+
+- Diagnostyka bezpieczeństwa: przyciski naprawy. Motyw sam zablokuje uruchamianie PHP w katalogu plików, wyłączy listowanie katalogów, włączy przekierowanie na https, zablokuje XML-RPC i pliki ujawniające wersje, poprawi uprawnienia plików, przeniesie pliki wrażliwe poza serwis, włączy limit logowań, wyłączy rejestrację kont, ustawi czas przechowywania dziennika i wykona kopię bazy.
+- Po każdej naprawie motyw sprawdza serwis jeszcze raz i pokazuje prawdziwy wynik. Przed zmianą głównego pliku .htaccess robi kopię, a gdy serwis odpowiada inaczej niż wcześniej, przywraca poprzednią treść. Reguły dodane przyciskiem można cofnąć na tym samym ekranie.
+- Przycisk „Napraw automatycznie” naprawia kilka problemów naraz. Przy problemach, które wymagają decyzji (aktualizacje, konta, poczta), jest odnośnik do właściwego ekranu.
+- Każda naprawa, także nieudana, trafia do dziennika zdarzeń.
+- Blokada PHP w katalogu plików działa też na hostingach, które nie pozwalają na dyrektywę Options w .htaccess.
+- Krótkie myślniki w tekstach motywu.
+
 ## 1.3.1 (2026-12-24)
 
 - Motyw sam sprawdza nowe wersje na bip.com.pl i pokazuje zwykły komunikat WordPressa o aktualizacji - z przyciskiem „Zaktualizuj” i możliwością włączenia automatycznych aktualizacji. To jedyne połączenie motywu z bip.com.pl - ani sprawdzenie, ani pobranie paczki nie zawiera adresu serwisu, a paczka jest sprawdzana sumą SHA-256 przed instalacją. Wyłączenie: stała WP_BIP_DISABLE_UPDATE_CHECK w wp-config.php.

@@ -1,0 +1,69 @@
+name: Sprawdzanie kodu
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  skladnia:
+    name: Składnia PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.1', '8.3', '8.5']
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+      - name: php -l
+        run: find theme scripts -name '*.php' -print0 | xargs -0 -n1 -P4 php -l > /dev/null
+
+  paczka:
+    name: Budowanie paczki
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Zgodność numerów wersji
+        run: |
+          v=$(sed -nE 's/^Version:[[:space:]]+([0-9.]+).*/\1/p' theme/style.css)
+          echo "Version w style.css: $v"
+          grep -qE "WP_BIP_VERSION'?,? *=? *'$v'" theme/functions.php
+          grep -qx "Stable tag: $v" theme/readme.txt
+          grep -qx "= $v =" theme/readme.txt
+          test "$(node -p "require('./package.json').version")" = "$v"
+          test "$(node -p "require('./package-lock.json').version")" = "$v"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, gd
+          coverage: none
+          tools: composer:v2
+      - run: npm ci
+      - run: npm run vendor
+      - run: npm run zip
+      - name: Zawartość paczki
+        run: |
+          unzip -l dist/wp-bip-*.zip > lista.txt
+          for f in style.css functions.php assets/dist/theme.css assets/dist/theme.js vendor/autoload.php; do
+            grep -q " wp-bip/$f$" lista.txt || { echo "Brak $f w paczce"; exit 1; }
+          done

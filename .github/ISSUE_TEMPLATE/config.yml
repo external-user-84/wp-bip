@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Luka bezpieczeństwa
+    url: https://github.com/external-user-84/wp-bip/blob/main/SECURITY.md
+    about: Nie opisuj jej publicznie. Tu jest napisane, jak ją zgłosić.
+  - name: Dokumentacja
+    url: https://bip.com.pl/docs/
+    about: Instalacja, redagowanie, administracja i przepisy krok po kroku.
+  - name: Tablica pomysłów (bez konta na GitHubie)
+    url: https://bip.com.pl/pomysly/
+    about: Pomysły i błędy można zgłosić także na stronie projektu.

@@ -1,0 +1,43 @@
+name: Błąd
+description: Coś w motywie działa źle albo nie działa wcale
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Zgłoszenie jest publiczne. Nie wpisuj haseł ani danych osobowych, a na zrzutach zakryj adresy IP. Lukę bezpieczeństwa zgłoś e-mailem na kontakt@bip.com.pl.
+  - type: textarea
+    id: opis
+    attributes:
+      label: Co się dzieje?
+      description: Co widzisz i czego się spodziewasz.
+    validations:
+      required: true
+  - type: textarea
+    id: kroki
+    attributes:
+      label: Jak to powtórzyć?
+      placeholder: |
+        1. Wchodzę w…
+        2. Klikam…
+        3. Widzę…
+    validations:
+      required: true
+  - type: input
+    id: wersja
+    attributes:
+      label: Wersja wp-bip
+      description: Wygląd → Motywy → WP BIP
+      placeholder: 1.3.1
+    validations:
+      required: true
+  - type: input
+    id: srodowisko
+    attributes:
+      label: Wersje WordPressa i PHP
+      description: Narzędzia → Stan witryny → Informacje
+      placeholder: WordPress 7.2, PHP 8.4
+  - type: textarea
+    id: dodatkowe
+    attributes:
+      label: Dodatkowe informacje
+      description: Przeglądarka, włączone wtyczki, zrzuty ekranu, komunikat błędu.

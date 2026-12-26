@@ -1,0 +1,20 @@
+name: Pomysł
+description: Nowa funkcja albo ulepszenie
+labels: [enhancement]
+body:
+  - type: textarea
+    id: sytuacja
+    attributes:
+      label: Czego brakuje?
+      description: Opisz sytuację z pracy z BIP-em, w której to by pomogło.
+    validations:
+      required: true
+  - type: textarea
+    id: rozwiazanie
+    attributes:
+      label: Jak to mogłoby działać?
+  - type: input
+    id: podstawa
+    attributes:
+      label: Podstawa prawna
+      description: Jeśli wynika z przepisu, podaj który.
